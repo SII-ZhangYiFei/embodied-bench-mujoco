@@ -204,7 +204,14 @@ def snapshot(env, cameras, folder):
                 meshes,
                 rest.flexvert_xpos,
                 sewn=getattr(env, "cloth", None)
-                in ("sewn", "sewn_contact", "sewn_guard", "sewn_recovery"),
+                in (
+                    "sewn",
+                    "sewn_contact",
+                    "sewn_guard",
+                    "sewn_recovery",
+                    "sewn_strain",
+                    "sewn_panel",
+                ),
             )
             if item is not None:
                 objects.append(item)

@@ -53,7 +53,7 @@ def test_opposed_normals_cancel_and_restore():
 
 
 @pytest.mark.parametrize(
-    "flag", ["--contact-guard", "--force-control", "--audit-contacts"]
+    "flag", ["--contact-guard", "--light-grasp", "--force-control", "--audit-contacts"]
 )
 def test_cli_rejects_unsupported(flag, monkeypatch, capsys):
     from emb.__main__ import main

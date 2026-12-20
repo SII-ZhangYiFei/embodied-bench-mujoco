@@ -386,6 +386,8 @@ def scene(
             "sewn_contact",
             "sewn_guard",
             "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
         ):
             root.find("option").set("timestep", ".0005")
     if published:

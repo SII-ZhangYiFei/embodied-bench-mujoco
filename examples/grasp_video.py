@@ -17,12 +17,12 @@ def prepare(trace, root):
     with (
         np.load(trace, allow_pickle=False) as states,
         RoboDojo(
-            "fold_clothes",
+            str(states["task"]) if "task" in states else "fold_clothes",
             physics="reference",
             cloth=str(states["cloth"]) if "cloth" in states else "flex",
         ) as env,
     ):
-        env.reset(0)
+        env.reset(int(states["episode"]) if "episode" in states else 0)
         m, d = env.model, env.data
         cameras = {}
         m.vis.global_.fovy = 34
@@ -46,7 +46,16 @@ def prepare(trace, root):
         assert (
             m.nflex
             == (
-                2 if env.cloth in ("sewn_contact", "sewn_guard", "sewn_recovery") else 1
+                2
+                if env.cloth
+                in (
+                    "sewn_contact",
+                    "sewn_guard",
+                    "sewn_recovery",
+                    "sewn_strain",
+                    "sewn_panel",
+                )
+                else 1
             )
             and sum(g.get("mode") == "textile" for g in objs) == 1
         )

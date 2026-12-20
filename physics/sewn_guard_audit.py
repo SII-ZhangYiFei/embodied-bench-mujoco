@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from emb.dojo import RoboDojo
+from physics.fold_judge import trace_layout
 from physics.sewn_audit import crossings, edges_of
 
 
@@ -47,8 +48,9 @@ def summarize(mesh, depths, dt):
     }
 
 
-def replay(trace):
+def replay(trace, *, strain=False, probe=None):
     with np.load(trace, allow_pickle=False) as tr:
+        task, episode = trace_layout(tr)
         mode = str(tr["cloth"])
         actions = tr["actions"]
         expected = tr["qpos"]
@@ -57,16 +59,23 @@ def replay(trace):
             for key in ("recovery_yaw_rad_s", "recovery_wrist_rad_s")
             if key in tr
         )
-    if mode not in ("sewn_guard", "sewn_contact", "sewn_recovery") or len(
-        actions
-    ) != len(expected):
+    if mode not in (
+        "sewn_guard",
+        "sewn_contact",
+        "sewn_recovery",
+        "sewn_strain",
+        "sewn_panel",
+    ) or len(actions) != len(expected):
         raise ValueError("Expected sewn contact or guarded trace")
-    with RoboDojo("fold_clothes", physics="reference", cloth=mode) as e:
-        e.reset(0)
+    with RoboDojo(task, physics="reference", cloth=mode) as e:
+        e.reset(episode)
         if rates:
             from emb.sewn_guard import SnagRecovery
 
-            if mode != "sewn_recovery" or rates not in SnagRecovery.TESTED_RATES:
+            if (
+                mode not in ("sewn_recovery", "sewn_strain", "sewn_panel")
+                or rates not in SnagRecovery.TESTED_RATES
+            ):
                 raise ValueError("Invalid recovery rates")
             e.touch.YAW_RATE, e.touch.WRIST_RATE = rates
         m, d = e.model, e.data
@@ -85,14 +94,40 @@ def replay(trace):
             return np.linalg.norm(points[edges[:, 0]] - points[edges[:, 1]], axis=1)
 
         rest = lengths()
+        audit = None
+        if strain:
+            from physics.strain_audit import StrainAudit
+
+            audit = StrainAudit(faces, edges, rest, m.opt.timestep)
+        probe_step = None
+        if probe is not None:
+            from physics.strain_audit import edge_probe
+
+            t, a, b = probe
+            t = float(t)
+            pair = sorted((int(a), int(b)))
+            index = np.flatnonzero((edges == pair).all(axis=1))
+            if len(index) != 1:
+                raise ValueError("Probe must specify an edge in the garment")
+            probe_step = round(t / m.opt.timestep)
+            if t < 0 or not np.isclose(
+                probe_step * m.opt.timestep, t, rtol=0, atol=1e-10
+            ):
+                raise ValueError("Probe time must be on the integration grid")
+        observation = None
         mesh = []
         depths = []
 
         def sample_mesh():
             strain = lengths() / rest - 1
             mesh.append((crossings(points, edges, faces), strain.max(), strain.min()))
+            if audit is not None:
+                audit.sample(strain)
 
         def sample():
+            nonlocal observation
+            if probe_step == len(depths):
+                observation = edge_probe(m, d, pair, rest[index[0]])
             sample_mesh()
             c = d.contact
             g = c.geom.max(1)
@@ -114,14 +149,37 @@ def replay(trace):
         sample_mesh()
         if not np.isclose(len(depths) * m.opt.timestep, d.time, rtol=0, atol=1e-8):
             raise ValueError("Missing integration states")
-        return summarize(mesh, depths, m.opt.timestep)
+        result = summarize(mesh, depths, m.opt.timestep)
+        if audit is not None:
+            result["strain"] = audit.summary()
+        if probe is not None:
+            if observation is None:
+                raise ValueError("Probe must precede the terminal state")
+            result["probe"] = observation
+        return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trace", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--strain",
+        action="store_true",
+        help="Locate the most stretched edges and separate the bindings from the panels",
+    )
+    parser.add_argument(
+        "--probe",
+        nargs=3,
+        metavar=("SECONDS", "VERTEX_A", "VERTEX_B"),
+        help="Read finger load and edge reinforcement at one integration time",
+    )
     args = parser.parse_args()
     args.out.write_text(
-        json.dumps(replay(args.trace), indent=2, allow_nan=False) + "\n"
+        json.dumps(
+            replay(args.trace, strain=args.strain, probe=args.probe),
+            indent=2,
+            allow_nan=False,
+        )
+        + "\n"
     )

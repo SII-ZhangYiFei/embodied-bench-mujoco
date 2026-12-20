@@ -94,6 +94,8 @@ def main():
             "sewn_contact",
             "sewn_guard",
             "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
         ],
         help="BDDL or RoboDojo garment model",
     )
@@ -122,6 +124,11 @@ def main():
         "--audit-contacts",
         action="store_true",
         help="Measure contact depth, single-point and body-pair force peaks at each integration step",
+    )
+    parser.add_argument(
+        "--light-grasp",
+        action="store_true",
+        help="Enable LIBERO contact protection with a less restrictive light fingertip approach",
     )
     parser.add_argument(
         "--contact-guard",
@@ -173,6 +180,10 @@ def main():
         parser.error(
             "--audit-contacts requires LIBERO, Pro, Plus, RoboDojo or Meta-World"
         )
+    if args.light_grasp:
+        if not args.suite.startswith(("libero_", "pro_", "plus_")):
+            parser.error("--light-grasp requires LIBERO, Pro or Plus")
+        args.contact_guard = True
     if args.contact_guard and not args.suite.startswith(("libero_", "pro_", "plus_")):
         parser.error("--contact-guard requires LIBERO, Pro or Plus")
     if args.force_control:
@@ -246,6 +257,8 @@ def main():
         "sewn_contact",
         "sewn_guard",
         "sewn_recovery",
+        "sewn_strain",
+        "sewn_panel",
     ) and (
         args.suite != "robodojo"
         or args.physics != "reference"
@@ -273,7 +286,7 @@ def main():
             or args.cloth == "panels"
         ):
             parser.error(
-                "Use --cloth with bddl (auto/flex/panels) or robodojo fold_clothes[_random] (auto/flex/legacy/cotton/sewn/sewn_contact/sewn_guard/sewn_recovery)"
+                "Use --cloth with bddl (auto/flex/panels) or robodojo fold_clothes[_random] (auto/flex/legacy/cotton/sewn/sewn_contact/sewn_guard/sewn_recovery/sewn_strain/sewn_panel)"
             )
     if args.r1_appearance is not None and args.suite != "bddl":
         parser.error("--r1-appearance requires bddl")
@@ -347,6 +360,8 @@ def main():
             "sewn_contact",
             "sewn_guard",
             "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
         )
     ):
         options["cloth"] = args.cloth
@@ -399,6 +414,7 @@ def main():
             strict_clearance=args.strict_clearance,
             guard_runtime_move=args.guard_runtime_move,
             contact_guard=args.contact_guard,
+            light_grasp=args.light_grasp,
             **options,
         )
     if args.repair_support:
@@ -512,6 +528,8 @@ def main():
             "sewn_contact",
             "sewn_guard",
             "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
         ):
             dst = dst.with_name(dst.name + f"-{args.cloth}")
         if args.cloth == "legacy":
@@ -540,6 +558,8 @@ def main():
             dst = dst.with_name(dst.name + "-audit")
         if args.contact_guard:
             dst = dst.with_name(dst.name + "-contact-guard")
+        if args.light_grasp:
+            dst = dst.with_name(dst.name + "-light-grasp")
         if args.force_control:
             dst = dst.with_name(dst.name + "-force-control")
         if args.guard_runtime_move:
@@ -562,10 +582,15 @@ def main():
         result = {
             "deepest_sampled_contact": peak,
             **({"integration_contacts": audit.summary()} if audit else {}),
-            **({"contact_guard": e.contact_report} if args.contact_guard else {}),
+            **(
+                {"contact_guard": e.contact_report, "light_grasp": args.light_grasp}
+                if args.contact_guard
+                else {}
+            ),
             **(
                 {"snag_events": e.touch.events, "snag_hold": e.touch.latched}
-                if args.cloth in ("sewn_guard", "sewn_recovery")
+                if args.cloth
+                in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel")
                 else {}
             ),
             **(

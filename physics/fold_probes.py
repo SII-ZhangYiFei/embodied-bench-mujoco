@@ -181,6 +181,8 @@ if __name__ == "__main__":
             "sewn_contact",
             "sewn_guard",
             "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
         ],
         nargs="+",
         default=["flex", "cotton"],

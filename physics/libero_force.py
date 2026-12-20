@@ -74,7 +74,9 @@ def replay(e, record, cache):
 
 
 def batch(job):
-    cache, rows, baseline = job
+    cache, rows, baseline, light_grasp, ungated = job
+    light_grasp = light_grasp or ungated
+    mode = "baseline" if baseline else "light_grasp" if light_grasp else "guarded"
     suite, task = rows[0]["suite"], rows[0]["task"]
     results = [
         {
@@ -87,9 +89,19 @@ def batch(job):
         }
         for r in rows
     ]
-    with Libero(suite, task, repair_clearance=True, contact_guard=not baseline) as e:
+    with Libero(
+        suite,
+        task,
+        repair_clearance=True,
+        contact_guard=not baseline,
+        light_grasp=light_grasp,
+    ) as e:
+        if light_grasp:
+            e._guard.require_close = not ungated
         for row, item in zip(rows, results, strict=True):
-            item["baseline" if baseline else "guarded"] = replay(e, row, cache)
+            if light_grasp:
+                item["scope"] = "ungated" if ungated else "close"
+            item[mode] = replay(e, row, cache)
     return results
 
 
@@ -104,7 +116,16 @@ if __name__ == "__main__":
         default=Path("docs/physics/libero-support/reachability.jsonl.gz"),
     )
 
-    p.add_argument(
+    profiles = p.add_mutually_exclusive_group()
+    profiles.add_argument(
+        "--light-grasp", action="store_true", help="Audit low-load finger approaches"
+    )
+    profiles.add_argument(
+        "--ungated",
+        action="store_true",
+        help="Diagnostic relaxation even when not closing",
+    )
+    profiles.add_argument(
         "--baseline", action="store_true", help="Audit without the guard for comparison"
     )
     args = p.parse_args()
@@ -118,7 +139,13 @@ if __name__ == "__main__":
     for _, group in groupby(items, key=lambda r: (r["suite"], r["task"])):
         cases = list(group)
         jobs.extend(
-            (args.cache, cases[i : i + 3], args.baseline)
+            (
+                args.cache,
+                cases[i : i + 3],
+                args.baseline,
+                args.light_grasp,
+                args.ungated,
+            )
             for i in range(0, len(cases), 3)
         )
     with multiprocessing.get_context("spawn").Pool(

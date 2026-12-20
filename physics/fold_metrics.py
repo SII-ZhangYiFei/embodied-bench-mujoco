@@ -68,7 +68,13 @@ class FoldMetrics:
             != (
                 2
                 if getattr(env, "cloth", None)
-                in ("sewn_contact", "sewn_guard", "sewn_recovery")
+                in (
+                    "sewn_contact",
+                    "sewn_guard",
+                    "sewn_recovery",
+                    "sewn_strain",
+                    "sewn_panel",
+                )
                 else 1
             )
             or m.flex_dim[0] != 2

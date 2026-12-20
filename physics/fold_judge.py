@@ -36,7 +36,7 @@ def _qmult(a, b):
 
 
 @lru_cache
-def upstream(root=CACHE / "dojo"):
+def upstream(root=CACHE / "dojo", task="fold_clothes"):
     """Only import hash-verified definitions, skipping the Isaac Lab import graph."""
     quats = SimpleNamespace(
         qinverse=lambda q: q * [1, -1, -1, -1] / np.dot(q, q),
@@ -62,6 +62,9 @@ def upstream(root=CACHE / "dojo"):
         "FoldClothesCommon",
     }
     for filename, digest in FILES.items():
+        if task == "fold_clothes_random" and filename.endswith("/fold_clothes.py"):
+            filename = "task/RoboDojo/tasks/fold_clothes_random.py"
+            digest = "8dc8a1147df216ee265e331a6379450b6a244c7fc79dd152584ad214d177a4e1"
         path = root / filename
         source = path.read_bytes()
         if hashlib.sha256(source).hexdigest() != digest:
@@ -98,6 +101,53 @@ def project(triangles, p):
     return i, np.roll([1 - u[i, j], u[i, j], 0], j)
 
 
+def project_landmarks(path, tags, o, points, faces, axes, variant):
+    """Map each upstream vertex to the initial front panel before averaging."""
+    mapping = {}
+    first_ids = {}
+    offset_mm = {}
+    landmarks = {}
+    # Asset 00007 has two widely separated left-shoulder vertex IDs.
+    # Project each separately. Upstream averages them *after* deformation.
+    sources = None
+    for name, xy in cloth.markers(path).items():
+        if name.rsplit("_", 1)[-1] not in {"sleeve", "chest", "hem", "shoulder"}:
+            continue
+        ids = tuple(tags[name]["id"])
+        first_ids[name] = ids[0]
+        landmarks[name] = ids
+        if len(ids) > 1 and sources is None:
+            from pxr import Usd, UsdGeom
+
+            stage = Usd.Stage.Open(str(path / "object.usdz"))
+            (mesh,) = (
+                UsdGeom.Mesh(o) for o in stage.Traverse() if o.GetTypeName() == "Mesh"
+            )
+            sources = np.asarray(mesh.GetPointsAttr().Get(), dtype=float)
+        front = (
+            faces[: len(faces) // 2]
+            if variant
+            in (
+                "sewn",
+                "sewn_contact",
+                "sewn_guard",
+                "sewn_recovery",
+                "sewn_strain",
+                "sewn_panel",
+            )
+            else faces
+        )
+        offsets = []
+        for idx in ids:
+            position = xy if len(ids) == 1 else sources[idx, :2]
+            p = (position * o["scale"][:2]) @ axes.T + o["default_pos"][:2]
+            i, w = project(points[front, :2], p)
+            mapping[idx] = (front[i], w)
+            offsets.append(float(1000 * np.linalg.norm(w @ points[front[i], :2] - p)))
+        offset_mm[name] = max(offsets)
+    return mapping, first_ids, landmarks, offset_mm
+
+
 class Adapter:
     """One environment, original functional IDs, zero world origin, reset X5 wrists."""
 
@@ -132,29 +182,10 @@ class Adapter:
             e.data.flexvert_xpos[: len(points)], points, atol=1e-8
         )
         self.vertices = {}
-        self.mapping = {}
-        self.ids = {}
-        self.offset_mm = {}
-        # Each tag of the pinned garment resolves to exactly one original USD vertex.
-        for name, xy in cloth.markers(path).items():
-            if name.rsplit("_", 1)[-1] not in {"sleeve", "chest", "hem", "shoulder"}:
-                continue
-            (idx,) = tags[name]["id"]
-            self.ids[name] = idx
-            p = (xy * o["scale"][:2]) @ axes.T + o["default_pos"][:2]
-            # USD task landmarks are on the front. Restrict the projection
-            # to that panel, never select whichever layer is more favorable.
-            front = (
-                faces[: len(faces) // 2]
-                if e.cloth in ("sewn", "sewn_contact", "sewn_guard", "sewn_recovery")
-                else faces
-            )
-            i, w = project(points[front, :2], p)
-            self.mapping[idx] = (faces[i], w)
-            self.offset_mm[name] = float(
-                1000 * np.linalg.norm(w @ points[faces[i], :2] - p)
-            )
-        self.api = upstream()
+        self.mapping, self.ids, self.landmarks, self.offset_mm = project_landmarks(
+            path, tags, o, points, faces, axes, e.cloth
+        )
+        self.api = upstream(task=e.task)
         rm = self.reward_manager = self.api.RewardManager(1)
         rm.initialize(self)
         rm.init_state()
@@ -192,6 +223,9 @@ class Adapter:
         for idx, (face, w) in self.mapping.items():
             self.vertices[idx] = w @ self.e.data.flexvert_xpos[face]
 
+    def position(self, name):
+        return np.mean([self.vertices[i] for i in self.landmarks[name]], axis=0)
+
     def snapshot(self, trace, index=-1):
         """Return upstream static predicates and world points, without changing trigger history."""
         with np.load(trace, allow_pickle=False) as data:
@@ -199,9 +233,7 @@ class Adapter:
         mj.mj_kinematics(self.e.model, self.e.data)
         mj.mj_flex(self.e.model, self.e.data)
         self.update()
-        return self.diagnostics(), {
-            name: self.vertices[i].copy() for name, i in self.ids.items()
-        }
+        return self.diagnostics(), {name: self.position(name) for name in self.ids}
 
     def diagnostics(self):
         rm = self.reward_manager
@@ -210,15 +242,13 @@ class Adapter:
             args = check[1]
             if "point_A" in args:
                 axis = "x" if "x_upper" in args else "y"
-                a, b = (
-                    self.vertices[self.ids[args[k]]] for k in ("point_A", "point_B")
-                )
+                a, b = (self.position(args[k]) for k in ("point_A", "point_B"))
                 value = (a - b) @ rotation(self.ori)[:, int(axis == "y")] / (1 + 1e-8)
                 key = args["point_A"] + "_" + axis + "_m"
             else:
 
                 def vec(line, args=args):
-                    a, b = [self.vertices[self.ids[n]] for n in args[line]]
+                    a, b = [self.position(n) for n in args[line]]
                     return (b - a)[:2]
 
                 value = self.api.cal_two_axis_angle(vec("line_A"), vec("line_B"))
@@ -249,11 +279,29 @@ class Adapter:
         }
 
 
+def trace_layout(tr):
+    if not any(k in tr for k in ("task", "episode", "layout_sha256")):
+        return "fold_clothes", 0
+    if "task" not in tr or "episode" not in tr:
+        raise ValueError("Incomplete fold layout")
+    task, episode = str(tr["task"]), tr["episode"].item()
+    if task not in ("fold_clothes", "fold_clothes_random") or type(episode) is not int:
+        raise ValueError("Invalid fold layout")
+    path = layout(task, episode)
+    if (
+        "layout_sha256" in tr
+        and str(tr["layout_sha256"]) != hashlib.sha256(path.read_bytes()).hexdigest()
+    ):
+        raise ValueError("Layout has changed since replay")
+    return task, episode
+
+
 def evaluate(trace):
     with np.load(trace, allow_pickle=False) as data:
         variant = str(data["cloth"]) if "cloth" in data else "flex"
-    with RoboDojo("fold_clothes", physics="reference", cloth=variant) as e:
-        e.reset(0)
+        task, episode = trace_layout(data)
+    with RoboDojo(task, physics="reference", cloth=variant) as e:
+        e.reset(episode)
         adapter = Adapter(e)
         m, d = e.model, e.data
         with np.load(trace, allow_pickle=False) as raw:
@@ -316,7 +364,7 @@ def evaluate(trace):
         reward = rm.get_reward(final_check=True)[0]
         return {
             "task": e.task,
-            "episode": 0,
+            "episode": episode,
             "physics": e.physics,
             "cloth": variant,
             "upstream": UPSTREAM,

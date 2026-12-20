@@ -62,9 +62,11 @@ class RoboDojo(Env):
             "sewn_contact",
             "sewn_guard",
             "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
         ):
             raise ValueError(
-                "Expected cloth=flex, cotton, sewn, sewn_contact, sewn_guard, sewn_recovery or legacy"
+                "Expected cloth=flex, cotton, sewn, sewn_contact, sewn_guard, sewn_recovery, sewn_strain, sewn_panel or legacy"
             )
         if cloth in (
             "cotton",
@@ -72,6 +74,8 @@ class RoboDojo(Env):
             "sewn_contact",
             "sewn_guard",
             "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
         ) and (
             not task.startswith("fold_clothes")
             or physics != "reference"
@@ -141,10 +145,20 @@ class RoboDojo(Env):
                 peer_fingers=self.peer_fingers,
                 cloth=self.cloth,
             )
-            if self.cloth in ("sewn_contact", "sewn_guard", "sewn_recovery"):
+            if self.cloth in (
+                "sewn_contact",
+                "sewn_guard",
+                "sewn_recovery",
+                "sewn_strain",
+                "sewn_panel",
+            ):
                 from .sewn import contact_model
 
-                model = contact_model(xml)
+                model = contact_model(
+                    xml,
+                    strain=self.cloth in ("sewn_strain", "sewn_panel"),
+                    panels=self.cloth == "sewn_panel",
+                )
             else:
                 model = mujoco.MjModel.from_xml_string(xml)
             if self.control == "reference":
@@ -165,6 +179,8 @@ class RoboDojo(Env):
                 "sewn_contact",
                 "sewn_guard",
                 "sewn_recovery",
+                "sewn_strain",
+                "sewn_panel",
             ):
                 from . import cotton
 
@@ -174,17 +190,26 @@ class RoboDojo(Env):
                     pattern(description, self.cloth),
                     layers=1
                     if self.cloth
-                    in ("sewn", "sewn_contact", "sewn_guard", "sewn_recovery")
+                    in (
+                        "sewn",
+                        "sewn_contact",
+                        "sewn_guard",
+                        "sewn_recovery",
+                        "sewn_strain",
+                        "sewn_panel",
+                    )
                     else 2,
                 )
                 self.touch = cotton.Touch(model)
             self.episode = episode
-        if self.cloth in ("sewn_guard", "sewn_recovery"):
+        if self.cloth in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel"):
             from .sewn_guard import SnagGuard, SnagRecovery
 
-            self.touch = (SnagRecovery if self.cloth == "sewn_recovery" else SnagGuard)(
-                self.model
-            )
+            self.touch = (
+                SnagRecovery
+                if self.cloth in ("sewn_recovery", "sewn_strain", "sewn_panel")
+                else SnagGuard
+            )(self.model)
         mujoco.mj_resetData(self.model, self.data)
         if self.task.startswith("store_laptop"):
             self.data.joint("screen").qpos[0] = np.deg2rad(-110)
@@ -363,7 +388,8 @@ class RoboDojo(Env):
                         "snag_hold": self.touch.latched,
                         "snag_events": len(self.touch.events),
                     }
-                    if self.cloth in ("sewn_guard", "sewn_recovery")
+                    if self.cloth
+                    in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel")
                     else {}
                 ),
                 **(

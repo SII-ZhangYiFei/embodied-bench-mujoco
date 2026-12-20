@@ -64,7 +64,14 @@ def pattern(layout, cloth="flex"):
     w = max(abs(m[side + "_chest"][0]) for side in ("left", "right")) + 0.012
     y0 = m["left_hem"][1] - 0.01
     y1 = m["left_shoulder"][1] + 0.018
-    if cloth in ("sewn", "sewn_contact", "sewn_guard", "sewn_recovery"):
+    if cloth in (
+        "sewn",
+        "sewn_contact",
+        "sewn_guard",
+        "sewn_recovery",
+        "sewn_strain",
+        "sewn_panel",
+    ):
         # Allow a flared hem and a single bad shoulder height (asset 00007).
         w = max(
             w,
@@ -94,8 +101,15 @@ def pattern(layout, cloth="flex"):
 
 def garment(world, layout, cloth="flex"):
     p, t, _, _ = pattern(layout, cloth)
-    stitched = cloth in ("sewn", "sewn_contact", "sewn_guard", "sewn_recovery")
-    knit = cloth in ("cotton", "sewn", "sewn_contact", "sewn_guard", "sewn_recovery")
+    stitched = cloth in (
+        "sewn",
+        "sewn_contact",
+        "sewn_guard",
+        "sewn_recovery",
+        "sewn_strain",
+        "sewn_panel",
+    )
+    knit = stitched or cloth == "cotton"
     material = sewn if stitched else cotton
     legacy = cloth == "legacy"
     config = layout["Garment"]["Top_Long"][0]["physics"]
@@ -154,7 +168,7 @@ def garment(world, layout, cloth="flex"):
         for g in pads:
             g.set("solref", ".001 1")
             g.set("solimp", ".96 .995 .001")
-    if cloth in ("sewn_guard", "sewn_recovery"):
+    if cloth in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel"):
         from .sewn_guard import backing
 
         backing(world, f)

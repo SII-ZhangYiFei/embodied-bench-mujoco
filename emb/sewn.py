@@ -59,13 +59,14 @@ def panels(markers, w, y0, y1):
     return np.vstack([front, back[free]]), np.vstack([faces, ids[faces[:, ::-1]]])
 
 
-def contact_model(xml):
+def contact_model(xml, *, strain=False, panels=False):
     """Add a collision-only wire mesh sharing the panel's vertex bodies.
 
     MuJoCo skips self-contact between triangles that share even one vertex.
     Their opposite edges can be disjoint and cross when the two panels form
     a tight hinge. Give the edges a second, thinner contact envelope, which
-    only collides with itself. No extra masses, forces or spring constraints.
+    only collides with itself. The optional strain model adds tension-only
+    limits on the binding independently of this collision mesh.
     """
     import warnings
 
@@ -77,7 +78,11 @@ def contact_model(xml):
         raise ValueError("Expected one triangulated shirt")
     faces = np.array(shirt.elem).reshape(-1, 3)
     half_edges = np.vstack([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
-    edges = np.unique(np.sort(half_edges, axis=1), axis=0)
+    edges, counts = np.unique(np.sort(half_edges, axis=1), axis=0, return_counts=True)
+    if strain or panels:
+        from .sewn_strain import hems
+
+        hems(spec, shirt, edges, counts, panels=panels)
     mask = 4
     spec.add_flex(
         name="shirt_edges",

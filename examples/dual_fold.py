@@ -1,4 +1,4 @@
-"""Replay joint targets for a dual X5 fold attempt on RoboDojo layout zero."""
+"""Replay joint targets for a dual X5 fold attempt on RoboDojo layouts."""
 
 import argparse
 import csv
@@ -9,10 +9,19 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 
+from emb.assets import layout
 from emb.dojo import RoboDojo
 from physics.fold_judge import evaluate
 
 PLAN = Path(__file__).resolve().parents[1] / "docs/physics/fabric/dual_fold.csv"
+
+
+def audit_digest(record, metrics):
+    """Bind the reported controller decisions and load summary to a saved trace."""
+    payload = json.dumps(
+        [record, metrics], sort_keys=True, allow_nan=False, separators=(",", ":")
+    )
+    return hashlib.sha256(payload.encode()).hexdigest()
 
 
 def read_plan(path):
@@ -35,22 +44,51 @@ def read_plan(path):
     return np.asarray([r[0] for r in rows[1:]]), actions
 
 
-def replay(plan, out, cloth="flex", audit=False, *, recovery_rates=None):
+def replay(
+    plan,
+    out,
+    cloth="flex",
+    audit=False,
+    *,
+    recovery_rates=None,
+    task="fold_clothes",
+    episode=0,
+    measure_strain=False,
+):
+    if task not in ("fold_clothes", "fold_clothes_random"):
+        raise ValueError("Expected a RoboDojo folding task")
+    if measure_strain and cloth not in (
+        "sewn",
+        "sewn_contact",
+        "sewn_guard",
+        "sewn_recovery",
+        "sewn_strain",
+        "sewn_panel",
+    ):
+        raise ValueError("Expected a sewn shirt for edge measurement")
     plan_hash = hashlib.sha256(plan.read_bytes()).hexdigest()
     stages, commands = read_plan(plan)
     out.mkdir(parents=True, exist_ok=True)
     trace = out / "trace.npz"
-    with RoboDojo("fold_clothes", physics="reference", cloth=cloth) as env:
-        env.reset(0)
-        settings = {}
+    with RoboDojo(task, physics="reference", cloth=cloth) as env:
+        env.reset(episode)
+        settings = {
+            "task": task,
+            "episode": episode,
+            "layout_sha256": hashlib.sha256(
+                layout(task, episode).read_bytes()
+            ).hexdigest(),
+        }
         if recovery_rates is not None:
             from emb.sewn_guard import SnagRecovery
 
             if (
-                cloth != "sewn_recovery"
+                cloth not in ("sewn_recovery", "sewn_strain", "sewn_panel")
                 or tuple(recovery_rates) not in SnagRecovery.TESTED_RATES
             ):
-                raise ValueError("Expected sewn_recovery and tested yaw/wrist rates")
+                raise ValueError(
+                    "Expected a recovery controller and tested yaw/wrist rates"
+                )
             env.touch.YAW_RATE, env.touch.WRIST_RATE = recovery_rates
             settings["recovery_wrist_rad_s"] = env.touch.WRIST_RATE
             settings["recovery_yaw_rad_s"] = env.touch.YAW_RATE
@@ -60,6 +98,17 @@ def replay(plan, out, cloth="flex", audit=False, *, recovery_rates=None):
 
             monitor = FoldMetrics(env)
             env.observer = monitor.sample
+        if measure_strain:
+            from physics.random_fold_strain import EdgePeak
+
+            peak = EdgePeak(env)
+
+            def sample():
+                if audit:
+                    monitor.sample()
+                peak.sample()
+
+            env.observer = sample
         pads = [
             m.body(f"{side}_link{j}").id for side in ("left", "right") for j in (7, 8)
         ]
@@ -121,16 +170,20 @@ def replay(plan, out, cloth="flex", audit=False, *, recovery_rates=None):
                 strict=True,
             )
         )
-        np.savez(trace, actions=commands, stage=stages, cloth=cloth, **data, **settings)
-        report = evaluate(trace)
-        if audit:
-            report["metrics"] = monitor.save(out)
-        report["replay"] = {
+        if measure_strain:
+            strain = peak.finish(d.time)
+            payload = (json.dumps(strain, indent=2, allow_nan=False) + "\n").encode()
+            (out / "strain.json").write_bytes(payload)
+            settings["strain_sha256"] = hashlib.sha256(payload).hexdigest()
+        else:
+            # Ignore a previous run's optional sidecar in a reused directory.
+            settings["strain_sha256"] = ""
+        record = {
             "mujoco": mj.__version__,
-            **settings,
+            **{k: v for k, v in settings.items() if k.startswith("recovery_")},
             **(
                 {"snag_hold": env.touch.latched, "snag_events": env.touch.events}
-                if cloth in ("sewn_guard", "sewn_recovery")
+                if cloth in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel")
                 else {}
             ),
             "actions_sha256": plan_hash,
@@ -148,6 +201,18 @@ def replay(plan, out, cloth="flex", audit=False, *, recovery_rates=None):
                 data["qpos"][-1].tobytes()
             ).hexdigest(),
         }
+        metrics = monitor.save(out) if audit else None
+        settings["metrics_sha256"] = (
+            hashlib.sha256((out / "metrics.npz").read_bytes()).hexdigest()
+            if audit
+            else ""
+        )
+        settings["audit_sha256"] = audit_digest(record, metrics)
+        np.savez(trace, actions=commands, stage=stages, cloth=cloth, **data, **settings)
+        report = evaluate(trace)
+        if audit:
+            report["metrics"] = metrics
+        report["replay"] = record
     (out / "judge.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n"
     )
@@ -156,6 +221,12 @@ def replay(plan, out, cloth="flex", audit=False, *, recovery_rates=None):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--task",
+        choices=["fold_clothes", "fold_clothes_random"],
+        default="fold_clothes",
+    )
+    p.add_argument("--episode", type=int, default=0)
     p.add_argument("--plan", type=Path, default=PLAN)
     p.add_argument("--out", type=Path, default=Path("artifacts/dual-fold"))
     p.add_argument(
@@ -167,6 +238,8 @@ if __name__ == "__main__":
             "sewn_contact",
             "sewn_guard",
             "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
         ],
         default="flex",
     )
@@ -177,6 +250,11 @@ if __name__ == "__main__":
         metavar=("YAW", "WRIST"),
         help="Yaw and wrist rates in rad/s for sewn_recovery, e.g. 0.14 0.20",
     )
+    p.add_argument(
+        "--measure-strain",
+        action="store_true",
+        help="Measure maximum sewn edge extension at every integration state",
+    )
     p.add_argument("--audit", action="store_true")
     p.add_argument(
         "--verify",
@@ -184,19 +262,32 @@ if __name__ == "__main__":
         help="Also check post-release stability and mesh validity of sewn cloth",
     )
     args = p.parse_args()
-    if args.recovery_rates is not None and args.cloth != "sewn_recovery":
-        p.error("--recovery-rates requires --cloth sewn_recovery")
+    if args.recovery_rates is not None and args.cloth not in (
+        "sewn_recovery",
+        "sewn_strain",
+        "sewn_panel",
+    ):
+        p.error("--recovery-rates requires sewn_recovery, sewn_strain or sewn_panel")
     if args.verify and args.cloth not in (
         "sewn",
         "sewn_contact",
         "sewn_guard",
         "sewn_recovery",
+        "sewn_strain",
+        "sewn_panel",
     ):
         p.error("--verify requires a sewn cloth model")
     if args.verify:
         args.audit = True
     report = replay(
-        args.plan, args.out, args.cloth, args.audit, recovery_rates=args.recovery_rates
+        args.plan,
+        args.out,
+        args.cloth,
+        args.audit,
+        recovery_rates=args.recovery_rates,
+        task=args.task,
+        episode=args.episode,
+        measure_strain=args.measure_strain,
     )
     if args.verify:
         from physics.fold_verify import verify

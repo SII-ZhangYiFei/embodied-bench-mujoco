@@ -77,7 +77,9 @@ class Libero(Env):
         strict_clearance=False,
         guard_runtime_move=False,
         contact_guard=False,
+        light_grasp=False,
     ):
+        contact_guard = contact_guard or light_grasp
         if appearance not in ("hardware", "legacy"):
             raise ValueError("Unknown Panda appearance")
         self.appearance = appearance
@@ -175,7 +177,7 @@ class Libero(Env):
         if contact_guard:
             from .libero_force import ContactGuard
 
-            self._guard = ContactGuard(self.model)
+            self._guard = ContactGuard(self.model, light_grasp=light_grasp)
 
         if (
             self.states is not None
@@ -309,7 +311,12 @@ class Libero(Env):
             from .pro import before_step
 
             before_step(self)
-        obs, reward, success, info = self.env.step(self.action(action))
+        command = self.action(action)
+        if self._guard is not None and self._guard.light_grasp:
+            # PandaGripper.format_action uses the sign of the last action.
+            # Read this command before robosuite computes its first torque.
+            self._guard.close_command = bool(command[-1] > 0)
+        obs, reward, success, info = self.env.step(command)
         self.steps += 1
         return (
             obs,

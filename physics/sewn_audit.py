@@ -7,9 +7,9 @@ from pathlib import Path
 
 import mujoco as mj
 import numpy as np
-from scipy.spatial import cKDTree
 
 from emb.dojo import RoboDojo
+from physics.fold_judge import trace_layout
 
 
 def topology(points, faces):
@@ -78,6 +78,8 @@ def edges_of(faces):
 
 def crossings(points, edges, faces, *, hits=None):
     """Strict segment-triangle crossings only. Coplanar overlaps and touches excluded."""
+    from scipy.spatial import cKDTree
+
     e = points[edges]
     f = points[faces]
     c = e.mean(axis=1)
@@ -124,12 +126,20 @@ def crossings(points, edges, faces, *, hits=None):
 
 def audit(source):
     with np.load(source, allow_pickle=False) as tr:
+        task, episode = trace_layout(tr)
         mode = str(tr["cloth"])
-        if mode not in ("sewn", "sewn_contact", "sewn_guard", "sewn_recovery"):
+        if mode not in (
+            "sewn",
+            "sewn_contact",
+            "sewn_guard",
+            "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
+        ):
             raise ValueError("Expected a sewn trace")
         qpos = tr["qpos"]
-    with RoboDojo("fold_clothes", physics="reference", cloth=mode) as env:
-        env.reset(0)
+    with RoboDojo(task, physics="reference", cloth=mode) as env:
+        env.reset(episode)
         m, d = env.model, env.data
         p = d.flexvert_xpos[: m.flex_vertnum[0]]
         faces = m.flex_elem[: 3 * m.flex_elemnum[0]].reshape(-1, 3)
@@ -212,17 +222,23 @@ class Window:
 
 
 def replay_window(source, start, stop):
-    """Reintegrate commands on layout 0; never interpolate projected vertices."""
+    """Reintegrate commands on the traced layout; never interpolate projected vertices."""
     with np.load(source, allow_pickle=False) as tr:
+        task, episode = trace_layout(tr)
         mode = str(tr["cloth"])
         commands = tr["actions"]
         expected = tr["qpos"]
-    if mode not in ("sewn", "sewn_contact", "sewn_guard", "sewn_recovery") or not (
-        0 <= start < stop <= len(commands) == len(expected)
-    ):
+    if mode not in (
+        "sewn",
+        "sewn_contact",
+        "sewn_guard",
+        "sewn_recovery",
+        "sewn_strain",
+        "sewn_panel",
+    ) or not (0 <= start < stop <= len(commands) == len(expected)):
         raise ValueError("Invalid sewn trace or integration window")
-    with RoboDojo("fold_clothes", physics="reference", cloth=mode) as env:
-        env.reset(0)
+    with RoboDojo(task, physics="reference", cloth=mode) as env:
+        env.reset(episode)
         for i in range(stop):
             if i == start:
                 window = Window(env)

@@ -90,6 +90,12 @@ class SnagGuard(Touch):
                             "time_s": d.time,
                             "side": "left" if i == 0 else "right",
                             "normal_N": float(load),
+                            # At control boundaries the latest mj_forward can differ
+                            # from both adjacent integration samples.
+                            "finger_loads_N": [
+                                float(self._load(m, d, x, y))
+                                for _, _, x, y in self.arms
+                            ],
                         }
                     )
                     break

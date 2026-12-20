@@ -69,14 +69,47 @@ def decide(record):
     }
 
 
+def clearance_bound(m, d, arm_geoms):
+    """Lower bound in metres from arm collision boxes to the shirt, including shell radii.
+
+    Each rotated local AABB is enclosed in a world AABB. A zero gap is
+    inconclusive because two bounding boxes can overlap without contact.
+    """
+    bounds = m.geom_aabb[arm_geoms]
+    rotation = d.geom_xmat[arm_geoms].reshape(-1, 3, 3)
+    center = d.geom_xpos[arm_geoms] + np.einsum("ijk,ik->ij", rotation, bounds[:, :3])
+    extents = np.einsum("ijk,ik->ij", np.abs(rotation), bounds[:, 3:])
+    vertices = d.flexvert_xpos
+    delta = np.maximum(center - vertices.max(0), vertices.min(0) - center)
+    gap = np.maximum(0, delta - extents - m.flex_radius.max())
+    return float(np.linalg.norm(gap, axis=1).min())
+
+
 def verify(folder):
-    """Re-run scoring, inspect every tail state and summarize raw substep loads."""
+    return verify_evidence(folder)[0]
+
+
+def verify_evidence(folder):
+    """Return verification, mesh audit and score recomputed from raw evidence."""
     folder = Path(folder)
     source = folder / "trace.npz"
     metrics = folder / "metrics.npz"
     with np.load(source, allow_pickle=False) as tr:
+        if (
+            "metrics_sha256" in tr
+            and str(tr["metrics_sha256"])
+            != hashlib.sha256(metrics.read_bytes()).hexdigest()
+        ):
+            raise ValueError("Contact channels do not match trace")
         variant = str(tr["cloth"])
-        if variant not in ("sewn", "sewn_contact", "sewn_guard", "sewn_recovery"):
+        if variant not in (
+            "sewn",
+            "sewn_contact",
+            "sewn_guard",
+            "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
+        ):
             raise ValueError("Expected a dual-panel trace")
         qpos, qvel, ctrl = (tr[k] for k in ("qpos", "qvel", "ctrl"))
     n = len(qpos)
@@ -88,9 +121,9 @@ def verify(folder):
     mesh = audit(source)
     with (
         np.load(metrics, allow_pickle=False) as raw,
-        RoboDojo("fold_clothes", physics="reference", cloth=variant) as e,
+        RoboDojo(report["task"], physics="reference", cloth=variant) as e,
     ):
-        e.reset(0)
+        e.reset(report["episode"])
         m, d = e.model, e.data
         adapter = Adapter(e)
         dt = float(m.opt.timestep)
@@ -119,11 +152,20 @@ def verify(folder):
             [m.body(i).name.startswith(("left_", "right_")) for i in m.geom_bodyid]
             + [False]
         )
+        tail = max(0, n - 1 - round(HOLD_S / 0.04))
+        arm_geoms = np.flatnonzero(
+            robot[:-1] & ((m.geom_contype | m.geom_conaffinity) != 0)
+        )
+        gap = np.inf
         # Recompute all arm/garment contacts, including links outside the pad and wrist channels.
-        for i in range(first, n):
+        for i in range(min(first, tail), n):
             d.qpos[:], d.qvel[:], d.ctrl[:] = qpos[i], qvel[i], ctrl[i]
             d.time = (i + 1) * 0.04
             mj.mj_forward(m, d)
+            if i >= tail:
+                gap = min(gap, clearance_bound(m, d, arm_geoms))
+            if i < first:
+                continue
             adapter.update()
             if not all(item["passed"] for item in adapter.diagnostics().values()):
                 failed.append(i + 1)
@@ -155,6 +197,7 @@ def verify(folder):
             "failed_geometry_steps": failed,
             "gate_failed_steps": gates,
             "robot_peak_N": peak,
+            "sampled_tail_gap_mm": gap * 1000,
             "worst_support_error": worst,
             "com_drift_mm": float(drift * 1000),
             "peak_com_speed_m_s": float(max(speeds)),
@@ -165,7 +208,7 @@ def verify(folder):
             "min_vertex_above_table_mm": float(series["min_z_mm"].min()),
             "final_state_sha256": hashlib.sha256(qpos[-1].tobytes()).hexdigest(),
         }
-        return {**record, **decide(record)}
+        return {**record, **decide(record)}, mesh, report
 
 
 if __name__ == "__main__":

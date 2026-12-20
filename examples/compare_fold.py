@@ -35,6 +35,8 @@ GARMENTS = {
     "sewn_contact": "双层接触修正",
     "sewn_guard": "双层撤手保护",
     "sewn_recovery": "双层自动解套",
+    "sewn_strain": "收边限伸",
+    "sewn_panel": "收边与衣身限伸",
 }
 PHASES = {
     "left": "折左袖",
@@ -94,7 +96,7 @@ class Clip:
             ):
                 raise ValueError("Incomplete contact audit")
             return [
-                f"指垫 {finger:.2f} N    腕部 {wrist:.2f} N"
+                f"手指 {finger:.2f} N    腕部 {wrist:.2f} N"
                 for finger, wrist in zip(
                     raw["left_fingers_N"][idx] + raw["right_fingers_N"][idx],
                     raw["left_wrist_N"][idx] + raw["right_wrist_N"][idx],
@@ -157,7 +159,7 @@ class Clip:
                     5,
                     loads[step - 1]
                     if loads is not None
-                    else f"指垫接触布料    {self.pads[step - 1]} / 4",
+                    else f"手指接触布料    {self.pads[step - 1]} / 4",
                     31,
                     MUTED,
                 ),
@@ -198,7 +200,9 @@ def encode(args):
     with TemporaryDirectory() as tmp:
         lines = [HEADER]
         guarded = any(
-            c.report["cloth"] in ("sewn_guard", "sewn_recovery") for c in clips
+            c.report["cloth"]
+            in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel")
+            for c in clips
         )
         for k, c in enumerate(clips):
             loads = c.loads((args.left, args.right)[k]) if args.loads else None
@@ -247,7 +251,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--loads",
         action="store_true",
-        help="Show fingertip and wrist contact forces on the last substep of each frame",
+        help="Show finger and wrist contact forces on the last substep of each frame",
     )
     p.add_argument("--out", type=Path, required=True)
     encode(p.parse_args())

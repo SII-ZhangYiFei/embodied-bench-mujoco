@@ -13,17 +13,21 @@ from physics.fold_judge import Adapter
 def inspect(folder):
     report = json.loads((folder / "judge.json").read_text())
     trace = folder / "trace.npz"
-    if (
-        report["cloth"] not in ("sewn", "sewn_contact", "sewn_guard", "sewn_recovery")
-        or report["episode"] != 0
-    ):
-        raise ValueError("Expected sewn fold_clothes layout 0")
+    if report["cloth"] not in (
+        "sewn",
+        "sewn_contact",
+        "sewn_guard",
+        "sewn_recovery",
+        "sewn_strain",
+        "sewn_panel",
+    ) or report["task"] not in ("fold_clothes", "fold_clothes_random"):
+        raise ValueError("Expected a sewn shirt folding task")
     with (
-        RoboDojo("fold_clothes", physics="reference", cloth=report["cloth"]) as env,
+        RoboDojo(report["task"], physics="reference", cloth=report["cloth"]) as env,
         np.load(trace) as tr,
         np.load(folder / "metrics.npz") as audit,
     ):
-        env.reset(0)
+        env.reset(report["episode"])
         adapter = Adapter(env)
         m, d = env.model, env.data
         table = m.geom("table").id

@@ -12,7 +12,7 @@ from emb.assets import layout, layout_count
 from emb.dojo import RoboDojo
 from emb.dojo_assets import folder
 
-from .fold_judge import project
+from .fold_judge import project_landmarks
 from .sewn_audit import topology
 
 
@@ -24,15 +24,11 @@ def inspect_layouts(mode="sewn"):
             o = description["Garment"]["Top_Long"][0]
             f = folder("Garment", o)
             p, t, _, axes = cloth.pattern(description, mode)
-            front = t[: len(t) // 2]
             markers = cloth.markers(f)
-            distances = []
-            for key, xy in markers.items():
-                if key.rsplit("_", 1)[-1] not in ("sleeve", "chest", "hem", "shoulder"):
-                    continue
-                goal = xy * o["scale"][:2] @ axes.T + o["default_pos"][:2]
-                k, w = project(p[front, :2], goal)
-                distances.append(np.linalg.norm(goal - w @ p[front[k], :2]) * 1000)
+            tags = json.loads((f / "metadata.json").read_text())["passive"][
+                "functional"
+            ]
+            _, _, _, distances = project_landmarks(f, tags, o, p, t, axes, mode)
             summary.append(
                 dict(
                     task=task,
@@ -41,7 +37,7 @@ def inspect_layouts(mode="sewn"):
                     **topology(p, t),
                     mass_g=float(cotton.masses(p, t, layers=1).sum() * 1000),
                     landmark_count=len(distances),
-                    max_offset_mm=max(distances),
+                    max_offset_mm=max(distances.values()),
                     reversed_shoulders=bool(
                         markers["left_shoulder"][0] >= markers["right_shoulder"][0]
                     ),
@@ -103,7 +99,14 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument(
         "--cloth",
-        choices=("sewn", "sewn_contact", "sewn_guard", "sewn_recovery"),
+        choices=(
+            "sewn",
+            "sewn_contact",
+            "sewn_guard",
+            "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
+        ),
         default="sewn",
     )
     args = parser.parse_args()

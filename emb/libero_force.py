@@ -5,7 +5,10 @@ import numpy as np
 
 
 class ContactGuard:
-    def __init__(self, model):
+    def __init__(self, model, *, light_grasp=False):
+        self.light_grasp = light_grasp
+        self.require_close = True
+        self.close_command = False
         self.ref = model.geom_solref.copy()
         self.imp = model.geom_solimp.copy()
         self.probe = mj.MjData(model)
@@ -14,7 +17,11 @@ class ContactGuard:
         m.geom_solref[:] = self.ref
         m.geom_solimp[:] = self.imp
 
-    def apply(self, env):
+    def apply(self, env, *, _audit_omit=None):
+        # Offline component ablation only. Ordinary environments always
+        # install all three protections together.
+        if _audit_omit not in (None, "approach", "pressure", "joint"):
+            raise ValueError("Unknown contact protection")
         m, d = env.model, env.data
         if (
             not np.isclose(m.opt.timestep, 0.002)
@@ -44,6 +51,19 @@ class ContactGuard:
             "unloads": 0,
             "joint_brakes": 0,
         }
+        if self.light_grasp:
+            self.close_command = False
+            # The palm, fixtures, table and overhead contacts retain the
+            # normal guard. Only fingers approaching free objects within 30 degrees of horizontal
+            # have extra authority before the hand starts to carry a load.
+            finger = np.array(
+                [
+                    model_body.name.startswith("gripper0_")
+                    and "finger" in model_body.name
+                    for model_body in (m.body(i) for i in range(m.nbody))
+                ]
+            )
+            report["light_grasp_relaxations"] = 0
         controller = env.env.robots[0].controller
         run = controller.run_controller
         probe = self.probe
@@ -72,6 +92,10 @@ class ContactGuard:
             forecast = load + 6 * max(load - last, 0.0)
             last = load
             report["max_load_N"] = max(report["max_load_N"], load)
+            if _audit_omit == "pressure":
+                # Retain the measured peak but disable all load feedback,
+                # including its tightening of the proximity speed limits.
+                load = forecast = 0.0
             if load > 55.0:
                 report["brakes"] += 1
                 bias = controller.torque_compensation
@@ -112,11 +136,24 @@ class ContactGuard:
                     limit = min(limit, 0.015)
                 elif load > 3 and forecast > 15 and normal[2] > 0.8:
                     limit = min(limit, 0.055)
-                over = -descent @ d.qvel[:7] - limit
+                closing = -descent @ d.qvel[:7]
+                if (
+                    self.light_grasp
+                    and (self.close_command or not self.require_close)
+                    and closing > limit
+                    and load < 3
+                    and forecast < 15
+                    and finger[b]
+                    and movable[c.geom[1 - side]]
+                    and abs(normal[2]) < 0.5
+                ):
+                    limit = 0.30 + 20 * max(0.0, c.dist)
+                    report["light_grasp_relaxations"] += 1
+                over = closing - limit
                 if over > delta:
                     correction = descent
                     delta = over
-            if correction is not None:
+            if correction is not None and _audit_omit != "approach":
                 report["approaches"] += 1
                 # Limit the dominant closing component using the reflected
                 # inertia 1 / (J_n M^-1 J_n^T) at the current arm posture.
@@ -145,7 +182,9 @@ class ContactGuard:
             q = d.qpos[:7]
             active_limits = m.jnt_limited[:7] != 0
             qmin, qmax = m.jnt_range[:7].T
-            if np.any(active_limits & ((q < qmin + 0.3) | (q > qmax - 0.3))):
+            if _audit_omit != "joint" and np.any(
+                active_limits & ((q < qmin + 0.3) | (q > qmax - 0.3))
+            ):
                 bias = controller.torque_compensation
                 low = 12 * np.maximum(0.0, q - qmin - 0.015)
                 high = 12 * np.maximum(0.0, qmax - q - 0.015)
