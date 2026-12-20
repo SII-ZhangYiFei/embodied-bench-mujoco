@@ -307,11 +307,16 @@ class Behavior(Env):
     horizon = 3000
     neutral = np.zeros(25)
 
-    def __init__(self, task, *, physics="baseline", control=None):
+    def __init__(
+        self, task, *, physics="baseline", control=None, hardware_control=False
+    ):
         if task != TASK:
             raise NotImplementedError("Only picking_up_trash has a reduced R1Pro scene")
         self.physics = validate(physics)
         self.control = validate(physics if control is None else control)
+        self.hardware_control = hardware_control
+        if hardware_control:
+            self.control = "hardware"
         self.instruction = "Put all three soda cans inside the trash can."
         self.model = scene(self.physics == "reference")
         self.data = mj.MjData(self.model)
@@ -340,6 +345,11 @@ class Behavior(Env):
             if j.find("limit") is not None
         }
         self.speed = np.array([limits[self.model.joint(i).name] for i in range(3, 25)])
+
+        if self.hardware_control:
+            from .r1_control import configure
+
+            configure(self.model, self.speed)
 
     def reset(self, episode=0):
         if episode not in self.paths:
@@ -398,11 +408,18 @@ class Behavior(Env):
         a = np.clip(self.action(action), -1, 1)
         d = self.data
         d.ctrl[:3] = a[:3] * [0.3, 0.3, 0.2]
-        rates = self.speed if self.control == "reference" else np.ones(22)
-        d.ctrl[3:] = np.clip(
+        rates = self.speed if self.control in ("reference", "hardware") else np.ones(22)
+        goal = np.clip(
             d.ctrl[3:] + a[3:] * rates * 0.05, *self.model.actuator_ctrlrange[3:].T
         )
-        mj.mj_step(self.model, d, nstep=round(0.05 / self.model.opt.timestep))
+        steps = round(0.05 / self.model.opt.timestep)
+        if self.hardware_control:
+            from .r1_control import advance
+
+            advance(self.model, d, goal, steps)
+        else:
+            d.ctrl[3:] = goal
+            mj.mj_step(self.model, d, nstep=steps)
         mj.mj_forward(self.model, d)
         self.steps += 1
         return self.outcome()

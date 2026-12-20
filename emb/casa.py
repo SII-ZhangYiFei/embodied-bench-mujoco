@@ -34,12 +34,21 @@ class Casa(Env):
     cameras = ("robot0_agentview_left", "robot0_agentview_right", "robot0_eye_in_hand")
 
     def __init__(
-        self, task, *, control=None, physics="baseline", seed=0, compliant=False
+        self,
+        task,
+        *,
+        control=None,
+        hardware_control=False,
+        physics="baseline",
+        seed=0,
+        compliant=False,
     ):
         if task not in kitchens():
             raise KeyError(task)
         self.physics = validate(physics)
-        self.control = validate(physics if control is None else control)
+        self.hardware_control = hardware_control
+        source_control = validate(physics if control is None else control)
+        self.control = "hardware" if hardware_control else source_control
         self.seed = seed
         self.task = task
         self.env = None
@@ -79,7 +88,11 @@ class Casa(Env):
         if self.compliant:
             self.compliance = compliance.configure(self.model, self.env.object_cfgs)
         obs = self.env.reset()
-        if self.control == "reference":
+        if self.hardware_control:
+            from .panda_control import install
+
+            install(self.model, self.data, self.env.robots[0])
+        elif self.control == "reference":
             limit_osc(
                 self.env.robots[0].part_controllers["right"], self.model.opt.timestep
             )

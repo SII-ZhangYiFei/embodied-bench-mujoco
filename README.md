@@ -4,6 +4,8 @@
 
 [接触、穿透与折衣复测](docs/validation.md) · [收边、随机布局与解套](docs/folding-replay.md) · [模型和数据许可](docs/asset-scope.md) · [MIT 自有代码](LICENSE)
 
+[机械臂与夹爪的参数来源、成功率和接触复测](docs/physics/calibration/README.md)。默认保留旧控制。加 `--hardware-control` 可启用按实机资料估算的实验参数。LIBERO 短任务直接回放为 19/30，开合时多等 0.4 秒后为 26/30，旧控制为 28/30。
+
 ## 先试一次接触检查
 
 准备 Linux、Git、curl、uv、Python 3.12 和 libOSMesa。在仓库根目录运行以下命令。`emb.metaworld_setup` 会下载并校验固定版本的 Meta-World。
@@ -20,9 +22,15 @@ uv sync --frozen --python 3.12 --all-extras
 
 结果保存在 `artifacts/` 下不同的目录。比较 `result.json` 的 `ever_success`、`final_success` 和 `integration_contacts`。物体可能先滑入目标区，随后又被推走。单点法向力也可能很低，而同一对物体间多个接触点的合力很大。
 
+## 捡起三个易拉罐
+
+[BEHAVIOR-1K 厨房和客厅重建](docs/physics/trash/house.md)中，R1 Pro 从厨房出发，三次前往客厅拾取饮料罐，避开餐椅和电视柜。每组 3,308 条指令，共 165.4 秒。[空罐、10、50、165 mL 和 353 g 质量对照](docs/physics/trash/comparison.md)揭示了两个问题。夹爪可能无法提起较重的罐子，罐子横倒后本地包围盒也可能把桶内物体判到桶外。保留[原有空场地回放](docs/physics/trash/README.md)作对照。
+
+运行 `./run emb list suites` 查看套件，`./run emb.catalog pickup` 搜索已安装的任务。新增 [DeepMind Control Suite 与 Jaco 操作](docs/dmc.md)和 [MaMuJoCo 多智能体控制](docs/mamujoco.md)。两组共 93 个配置均已复测重置、步进、CPU 渲染和同种子回放。
+
 ## 改变接触之后，任务还做得成吗？
 
-[成人 S 码双臂折叠实验](docs/physics/fabric/adult/README.md)保留 34.39 g 小号对照。185 g、每指限力 8 N 和 227 g、每指限力 4 N 的成人款都通过固定布局复核，成人下摆挂衣后的主动解套仍未通过。
+[成人 S 码长袖随机复测](docs/physics/fabric/jersey/README.md)使用 220 g/m²、每指驱动限力 4 N。[前版与小号对照](docs/physics/fabric/adult/README.md)保留可用。新版下摆提起并撤离从 0/12 提升到 8/12，折叠局部伸长峰值中位数从 35.16% 降到 20.60%。完整折叠复核从 3/6 降至 2/6，仍有左袖穿越和底座接触。
 
 | 复测 | 物体对合力超过 500 N | 穿透超过 5 mm | 末步成功 |
 | --- | ---: | ---: | ---: |

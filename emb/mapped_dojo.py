@@ -36,13 +36,19 @@ def _isaac_mass(task, episode):
 class MappedDojo(RoboDojo):
     """Keep the published rigid mapping and apply garment-only gravity scaling."""
 
-    def __init__(self, task, *, mass="layout"):
+    def __init__(self, task, *, mass="layout", hardware_control=False):
         if mass not in ("layout", "isaac"):
             raise ValueError("Expected mass=layout or isaac")
         if mass == "isaac" and task != "fold_clothes":
             raise ValueError("Isaac mass is only verified for fold_clothes layout 0")
         self.mass_source = mass
-        super().__init__(task, physics="published", control="baseline", cloth="flex")
+        super().__init__(
+            task,
+            physics="published",
+            control="baseline",
+            cloth="flex",
+            hardware_control=hardware_control,
+        )
 
     def reset(self, episode=0):
         measured = (

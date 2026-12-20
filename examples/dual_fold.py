@@ -9,12 +9,19 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 
-from emb.adult import SIZED
-from emb.assets import layout
+from emb.adult import SIZED, layout_bytes
 from emb.dojo import RoboDojo
 from physics.fold_judge import evaluate
 
 PLAN = Path(__file__).resolve().parents[1] / "docs/physics/fabric/dual_fold.csv"
+
+
+RATE_MODES = (
+    "sewn_recovery",
+    "sewn_strain",
+    "sewn_panel",
+    *(mode for mode in SIZED if mode not in ("adult_guard", "adult_ref")),
+)
 
 
 def audit_digest(record, metrics):
@@ -55,9 +62,12 @@ def replay(
     task="fold_clothes",
     episode=0,
     measure_strain=False,
+    hardware_control=False,
 ):
     if task not in ("fold_clothes", "fold_clothes_random"):
         raise ValueError("Expected a RoboDojo folding task")
+    if recovery_rates is not None and cloth not in RATE_MODES:
+        raise ValueError("Yaw and wrist rates require a yaw-based recovery controller")
     if measure_strain and cloth not in (
         "sewn",
         "sewn_contact",
@@ -72,22 +82,23 @@ def replay(
     stages, commands = read_plan(plan)
     out.mkdir(parents=True, exist_ok=True)
     trace = out / "trace.npz"
-    with RoboDojo(task, physics="reference", cloth=cloth) as env:
+    with RoboDojo(
+        task, physics="reference", cloth=cloth, hardware_control=hardware_control
+    ) as env:
         env.reset(episode)
         settings = {
             "task": task,
             "episode": episode,
             "layout_sha256": hashlib.sha256(
-                layout(task, episode).read_bytes()
+                layout_bytes(task, episode, cloth)
             ).hexdigest(),
         }
+        if hardware_control:
+            settings["hardware_control"] = True
         if recovery_rates is not None:
             from emb.sewn_guard import SnagRecovery
 
-            if (
-                cloth not in ("sewn_recovery", "sewn_strain", "sewn_panel", *SIZED)
-                or tuple(recovery_rates) not in SnagRecovery.TESTED_RATES
-            ):
+            if tuple(recovery_rates) not in SnagRecovery.TESTED_RATES:
                 raise ValueError(
                     "Expected a recovery controller and tested yaw/wrist rates"
                 )
@@ -182,6 +193,7 @@ def replay(
             settings["strain_sha256"] = ""
         record = {
             "mujoco": mj.__version__,
+            **({"hardware_control": True} if hardware_control else {}),
             **{k: v for k, v in settings.items() if k.startswith("recovery_")},
             **(
                 {"snag_hold": env.touch.latched, "snag_events": env.touch.events}
@@ -231,7 +243,7 @@ if __name__ == "__main__":
     )
     p.add_argument("--episode", type=int, default=0)
     p.add_argument("--plan", type=Path, default=PLAN)
-    p.add_argument("--out", type=Path, default=Path("artifacts/dual-fold"))
+    p.add_argument("--out", type=Path)
     p.add_argument(
         "--cloth",
         choices=[
@@ -260,19 +272,21 @@ if __name__ == "__main__":
         help="Measure maximum sewn edge extension at every integration state",
     )
     p.add_argument("--audit", action="store_true")
+    p.add_argument("--hardware-control", action="store_true")
     p.add_argument(
         "--verify",
         action="store_true",
         help="Also check post-release stability and mesh validity of sewn cloth",
     )
     args = p.parse_args()
-    if args.recovery_rates is not None and args.cloth not in (
-        "sewn_recovery",
-        "sewn_strain",
-        "sewn_panel",
-        *SIZED,
-    ):
-        p.error("--recovery-rates requires sewn_recovery, sewn_strain or sewn_panel")
+    if args.out is None:
+        args.out = Path(
+            "artifacts/dual-fold-hardware"
+            if args.hardware_control
+            else "artifacts/dual-fold"
+        )
+    if args.recovery_rates is not None and args.cloth not in RATE_MODES:
+        p.error("--recovery-rates requires a yaw-based recovery controller")
     if args.verify and args.cloth not in (
         "sewn",
         "sewn_contact",
@@ -294,6 +308,7 @@ if __name__ == "__main__":
         task=args.task,
         episode=args.episode,
         measure_strain=args.measure_strain,
+        hardware_control=args.hardware_control,
     )
     if args.verify:
         from physics.fold_verify import verify

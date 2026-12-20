@@ -16,7 +16,12 @@ TABLE_Z = 0.765
 CUFF_OUT = (HALF_SPAN, LENGTH / 2 - np.sqrt(SLEEVE**2 - (HALF_SPAN - CHEST / 2) ** 2))
 CUFF_IN = (0.55, -0.206)
 BASE_GSM = 180
+REFERENCE = "adult_ref"
+RANDOMIZED = ("adult_fine_220", "adult_strain", "adult_guard", REFERENCE)
 FINE = (
+    "adult_strain",
+    "adult_guard",
+    REFERENCE,
     "adult_fine",
     "adult_fine_2n",
     "adult_fine_8n",
@@ -50,6 +55,8 @@ class Fabric:
 def fabric(name):
     if name not in SIZED:
         raise ValueError(name)
+    if name in RANDOMIZED:
+        return Fabric(220, 4.0)
     suffix = name.split("_")[-1]
     return Fabric(
         int(suffix) if suffix.isdigit() else BASE_GSM,
@@ -70,7 +77,32 @@ def markers():
     return out
 
 
-def pattern(name="adult"):
+def pose(seed):
+    """Layout zero is centered. Positive seeds draw translation (m) and yaw (rad)."""
+    if type(seed) is not int or seed < 0:
+        raise ValueError("Expected a nonnegative integer seed")
+    if not seed:
+        return np.zeros(2), 0.0
+    rng = np.random.Generator(np.random.PCG64(seed))
+    return rng.uniform(-0.015, 0.015, 2), float(np.deg2rad(rng.uniform(-2.0, 2.0)))
+
+
+def layout_bytes(task, episode, cloth):
+    """Bind seeded shirt poses to layout 0, including the pose in the trace hash."""
+    import json
+
+    from .assets import layout
+
+    if cloth not in RANDOMIZED or episode == 0:
+        return layout(task, episode).read_bytes()
+    shift, angle = pose(episode)
+    base = json.loads(layout(task, 0).read_bytes())
+    base["_adult_seed"] = episode
+    base["_adult_pose"] = [*shift, angle]
+    return json.dumps(base, separators=(",", ":"), sort_keys=True).encode()
+
+
+def pattern(name="adult", seed=0):
     from .sewn import panels
 
     m = markers()
@@ -102,7 +134,13 @@ def pattern(name="adult"):
         name: int(np.argmin(np.linalg.norm(p[:, :2] - x, axis=1)))
         for name, x in m.items()
     }
-    return p, t, tags, np.eye(2)
+    shift, angle = pose(seed)
+    axes = np.eye(2)
+    if seed:
+        c, s = np.cos(angle), np.sin(angle)
+        axes = np.array([[c, -s], [s, c]])
+        p[:, :2] = p[:, :2] @ axes.T + shift
+    return p, t, tags, axes
 
 
 def allowances(p, faces):

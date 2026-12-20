@@ -403,6 +403,7 @@ def assemble(
     objects_only=False,
     flex=False,
     appearance="hardware",
+    edit_scene=None,
 ):
     if objects_only:
         root = ET.Element("mujoco", model="public-bddl-geometry")
@@ -621,6 +622,8 @@ def assemble(
     bddl_products.decorate(w, specs)
     bddl_layout.welds(root, specs)
     cleaning.draw(w, patches, specs, positions)
+    if edit_scene is not None:
+        edit_scene(root)
     if objects_only:
         return root, changes
     return mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode")), changes
@@ -628,6 +631,8 @@ def assemble(
 
 class BDDLScene(Behavior):
     """A public task definition in a generated scene. Unmodelled goals stay unscored."""
+
+    edit_scene = None
 
     def __init__(
         self,
@@ -640,6 +645,7 @@ class BDDLScene(Behavior):
         cloth="auto",
         extra_tools=False,
         repair_dishwasher=False,
+        hardware_control=False,
     ):
         if repair_dishwasher and task != "clean_a_stainless_steel_dishwasher":
             raise ValueError(
@@ -653,6 +659,9 @@ class BDDLScene(Behavior):
         self.task = task
         self.physics = validate(physics)
         self.control = validate(physics if control is None else control)
+        self.hardware_control = hardware_control
+        if hardware_control:
+            self.control = "hardware"
         self.instruction = task.replace("_", " ")
         self.episode = None
 
@@ -711,6 +720,7 @@ class BDDLScene(Behavior):
                 self.fingers,
                 appearance=self.appearance,
                 flex=self.cloth == "flex",
+                edit_scene=self.edit_scene,
             )
             self.data = mj.MjData(self.model)
             self.set_speed()

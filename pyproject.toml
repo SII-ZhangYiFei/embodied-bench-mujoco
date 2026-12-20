@@ -5,6 +5,7 @@ license = "MIT"
 requires-python = ">=3.11,<3.14"
 dependencies = ["mujoco==4.2.0", "numpy==2.2.6", "pillow", "PyOpenGL>=3.1.7"]
 [project.optional-dependencies]
+dmc = ["dm-control==1.0.54"]
 robotics = ["gymnasium-robotics==1.4.2", "gymnasium>=1.1", "scipy>=1.13", "imageio"]
 libero = [
     "h5py>=3.16.0",

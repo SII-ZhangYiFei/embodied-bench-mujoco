@@ -73,6 +73,10 @@ def restore(e, xml, x, episode):
             panda_appearance.apply(e.model)
         if e.physics == "reference":
             e.changes = apply(e.model, e.data)
+        if e.hardware_control:
+            from emb.panda_control import install
+
+            install(e.model, e.data, e.env.robots[0])
         if e.control == "reference":
             configure_panda(e.model)
             limit_osc(e.env.robots[0].controller, e.model.opt.timestep)

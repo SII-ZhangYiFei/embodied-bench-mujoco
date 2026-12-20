@@ -43,9 +43,22 @@ class MetaWorld(Env):
     hide_collision = False
     cameras = ("corner2", "topview", "gripperPOV")
 
-    def __init__(self, task, *, max_speed=None, repair=False, force_control=False):
+    def __init__(
+        self,
+        task,
+        *,
+        max_speed=None,
+        repair=False,
+        force_control=False,
+        hardware_control=False,
+    ):
         if max_speed is not None and (not np.isfinite(max_speed) or max_speed <= 0):
             raise ValueError("Expected a positive finite target speed in m/s")
+        if hardware_control and (force_control or repair or max_speed is not None):
+            raise ValueError(
+                "Use hardware_control separately from prior Meta-World profiles"
+            )
+        self.hardware_control = hardware_control
         self.max_speed = max_speed
         self.repair = repair
         self.force_control = force_control
@@ -85,6 +98,12 @@ class MetaWorld(Env):
             self.physics = self.control = (
                 "force_control" if self.force_control else "contact_repair"
             )
+        if self.hardware_control:
+            from .native_control import sawyer
+
+            self.changes = [sawyer(self.env.model)]
+            self.control = "hardware"
+            self._speed = self.changes[0]["speed_m_s"]
         self.policy = self._policy()
         self.model = self.env.model
         self.data = self.env.data
@@ -149,7 +168,13 @@ class MetaWorld(Env):
             self.env = None
 
 
-def make(task, *, max_speed=None, repair=False, force_control=False):
+def make(
+    task, *, max_speed=None, repair=False, force_control=False, hardware_control=False
+):
     return MetaWorld(
-        task, max_speed=max_speed, repair=repair, force_control=force_control
+        task,
+        max_speed=max_speed,
+        repair=repair,
+        force_control=force_control,
+        hardware_control=hardware_control,
     )

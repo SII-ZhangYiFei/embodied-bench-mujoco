@@ -16,9 +16,15 @@ from emb.diagnostics import deepest
 def check(job):
     task, profile, seed, steps, size, *flags = job
     row = {"task": task, "profile": profile, "seed": seed, "steps": steps, "size": size}
+    hw = bool(len(flags) > 1 and flags[1])
+    if hw:
+        row["hardware_control"] = True
     try:
         with BDDLScene(
-            task, physics=profile, extra_tools=bool(flags and flags[0])
+            task,
+            physics=profile,
+            extra_tools=bool(flags and flags[0]),
+            hardware_control=hw,
         ) as e:
             e.reset(seed)
             info = e.outcome()[-1]
@@ -88,6 +94,7 @@ if __name__ == "__main__":
     p.add_argument("--steps", type=int, default=5)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--tasks", nargs="+")
+    p.add_argument("--hardware-control", action="store_true")
     p.add_argument("--extra-tools", action="store_true")
     p.add_argument(
         "--resume",
@@ -106,12 +113,21 @@ if __name__ == "__main__":
                 or row["steps"] != args.steps
                 or row["seed"] != args.seed
                 or row.get("extra_tools", False) != args.extra_tools
+                or row.get("hardware_control", False) != args.hardware_control
             ):
                 p.error("Cannot mix configurations")
             if row["ok"]:
                 done.add((row["task"], row["profile"]))
     jobs = [
-        (n, profile, args.seed, args.steps, args.size, args.extra_tools)
+        (
+            n,
+            profile,
+            args.seed,
+            args.steps,
+            args.size,
+            args.extra_tools,
+            args.hardware_control,
+        )
         for n in args.tasks or names()
         for profile in ("baseline", "reference")
         if (n, profile) not in done

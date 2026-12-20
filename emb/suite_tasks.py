@@ -36,8 +36,8 @@ def names():
     return tuple(_INSTRUCTIONS)
 
 
-def make(task, *, seed=0, repair_clearance=False):
-    return SuiteTask(task, seed, repair_clearance)
+def make(task, *, seed=0, repair_clearance=False, hardware_control=False):
+    return SuiteTask(task, seed, repair_clearance, hardware_control=hardware_control)
 
 
 class SuiteTask(Env):
@@ -45,7 +45,10 @@ class SuiteTask(Env):
     physics = "baseline"
     control = "baseline"
 
-    def __init__(self, task, seed, repair_clearance):
+    def __init__(self, task, seed, repair_clearance, *, hardware_control=False):
+        self.hardware_control = hardware_control
+        if hardware_control:
+            self.control = "hardware"
         self.repair_clearance = repair_clearance
         self.clearance = {}
         if task not in _INSTRUCTIONS:
@@ -97,6 +100,11 @@ class SuiteTask(Env):
         self.control_freq = self.env.control_freq
         self.model = self.env.sim.model._model
         self.data = self.env.sim.data._data
+        if self.hardware_control:
+            from .panda_control import install
+
+            for robot in self.env.robots:
+                install(self.model, self.data, robot)
         self.cameras = tuple(self.env.sim.model.camera_names)
         self.neutral = np.zeros(self.env.action_dim)
         self.clearance = {}

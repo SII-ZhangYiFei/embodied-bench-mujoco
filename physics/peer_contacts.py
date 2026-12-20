@@ -4,6 +4,7 @@ import argparse
 import itertools
 import json
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from multiprocessing import get_context
 
 import mujoco as mj
@@ -20,12 +21,14 @@ def _setup_tic(e, index):
     e.pending = (f"opponent_piece{piece}", cell)
 
 
-def support_replay(job):
+def support_replay(job, *, hardware_control=False):
     """Replay one real recording and retain only the support-arm outcome."""
     task, index, profile, shape = job
     tic = task == "play_tic_tac_toe"
     imitation = task == "imitate_sorting_sequence"
-    with RoboDojo(task, physics=profile, peer_fingers=shape) as e:
+    with RoboDojo(
+        task, physics=profile, peer_fingers=shape, hardware_control=hardware_control
+    ) as e:
         e.reset(0 if tic else index)
         if tic:
             _setup_tic(e, index)
@@ -37,6 +40,7 @@ def support_replay(job):
         steps = (len(e.commands) + 9) // 10 + 10
         row = {
             "task": task,
+            **({"hardware_control": True} if hardware_control else {}),
             "case": index,
             "physics": profile,
             "shape": shape,
@@ -205,10 +209,13 @@ if __name__ == "__main__":
         "--mode", choices=("replay", "sensitivity", "compliance"), required=True
     )
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--hardware-control", action="store_true")
     args = parser.parse_args()
+    if args.hardware_control and args.mode != "replay":
+        parser.error("--hardware-control requires --mode replay")
     finger_vertices("left")
     fn = {
-        "replay": support_replay,
+        "replay": partial(support_replay, hardware_control=args.hardware_control),
         "sensitivity": friction_probe,
         "compliance": compliance_probe,
     }[args.mode]

@@ -1,0 +1,2516 @@
+{
+  "empty": [
+    {
+      "profile": "empty",
+      "mujoco": "4.2.0",
+      "dt_ms": 1.0,
+      "exact_replay": true,
+      "actions": 3308,
+      "action_sha256": "eac0bfa77fecc659c6292d3a351dd492271c8414772a518cb4a6a6303ac5f519",
+      "positions_sha256": "25ea3a5e54e409d25a10f29cbf2c0fb802c846e35ea29c4c519f327d98c8a957",
+      "duration_s": 165.4,
+      "base_path_m": 22.74329533474092,
+      "first_success_s": 159.9,
+      "first_all_contained_s": 159.9,
+      "inside": [
+        true,
+        true,
+        true
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 13.0,
+          "peak_center_height_m": 0.7064032007954913,
+          "paired_contact_above_50cm_s": 25.25,
+          "peak_per_finger_N": 2.6175874750824786,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 54.150000000000006,
+          "first_contained_s": 54.150000000000006,
+          "final_tilt_deg": 0.00045122240103323866,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.0830181839593693,
+              -0.06952361065568219,
+              -0.190001125358423
+            ],
+            "cylinder_wall_margin_mm": 64.98138724339118,
+            "cylinder_bottom_margin_mm": -0.0013731040149206342,
+            "cylinder_top_margin_mm": 389.00087761283106
+          },
+          "last_second_drift_mm": 0.00038140105075755096
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 13.0,
+          "peak_center_height_m": 0.7064153556372494,
+          "paired_contact_above_50cm_s": 19.650000000000002,
+          "peak_per_finger_N": 2.6176818373526882,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 103.30000000000001,
+          "first_contained_s": 103.30000000000001,
+          "final_tilt_deg": 0.00014702765537135014,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.07304359787890709,
+              -0.04974147432643777,
+              -0.1900011030458024
+            ],
+            "cylinder_wall_margin_mm": 74.95639108100197,
+            "cylinder_bottom_margin_mm": -0.001187805940612574,
+            "cylinder_top_margin_mm": 389.0010182856642
+          },
+          "last_second_drift_mm": 0.00025430074617536537
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 13.0,
+          "peak_center_height_m": 0.7065193743826368,
+          "paired_contact_above_50cm_s": 24.55,
+          "peak_per_finger_N": 2.617353050991019,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 159.9,
+          "first_contained_s": 159.9,
+          "final_tilt_deg": 90.00002246557325,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.11436995382674559,
+              0.12076412906470545,
+              -0.21800219362089385
+            ],
+            "cylinder_wall_margin_mm": 2.9170621871769384,
+            "cylinder_bottom_margin_mm": -0.002193621324239614,
+            "cylinder_top_margin_mm": 445.00219362046346
+          },
+          "last_second_drift_mm": 1.2712462401635454e-06
+        }
+      ],
+      "contacts": {
+        "samples": 165400,
+        "dt_s": 0.001,
+        "peaks": {
+          "point_normal_N": {
+            "value": 31.274265246948634,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 103405,
+            "step_end_s": 103.405
+          },
+          "depth_mm": {
+            "value": 2.65479727228369,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/39/can__of__soda.n.01_2"
+            ],
+            "sample": 103405,
+            "step_end_s": 103.405
+          },
+          "pair_resultant_N": {
+            "value": 91.38491579453012,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 103405,
+            "step_end_s": 103.405
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "profile": "empty",
+      "mujoco": "4.2.0",
+      "dt_ms": 0.5,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "eac0bfa77fecc659c6292d3a351dd492271c8414772a518cb4a6a6303ac5f519",
+      "positions_sha256": "4694428c4c72c8bc4e69af56b3f4d56578f579b8a5113d4619edae7cbb39f395",
+      "duration_s": 165.4,
+      "base_path_m": 22.743638762095024,
+      "first_success_s": 159.9,
+      "first_all_contained_s": 159.9,
+      "inside": [
+        true,
+        true,
+        true
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 13.0,
+          "peak_center_height_m": 0.7063728348130138,
+          "paired_contact_above_50cm_s": 25.25,
+          "peak_per_finger_N": 2.6167651357484223,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 54.150000000000006,
+          "first_contained_s": 54.150000000000006,
+          "final_tilt_deg": 0.00024527685050135424,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.08209317915403426,
+              -0.06980676784596831,
+              -0.190001112082051
+            ],
+            "cylinder_wall_margin_mm": 65.90658372836225,
+            "cylinder_bottom_margin_mm": -0.001250409523360918,
+            "cylinder_top_margin_mm": 389.00097375457864
+          },
+          "last_second_drift_mm": 0.00014693880885349413
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 13.0,
+          "peak_center_height_m": 0.7063847406935646,
+          "paired_contact_above_50cm_s": 19.650000000000002,
+          "peak_per_finger_N": 2.6170054497916526,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 103.30000000000001,
+          "first_contained_s": 103.30000000000001,
+          "final_tilt_deg": 0.0002743550833019976,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.07292821274753593,
+              -0.049465428855166804,
+              -0.1900011137771011
+            ],
+            "cylinder_wall_margin_mm": 75.07177769321082,
+            "cylinder_bottom_margin_mm": -0.0012675805197912005,
+            "cylinder_top_margin_mm": 389.0009599736824
+          },
+          "last_second_drift_mm": 0.00014968934989893082
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 13.0,
+          "peak_center_height_m": 0.70648995892753,
+          "paired_contact_above_50cm_s": 24.55,
+          "peak_per_finger_N": 2.616465678447131,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 159.9,
+          "first_contained_s": 159.9,
+          "final_tilt_deg": 0.0002826687114978339,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.00433239497215889,
+              0.0785227570356665,
+              -0.19000111454423801
+            ],
+            "cylinder_wall_margin_mm": 69.47696176053137,
+            "cylinder_bottom_margin_mm": -0.0012736731184875838,
+            "cylinder_top_margin_mm": 389.00095541535757
+          },
+          "last_second_drift_mm": 0.00014123898487337704
+        }
+      ],
+      "contacts": {
+        "samples": 330800,
+        "dt_s": 0.0005,
+        "peaks": {
+          "point_normal_N": {
+            "value": 30.90717415323548,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 108508,
+            "step_end_s": 54.254
+          },
+          "depth_mm": {
+            "value": 2.1708733446465516,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 108510,
+            "step_end_s": 54.255
+          },
+          "pair_resultant_N": {
+            "value": 85.95343487614778,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 108508,
+            "step_end_s": 54.254
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "profile": "empty",
+      "mujoco": "4.2.0",
+      "dt_ms": 2.0,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "eac0bfa77fecc659c6292d3a351dd492271c8414772a518cb4a6a6303ac5f519",
+      "positions_sha256": "8aa083a46694fde543950e5187118b5fb16ac0a2613d0b5ca41fe389d6d17af1",
+      "duration_s": 165.4,
+      "base_path_m": 22.742614900763876,
+      "first_success_s": 159.9,
+      "first_all_contained_s": 159.9,
+      "inside": [
+        true,
+        true,
+        true
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 13.0,
+          "peak_center_height_m": 0.7064624648193149,
+          "paired_contact_above_50cm_s": 25.25,
+          "peak_per_finger_N": 2.617563869792634,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 54.150000000000006,
+          "first_contained_s": 54.150000000000006,
+          "final_tilt_deg": 0.0006305053347112001,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.08105473033440719,
+              -0.06941480702683553,
+              -0.1900044331443728
+            ],
+            "cylinder_wall_margin_mm": 66.94470846348693,
+            "cylinder_bottom_margin_mm": -0.004792923534377436,
+            "cylinder_top_margin_mm": 389.0040733652112
+          },
+          "last_second_drift_mm": 0.0009565245769908923
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 13.0,
+          "peak_center_height_m": 0.706475714046248,
+          "paired_contact_above_50cm_s": 19.650000000000002,
+          "peak_per_finger_N": 2.6176482416370996,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 103.30000000000001,
+          "first_contained_s": 103.30000000000001,
+          "final_tilt_deg": 0.0011320896896857907,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.07263757580396646,
+              -0.04968315076909274,
+              -0.19000446819621294
+            ],
+            "cylinder_wall_margin_mm": 75.36240916145661,
+            "cylinder_bottom_margin_mm": -0.005115977237388214,
+            "cylinder_top_margin_mm": 389.00382041518856
+          },
+          "last_second_drift_mm": 0.0011875575690287927
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 13.0,
+          "peak_center_height_m": 0.7065799348769074,
+          "paired_contact_above_50cm_s": 24.55,
+          "peak_per_finger_N": 2.617544081467374,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 159.9,
+          "first_contained_s": 159.9,
+          "final_tilt_deg": 0.0009520828019611245,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.0039052968005884223,
+              0.07864240114857911,
+              -0.1900044447428614
+            ],
+            "cylinder_wall_margin_mm": 69.35659305170964,
+            "cylinder_bottom_margin_mm": -0.0049888618510463,
+            "cylinder_top_margin_mm": 389.00390062387174
+          },
+          "last_second_drift_mm": 0.0010508196426099181
+        }
+      ],
+      "contacts": {
+        "samples": 82700,
+        "dt_s": 0.002,
+        "peaks": {
+          "point_normal_N": {
+            "value": 21.237506505183646,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 27128,
+            "step_end_s": 54.256
+          },
+          "depth_mm": {
+            "value": 5.568769656904309,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 27128,
+            "step_end_s": 54.256
+          },
+          "pair_resultant_N": {
+            "value": 77.96432283765806,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 4,
+            "step_end_s": 0.008
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 2
+        }
+      }
+    }
+  ],
+  "10": [
+    {
+      "profile": "10",
+      "mujoco": "4.2.0",
+      "dt_ms": 1.0,
+      "exact_replay": true,
+      "actions": 3308,
+      "action_sha256": "a0902345eafd7bf0a9fb1bb8df9daeb455181e7093be5b680214f2b1c90fd1ec",
+      "positions_sha256": "df283df4363ee89651673ac0cc0a435538db0a6490447f8345fbb9b60cf888ff",
+      "duration_s": 165.4,
+      "base_path_m": 22.743199523492848,
+      "first_success_s": 160.10000000000002,
+      "first_all_contained_s": 159.9,
+      "inside": [
+        true,
+        true,
+        true
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 23.0,
+          "peak_center_height_m": 0.7058557119485098,
+          "paired_contact_above_50cm_s": 25.25,
+          "peak_per_finger_N": 2.6870593896756807,
+          "peak_surge_during_carry_mm": 13.251694713994837,
+          "first_inside_s": 54.150000000000006,
+          "first_contained_s": 54.150000000000006,
+          "final_tilt_deg": 89.99887624923457,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.13615291042108213,
+              0.014490660927279013,
+              -0.218002968275387
+            ],
+            "cylinder_wall_margin_mm": -0.00038006699511206055,
+            "cylinder_bottom_margin_mm": -0.004220565623790085,
+            "cylinder_top_margin_mm": 445.00171598515027
+          },
+          "last_second_drift_mm": 0.004365896792390352
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 23.0,
+          "peak_center_height_m": 0.7058710411331798,
+          "paired_contact_above_50cm_s": 19.650000000000002,
+          "peak_per_finger_N": 2.6564711280122495,
+          "peak_surge_during_carry_mm": 10.360149521230655,
+          "first_inside_s": 103.30000000000001,
+          "first_contained_s": 103.30000000000001,
+          "final_tilt_deg": 89.99895386045158,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.13750332637379584,
+              0.0695557478242559,
+              -0.2180029999586753
+            ],
+            "cylinder_wall_margin_mm": -0.00044199372080389043,
+            "cylinder_bottom_margin_mm": -0.004169273822948738,
+            "cylinder_top_margin_mm": 445.00183064352774
+          },
+          "last_second_drift_mm": 0.002488059006777279
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 23.0,
+          "peak_center_height_m": 0.7059718188604525,
+          "paired_contact_above_50cm_s": 24.55,
+          "peak_per_finger_N": 2.67231603003267,
+          "peak_surge_during_carry_mm": 12.993377732258274,
+          "first_inside_s": 159.9,
+          "first_contained_s": 159.9,
+          "final_tilt_deg": 89.99885496661025,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.10538902254291155,
+              0.12483891446781557,
+              -0.21800297503066168
+            ],
+            "cylinder_wall_margin_mm": -0.00038618058280370793,
+            "cylinder_bottom_margin_mm": -0.00423847994542037,
+            "cylinder_top_margin_mm": 445.00171158137795
+          },
+          "last_second_drift_mm": 0.004256601132711593
+        }
+      ],
+      "contacts": {
+        "samples": 165400,
+        "dt_s": 0.001,
+        "peaks": {
+          "point_normal_N": {
+            "value": 55.35082921983493,
+            "pair": [
+              "body/40/can__of__soda.n.01_2",
+              "body/42/can__of__soda.n.01_3"
+            ],
+            "sample": 159985,
+            "step_end_s": 159.985
+          },
+          "depth_mm": {
+            "value": 2.7640331080518497,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 54254,
+            "step_end_s": 54.254
+          },
+          "pair_resultant_N": {
+            "value": 128.1360957925982,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 54254,
+            "step_end_s": 54.254
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "profile": "10",
+      "mujoco": "4.2.0",
+      "dt_ms": 0.5,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "a0902345eafd7bf0a9fb1bb8df9daeb455181e7093be5b680214f2b1c90fd1ec",
+      "positions_sha256": "d9a6f07b9b9fa10ee551fd282de3ebbee3cc9bdae016450e9b2a0c32af0bdcb5",
+      "duration_s": 165.4,
+      "base_path_m": 22.74354187894736,
+      "first_success_s": 159.9,
+      "first_all_contained_s": 159.9,
+      "inside": [
+        true,
+        true,
+        true
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 23.0,
+          "peak_center_height_m": 0.7058253699242343,
+          "paired_contact_above_50cm_s": 25.25,
+          "peak_per_finger_N": 2.6847261905448025,
+          "peak_surge_during_carry_mm": 13.288473809050814,
+          "first_inside_s": 54.150000000000006,
+          "first_contained_s": 54.150000000000006,
+          "final_tilt_deg": 0.0003236297675552137,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.08353630373640766,
+              -0.06522545397572833,
+              -0.19000153242535284
+            ],
+            "cylinder_wall_margin_mm": 64.46340829037237,
+            "cylinder_bottom_margin_mm": -0.001714231329420779,
+            "cylinder_top_margin_mm": 389.00135061937624
+          },
+          "last_second_drift_mm": 0.00015386633118398684
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 23.0,
+          "peak_center_height_m": 0.7058404716350709,
+          "paired_contact_above_50cm_s": 19.650000000000002,
+          "peak_per_finger_N": 2.6565304869506194,
+          "peak_surge_during_carry_mm": 10.38331124947554,
+          "first_inside_s": 103.30000000000001,
+          "first_contained_s": 103.30000000000001,
+          "final_tilt_deg": 0.00022552394908001455,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.07273619321209762,
+              -0.04516846646190058,
+              -0.19000152310623844
+            ],
+            "cylinder_wall_margin_mm": 75.26376469083974,
+            "cylinder_bottom_margin_mm": -0.0016487379600749197,
+            "cylinder_top_margin_mm": 389.0013974745168
+          },
+          "last_second_drift_mm": 0.0003210376219447105
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 23.0,
+          "peak_center_height_m": 0.7059420625429649,
+          "paired_contact_above_50cm_s": 24.55,
+          "peak_per_finger_N": 2.672398612296657,
+          "peak_surge_during_carry_mm": 13.010570268779023,
+          "first_inside_s": 159.9,
+          "first_contained_s": 159.9,
+          "final_tilt_deg": 0.0003673330727267505,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.006016297458781101,
+              0.09003924856334097,
+              -0.19000153484093635
+            ],
+            "cylinder_wall_margin_mm": 57.960369524287714,
+            "cylinder_bottom_margin_mm": -0.0017430530151116286,
+            "cylinder_top_margin_mm": 389.00132662885756
+          },
+          "last_second_drift_mm": 0.0002469723664236208
+        }
+      ],
+      "contacts": {
+        "samples": 330800,
+        "dt_s": 0.0005,
+        "peaks": {
+          "point_normal_N": {
+            "value": 41.42685213398103,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 206807,
+            "step_end_s": 103.40350000000001
+          },
+          "depth_mm": {
+            "value": 1.8386514843053956,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/40/can__of__soda.n.01_2"
+            ],
+            "sample": 206810,
+            "step_end_s": 103.405
+          },
+          "pair_resultant_N": {
+            "value": 113.25442777866623,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 206807,
+            "step_end_s": 103.40350000000001
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "profile": "10",
+      "mujoco": "4.2.0",
+      "dt_ms": 2.0,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "a0902345eafd7bf0a9fb1bb8df9daeb455181e7093be5b680214f2b1c90fd1ec",
+      "positions_sha256": "aa0351508e0a33634167b8ce44bfa439463cfc639b6df82d81570f3577e92228",
+      "duration_s": 165.4,
+      "base_path_m": 22.742521144570343,
+      "first_success_s": 160.15,
+      "first_all_contained_s": 159.9,
+      "inside": [
+        true,
+        false,
+        false
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 23.0,
+          "peak_center_height_m": 0.705916977457965,
+          "paired_contact_above_50cm_s": 25.25,
+          "peak_per_finger_N": 2.6848728593239484,
+          "peak_surge_during_carry_mm": 13.313166433048547,
+          "first_inside_s": 54.150000000000006,
+          "first_contained_s": 54.150000000000006,
+          "final_tilt_deg": 0.0011810880716125137,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.08367052920605861,
+              -0.061384910488183335,
+              -0.19000615379804076
+            ],
+            "cylinder_wall_margin_mm": 64.32861364265945,
+            "cylinder_bottom_margin_mm": -0.006836844369396966,
+            "cylinder_top_margin_mm": 389.0054707517121
+          },
+          "last_second_drift_mm": 0.0008887060857767527
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 23.0,
+          "peak_center_height_m": 0.7059327378496244,
+          "paired_contact_above_50cm_s": 19.650000000000002,
+          "peak_per_finger_N": 2.6581481401996294,
+          "peak_surge_during_carry_mm": 10.34371806629883,
+          "first_inside_s": 103.30000000000001,
+          "first_contained_s": 103.30000000000001,
+          "final_tilt_deg": 89.9955112446859,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.08733259103012198,
+              0.0709231447879118,
+              -0.2180120740602896
+            ],
+            "cylinder_wall_margin_mm": 24.34041836742698,
+            "cylinder_bottom_margin_mm": -0.016844517622398303,
+            "cylinder_top_margin_mm": 445.0073036029568
+          },
+          "last_second_drift_mm": 0.31715776262940876
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 23.0,
+          "peak_center_height_m": 0.7060329690828425,
+          "paired_contact_above_50cm_s": 24.55,
+          "peak_per_finger_N": 2.6731971958900544,
+          "peak_surge_during_carry_mm": 12.945940018118623,
+          "first_inside_s": 159.9,
+          "first_contained_s": 159.9,
+          "final_tilt_deg": 89.99556142044051,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.09511715587777225,
+              0.12256768970014564,
+              -0.21801207406184908
+            ],
+            "cylinder_wall_margin_mm": 0.34788094452180285,
+            "cylinder_bottom_margin_mm": -0.01684451278587129,
+            "cylinder_top_margin_mm": 445.0073036109123
+          },
+          "last_second_drift_mm": 0.02158076589277329
+        }
+      ],
+      "contacts": {
+        "samples": 82700,
+        "dt_s": 0.002,
+        "peaks": {
+          "point_normal_N": {
+            "value": 30.056004225065255,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/42/can__of__soda.n.01_3"
+            ],
+            "sample": 80005,
+            "step_end_s": 160.01
+          },
+          "depth_mm": {
+            "value": 6.903762074895862,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/40/can__of__soda.n.01_2"
+            ],
+            "sample": 51703,
+            "step_end_s": 103.406
+          },
+          "pair_resultant_N": {
+            "value": 85.72824871553007,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 51703,
+            "step_end_s": 103.406
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 1
+        }
+      }
+    }
+  ],
+  "50": [
+    {
+      "profile": "50",
+      "mujoco": "4.2.0",
+      "dt_ms": 1.0,
+      "exact_replay": true,
+      "actions": 3308,
+      "action_sha256": "cb76e5ce6f4837123f95d5867d4d2da6bbf4f34828ba6130581e327bc37d1b46",
+      "positions_sha256": "d992dbcc7c0b435c3a0fc734b003b7d16bc59a70dd43109027887a523ac68667",
+      "duration_s": 165.4,
+      "base_path_m": 22.742998271887167,
+      "first_success_s": null,
+      "first_all_contained_s": 159.9,
+      "inside": [
+        false,
+        false,
+        false
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 63.0,
+          "peak_center_height_m": 0.7038714129604884,
+          "paired_contact_above_50cm_s": 25.25,
+          "peak_per_finger_N": 2.762385030973439,
+          "peak_surge_during_carry_mm": 3.095658926825742,
+          "first_inside_s": 54.150000000000006,
+          "first_contained_s": 54.150000000000006,
+          "final_tilt_deg": 89.99760684099097,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.024473462154209636,
+              -0.06425328042536256,
+              -0.2180038654235537
+            ],
+            "cylinder_wall_margin_mm": 79.85959385845717,
+            "cylinder_bottom_margin_mm": -0.006341193502984455,
+            "cylinder_top_margin_mm": 445.0013896536044
+          },
+          "last_second_drift_mm": 0.07720681927050731
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 63.0,
+          "peak_center_height_m": 0.7038839641693803,
+          "paired_contact_above_50cm_s": 19.649,
+          "peak_per_finger_N": 2.7474924253799102,
+          "peak_surge_during_carry_mm": 1.8619930537146916,
+          "first_inside_s": 103.30000000000001,
+          "first_contained_s": 103.30000000000001,
+          "final_tilt_deg": 89.99761823069518,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.058463907760841004,
+              0.0638175045212394,
+              -0.2180038654235351
+            ],
+            "cylinder_wall_margin_mm": 50.725318481769335,
+            "cylinder_bottom_margin_mm": -0.006341193147546553,
+            "cylinder_top_margin_mm": 445.0013896539227
+          },
+          "last_second_drift_mm": 0.008190836111401315
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 63.0,
+          "peak_center_height_m": 0.703986459702981,
+          "paired_contact_above_50cm_s": 24.55,
+          "peak_per_finger_N": 2.756456998632304,
+          "peak_surge_during_carry_mm": 2.6119490157406595,
+          "first_inside_s": 159.9,
+          "first_contained_s": 159.9,
+          "final_tilt_deg": 89.99774225542708,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.08270018257470901,
+              0.013730168699410534,
+              -0.21800386542353492
+            ],
+            "cylinder_wall_margin_mm": 35.28115233845055,
+            "cylinder_bottom_margin_mm": -0.006341189651565271,
+            "cylinder_top_margin_mm": 445.00138965741826
+          },
+          "last_second_drift_mm": 0.0006654299096271062
+        }
+      ],
+      "contacts": {
+        "samples": 165400,
+        "dt_s": 0.001,
+        "peaks": {
+          "point_normal_N": {
+            "value": 106.0435897270397,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 103379,
+            "step_end_s": 103.379
+          },
+          "depth_mm": {
+            "value": 1.9345879091589604,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/40/can__of__soda.n.01_2"
+            ],
+            "sample": 103398,
+            "step_end_s": 103.398
+          },
+          "pair_resultant_N": {
+            "value": 185.45342542789982,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 54250,
+            "step_end_s": 54.25
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "profile": "50",
+      "mujoco": "4.2.0",
+      "dt_ms": 0.5,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "cb76e5ce6f4837123f95d5867d4d2da6bbf4f34828ba6130581e327bc37d1b46",
+      "positions_sha256": "50dab825395a73788be877620dcd688c3779771c0356af30700287394fe35465",
+      "duration_s": 165.4,
+      "base_path_m": 22.743337914774905,
+      "first_success_s": 159.9,
+      "first_all_contained_s": 159.9,
+      "inside": [
+        true,
+        true,
+        true
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 63.0,
+          "peak_center_height_m": 0.703841647283523,
+          "paired_contact_above_50cm_s": 25.25,
+          "peak_per_finger_N": 2.762417122377876,
+          "peak_surge_during_carry_mm": 3.0980045620558907,
+          "first_inside_s": 54.150000000000006,
+          "first_contained_s": 54.150000000000006,
+          "final_tilt_deg": 0.0004545941811591786,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.07562888554228274,
+              -0.06874304638385768,
+              -0.19000196627729718
+            ],
+            "cylinder_wall_margin_mm": 72.37085488534245,
+            "cylinder_bottom_margin_mm": -0.002218799297536156,
+            "cylinder_top_margin_mm": 389.0017137552968
+          },
+          "last_second_drift_mm": 0.00036998271159827015
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 63.0,
+          "peak_center_height_m": 0.7038538537904218,
+          "paired_contact_above_50cm_s": 19.6495,
+          "peak_per_finger_N": 2.7475036331172795,
+          "peak_surge_during_carry_mm": 1.8642703937511729,
+          "first_inside_s": 103.30000000000001,
+          "first_contained_s": 103.30000000000001,
+          "final_tilt_deg": 0.00035584544046840543,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.09160187636202188,
+              -0.04125227789370322,
+              -0.19000195634785472
+            ],
+            "cylinder_wall_margin_mm": 56.397920523215205,
+            "cylinder_bottom_margin_mm": -0.0021441973406532977,
+            "cylinder_top_margin_mm": 389.00176849836873
+          },
+          "last_second_drift_mm": 0.00048745112081286673
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 63.0,
+          "peak_center_height_m": 0.7039567325080642,
+          "paired_contact_above_50cm_s": 24.55,
+          "peak_per_finger_N": 2.756492125595102,
+          "peak_surge_during_carry_mm": 2.6125041334435206,
+          "first_inside_s": 159.9,
+          "first_contained_s": 159.9,
+          "final_tilt_deg": 0.0004115985989338601,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.0012144261098066763,
+              0.07901065314469034,
+              -0.1900019626905709
+            ],
+            "cylinder_wall_margin_mm": 68.98900628000516,
+            "cylinder_bottom_margin_mm": -0.0021825358455171417,
+            "cylinder_top_margin_mm": 389.0017428452963
+          },
+          "last_second_drift_mm": 0.00031845486542288496
+        }
+      ],
+      "contacts": {
+        "samples": 330800,
+        "dt_s": 0.0005,
+        "peaks": {
+          "point_normal_N": {
+            "value": 98.87220741813601,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 108500,
+            "step_end_s": 54.25
+          },
+          "depth_mm": {
+            "value": 2.433417336149393,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 108502,
+            "step_end_s": 54.251
+          },
+          "pair_resultant_N": {
+            "value": 234.10230355703794,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 108500,
+            "step_end_s": 54.25
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "profile": "50",
+      "mujoco": "4.2.0",
+      "dt_ms": 2.0,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "cb76e5ce6f4837123f95d5867d4d2da6bbf4f34828ba6130581e327bc37d1b46",
+      "positions_sha256": "5ad8d141e00117496d2694c2bb7839e885ac0f0343461ef86a7572b1430fca42",
+      "duration_s": 165.4,
+      "base_path_m": 22.742322888860166,
+      "first_success_s": 159.9,
+      "first_all_contained_s": 159.9,
+      "inside": [
+        true,
+        true,
+        true
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 63.0,
+          "peak_center_height_m": 0.7039285711483616,
+          "paired_contact_above_50cm_s": 25.25,
+          "peak_per_finger_N": 2.76231852196646,
+          "peak_surge_during_carry_mm": 3.0899338215264818,
+          "first_inside_s": 54.150000000000006,
+          "first_contained_s": 54.150000000000006,
+          "final_tilt_deg": 0.0016927078314684359,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.08409681599102875,
+              -0.0696276120295518,
+              -0.19000786552838866
+            ],
+            "cylinder_wall_margin_mm": 63.90221198292009,
+            "cylinder_bottom_margin_mm": -0.008820244433695168,
+            "cylinder_top_margin_mm": 389.0069108123436
+          },
+          "last_second_drift_mm": 0.0013857765452007654
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 63.0,
+          "peak_center_height_m": 0.7039413979755424,
+          "paired_contact_above_50cm_s": 19.650000000000002,
+          "peak_per_finger_N": 2.7474666666287417,
+          "peak_surge_during_carry_mm": 1.8603175773401934,
+          "first_inside_s": 103.30000000000001,
+          "first_contained_s": 103.30000000000001,
+          "final_tilt_deg": 0.002213510883726059,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.07878801633357006,
+              -0.04943348282328448,
+              -0.19000788518434453
+            ],
+            "cylinder_wall_margin_mm": 69.21176291672084,
+            "cylinder_bottom_margin_mm": -0.009140115000728921,
+            "cylinder_top_margin_mm": 389.0066302536883
+          },
+          "last_second_drift_mm": 0.0017294773916781958
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 63.0,
+          "peak_center_height_m": 0.7040445815866789,
+          "paired_contact_above_50cm_s": 24.55,
+          "peak_per_finger_N": 2.756390882078491,
+          "peak_surge_during_carry_mm": 2.610221428030191,
+          "first_inside_s": 159.9,
+          "first_contained_s": 159.9,
+          "final_tilt_deg": 0.0014770982381805795,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.005630811185307093,
+              0.07847393916203388,
+              -0.19000782811193442
+            ],
+            "cylinder_wall_margin_mm": 69.52453120512867,
+            "cylinder_bottom_margin_mm": -0.008658864957516998,
+            "cylinder_top_margin_mm": 389.0069973589113
+          },
+          "last_second_drift_mm": 0.0018182733620864336
+        }
+      ],
+      "contacts": {
+        "samples": 82700,
+        "dt_s": 0.002,
+        "peaks": {
+          "point_normal_N": {
+            "value": 63.28437460441984,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 27126,
+            "step_end_s": 54.252
+          },
+          "depth_mm": {
+            "value": 4.724972289314364,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 27126,
+            "step_end_s": 54.252
+          },
+          "pair_resultant_N": {
+            "value": 159.94250545983093,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 27126,
+            "step_end_s": 54.252
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    }
+  ],
+  "165": [
+    {
+      "profile": "165",
+      "mujoco": "4.2.0",
+      "dt_ms": 1.0,
+      "exact_replay": true,
+      "actions": 3308,
+      "action_sha256": "191c039f1ace99d335e148fb619e346df05b99eb0a96aea1b408ddf9e2d1060d",
+      "positions_sha256": "7a15cf230f577d512ef97bffda11d4c5195a04c244f19e1ed3501955f0f66c6f",
+      "duration_s": 165.4,
+      "base_path_m": 22.743024452880803,
+      "first_success_s": 160.0,
+      "first_all_contained_s": 159.85000000000002,
+      "inside": [
+        false,
+        true,
+        false
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 178.00000000000003,
+          "peak_center_height_m": 0.6986624762224488,
+          "paired_contact_above_50cm_s": 25.231,
+          "peak_per_finger_N": 2.9030780134744205,
+          "peak_surge_during_carry_mm": 1.9852441949084303,
+          "first_inside_s": 54.1,
+          "first_contained_s": 54.1,
+          "final_tilt_deg": 89.99903538677663,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.035867805641356575,
+              -0.026583939682705122,
+              -0.2180028056354868
+            ],
+            "cylinder_wall_margin_mm": 85.06923397508592,
+            "cylinder_bottom_margin_mm": -0.004142447099043933,
+            "cylinder_top_margin_mm": 445.0014688238745
+          },
+          "last_second_drift_mm": 0.07373049460061348
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 178.00000000000003,
+          "peak_center_height_m": 0.6986739201629706,
+          "paired_contact_above_50cm_s": 19.63,
+          "peak_per_finger_N": 2.8619550915668057,
+          "peak_surge_during_carry_mm": 1.0401536553594013,
+          "first_inside_s": 103.25,
+          "first_contained_s": 103.25,
+          "final_tilt_deg": 89.9989269350527,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.13787534031677548,
+              0.023593153785474948,
+              -0.2180028018216293
+            ],
+            "cylinder_wall_margin_mm": -0.00010665370007295616,
+            "cylinder_bottom_margin_mm": -0.004147536246924821,
+            "cylinder_top_margin_mm": 445.0014561070116
+          },
+          "last_second_drift_mm": 0.0013357566798827825
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 178.00000000000003,
+          "peak_center_height_m": 0.6987746779736789,
+          "paired_contact_above_50cm_s": 24.534,
+          "peak_per_finger_N": 2.887101774128733,
+          "peak_surge_during_carry_mm": 1.7044367870094916,
+          "first_inside_s": 159.85000000000002,
+          "first_contained_s": 159.85000000000002,
+          "final_tilt_deg": 89.99845193089845,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.034992763858137585,
+              0.11998784216972153,
+              -0.21800280563922778
+            ],
+            "cylinder_wall_margin_mm": 8.05551896293144,
+            "cylinder_bottom_margin_mm": -0.004142459989829594,
+            "cylinder_top_margin_mm": 445.00146881846575
+          },
+          "last_second_drift_mm": 0.10469825950509036
+        }
+      ],
+      "contacts": {
+        "samples": 165400,
+        "dt_s": 0.001,
+        "peaks": {
+          "point_normal_N": {
+            "value": 466.32261773660116,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/40/can__of__soda.n.01_2"
+            ],
+            "sample": 103366,
+            "step_end_s": 103.366
+          },
+          "depth_mm": {
+            "value": 5.683703041268219,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/42/can__of__soda.n.01_3"
+            ],
+            "sample": 159978,
+            "step_end_s": 159.978
+          },
+          "pair_resultant_N": {
+            "value": 511.54136512365505,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 103366,
+            "step_end_s": 103.366
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 1,
+          "depth_mm": 1
+        }
+      }
+    },
+    {
+      "profile": "165",
+      "mujoco": "4.2.0",
+      "dt_ms": 0.5,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "191c039f1ace99d335e148fb619e346df05b99eb0a96aea1b408ddf9e2d1060d",
+      "positions_sha256": "9cbe96338b7cf14ea32572cf2ea65fac683b3f0d67e5e8ab57fc77c9404530db",
+      "duration_s": 165.4,
+      "base_path_m": 22.743359709718078,
+      "first_success_s": null,
+      "first_all_contained_s": 159.85000000000002,
+      "inside": [
+        true,
+        false,
+        false
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 178.00000000000003,
+          "peak_center_height_m": 0.6986582205825552,
+          "paired_contact_above_50cm_s": 25.231,
+          "peak_per_finger_N": 2.9031096856814087,
+          "peak_surge_during_carry_mm": 1.9865169342704443,
+          "first_inside_s": 54.1,
+          "first_contained_s": 54.1,
+          "final_tilt_deg": 89.99908952874384,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.004868936599638699,
+              0.14800004102559164,
+              -0.21800279308798
+            ],
+            "cylinder_wall_margin_mm": -4.457591971929187e-05,
+            "cylinder_bottom_margin_mm": -0.0041285198251125865,
+            "cylinder_top_margin_mm": 445.00145765613485
+          },
+          "last_second_drift_mm": 0.0003850923085897141
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 178.00000000000003,
+          "peak_center_height_m": 0.698669681765163,
+          "paired_contact_above_50cm_s": 19.631,
+          "peak_per_finger_N": 2.861957744094868,
+          "peak_surge_during_carry_mm": 1.0419383227766725,
+          "first_inside_s": 103.25,
+          "first_contained_s": 103.25,
+          "final_tilt_deg": 89.99856055995718,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.09970901513946032,
+              -0.11166727682088397,
+              -0.21800280563878768
+            ],
+            "cylinder_wall_margin_mm": 0.09000372476439256,
+            "cylinder_bottom_margin_mm": -0.004142456681038853,
+            "cylinder_top_margin_mm": 445.0014688208944
+          },
+          "last_second_drift_mm": 0.0019360557090016023
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 178.00000000000003,
+          "peak_center_height_m": 0.6987700160824339,
+          "paired_contact_above_50cm_s": 24.5345,
+          "peak_per_finger_N": 2.8871587932364715,
+          "peak_surge_during_carry_mm": 1.707159107476582,
+          "first_inside_s": 159.85000000000002,
+          "first_contained_s": 159.85000000000002,
+          "final_tilt_deg": 89.99916967816978,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.11322091205395553,
+              0.09201770549337115,
+              -0.2180028035421485
+            ],
+            "cylinder_wall_margin_mm": -1.948992305045305e-05,
+            "cylinder_bottom_margin_mm": -0.004147305889927455,
+            "cylinder_top_margin_mm": 445.0014597784071
+          },
+          "last_second_drift_mm": 0.0013106632771020285
+        }
+      ],
+      "contacts": {
+        "samples": 330800,
+        "dt_s": 0.0005,
+        "peaks": {
+          "point_normal_N": {
+            "value": 433.79090760990084,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 108430,
+            "step_end_s": 54.215
+          },
+          "depth_mm": {
+            "value": 3.6479903097678883,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/40/can__of__soda.n.01_2"
+            ],
+            "sample": 206761,
+            "step_end_s": 103.3805
+          },
+          "pair_resultant_N": {
+            "value": 474.8083003746899,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 108430,
+            "step_end_s": 54.215
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "profile": "165",
+      "mujoco": "4.2.0",
+      "dt_ms": 2.0,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "191c039f1ace99d335e148fb619e346df05b99eb0a96aea1b408ddf9e2d1060d",
+      "positions_sha256": "58721726167a94b92480b0d35066585a608b2fcf3608de36200c0488fd3aafcd",
+      "duration_s": 165.4,
+      "base_path_m": 22.742357680128013,
+      "first_success_s": 159.85000000000002,
+      "first_all_contained_s": 159.85000000000002,
+      "inside": [
+        true,
+        true,
+        true
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 178.00000000000003,
+          "peak_center_height_m": 0.698662536503687,
+          "paired_contact_above_50cm_s": 25.236,
+          "peak_per_finger_N": 2.903026895899041,
+          "peak_surge_during_carry_mm": 1.9805064026313761,
+          "first_inside_s": 54.1,
+          "first_contained_s": 54.1,
+          "final_tilt_deg": 0.00027798036064204156,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.06657063384346604,
+              -0.06752703539901002,
+              -0.1900056248391953
+            ],
+            "cylinder_wall_margin_mm": 80.47279166986395,
+            "cylinder_bottom_margin_mm": -0.005760823661847547,
+            "cylinder_top_margin_mm": 389.00548885472875
+          },
+          "last_second_drift_mm": 0.0016956016248124348
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 178.00000000000003,
+          "peak_center_height_m": 0.6986754610449241,
+          "paired_contact_above_50cm_s": 19.636,
+          "peak_per_finger_N": 2.8620111841015685,
+          "peak_surge_during_carry_mm": 1.0397556351700525,
+          "first_inside_s": 103.25,
+          "first_contained_s": 103.25,
+          "final_tilt_deg": 0.0015726014607766914,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.045496558688161666,
+              -0.024068601868909106,
+              -0.19000569627891312
+            ],
+            "cylinder_wall_margin_mm": 102.50273131301103,
+            "cylinder_bottom_margin_mm": -0.006594527369153946,
+            "cylinder_top_margin_mm": 389.00479803045704
+          },
+          "last_second_drift_mm": 0.0013115886367455188
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 178.00000000000003,
+          "peak_center_height_m": 0.6987763345238486,
+          "paired_contact_above_50cm_s": 24.536,
+          "peak_per_finger_N": 2.8869994443633082,
+          "peak_surge_during_carry_mm": 1.6987046451439456,
+          "first_inside_s": 159.85000000000002,
+          "first_contained_s": 159.85000000000002,
+          "final_tilt_deg": 0.001558727416793958,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.008658337057726055,
+              0.08013486472057901,
+              -0.19000570942995582
+            ],
+            "cylinder_wall_margin_mm": 67.86353388954605,
+            "cylinder_bottom_margin_mm": -0.006594576461092794,
+            "cylinder_top_margin_mm": 389.0048242834505
+          },
+          "last_second_drift_mm": 0.0013068722233838684
+        }
+      ],
+      "contacts": {
+        "samples": 82700,
+        "dt_s": 0.002,
+        "peaks": {
+          "point_normal_N": {
+            "value": 220.04705716519675,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/40/can__of__soda.n.01_2"
+            ],
+            "sample": 51684,
+            "step_end_s": 103.36800000000001
+          },
+          "depth_mm": {
+            "value": 5.738259322498288,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/42/can__of__soda.n.01_3"
+            ],
+            "sample": 79985,
+            "step_end_s": 159.97
+          },
+          "pair_resultant_N": {
+            "value": 261.1427108259297,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 51684,
+            "step_end_s": 103.36800000000001
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 3
+        }
+      }
+    }
+  ],
+  "baseline": [
+    {
+      "profile": "baseline",
+      "mujoco": "4.2.0",
+      "dt_ms": 1.0,
+      "exact_replay": true,
+      "actions": 3308,
+      "action_sha256": "411178ae55d3b041ca1b6c39d0ee4cc19501cedba2ae23943ed275230226e54b",
+      "positions_sha256": "dc2e769b8ccb679ed8b2a2bc8b731dfd730902f13802a454fd789c82984aa387",
+      "duration_s": 165.4,
+      "base_path_m": 22.743417696086247,
+      "first_success_s": null,
+      "first_all_contained_s": null,
+      "inside": [
+        false,
+        false,
+        false
+      ],
+      "contained": [
+        false,
+        false,
+        false
+      ],
+      "all_contained_last_second": false,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.0612,
+          "paired_contact_above_50cm_s": 0.0,
+          "peak_per_finger_N": 3.6398402703590893,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": null,
+          "first_contained_s": null,
+          "final_tilt_deg": 2.2588727439225506e-06,
+          "final_geometry": {
+            "center_in_bin_m": [
+              4.684121379800079,
+              -1.0317827588101038,
+              -0.1990109612305717
+            ],
+            "cylinder_wall_margin_mm": -4536.1213798004455,
+            "cylinder_bottom_margin_mm": -9.010963374009188,
+            "cylinder_top_margin_mm": 398.01095908713427
+          },
+          "last_second_drift_mm": 2.622210134993637e-08
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.0612,
+          "paired_contact_above_50cm_s": 0.0,
+          "peak_per_finger_N": 3.615725949169816,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": null,
+          "first_contained_s": null,
+          "final_tilt_deg": 0.0,
+          "final_geometry": {
+            "center_in_bin_m": [
+              2.1757618858137304,
+              -1.1334056951282618,
+              -0.19901096123057163
+            ],
+            "cylinder_wall_margin_mm": -2027.7618858140856,
+            "cylinder_bottom_margin_mm": -9.010962934003047,
+            "cylinder_top_margin_mm": 398.0109595271402
+          },
+          "last_second_drift_mm": 2.6313906004699087e-08
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.0612,
+          "paired_contact_above_50cm_s": 0.0,
+          "peak_per_finger_N": 3.604904210362129,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": null,
+          "first_contained_s": null,
+          "final_tilt_deg": 0.0,
+          "final_geometry": {
+            "center_in_bin_m": [
+              4.280435241407261,
+              -1.728362545809405,
+              -0.19901096123057163
+            ],
+            "cylinder_wall_margin_mm": -4132.435241407325,
+            "cylinder_bottom_margin_mm": -9.010962785584658,
+            "cylinder_top_margin_mm": 398.0109596755585
+          },
+          "last_second_drift_mm": 2.632480888231502e-08
+        }
+      ],
+      "contacts": {
+        "samples": 165400,
+        "dt_s": 0.001,
+        "peaks": {
+          "point_normal_N": {
+            "value": 19.26908517987629,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 7,
+            "step_end_s": 0.007
+          },
+          "depth_mm": {
+            "value": 0.4757423670133238,
+            "pair": [
+              "body/23/left_gripper_finger_link1",
+              "body/40/can__of__soda.n.01_3"
+            ],
+            "sample": 132980,
+            "step_end_s": 132.98
+          },
+          "pair_resultant_N": {
+            "value": 77.07634071950515,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 7,
+            "step_end_s": 0.007
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "profile": "baseline",
+      "mujoco": "4.2.0",
+      "dt_ms": 0.5,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "411178ae55d3b041ca1b6c39d0ee4cc19501cedba2ae23943ed275230226e54b",
+      "positions_sha256": "e2564ddb3203cde4da630438f099a98d267c03f29db5d004fa41f0f4c36bbe5b",
+      "duration_s": 165.4,
+      "base_path_m": 22.74375113782408,
+      "first_success_s": null,
+      "first_all_contained_s": null,
+      "inside": [
+        false,
+        false,
+        false
+      ],
+      "contained": [
+        false,
+        false,
+        false
+      ],
+      "all_contained_last_second": false,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.0612,
+          "paired_contact_above_50cm_s": 0.0,
+          "peak_per_finger_N": 3.5638040923888656,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": null,
+          "first_contained_s": null,
+          "final_tilt_deg": 1.9090959104164224e-06,
+          "final_geometry": {
+            "center_in_bin_m": [
+              4.684136276638962,
+              -1.0317498097406785,
+              -0.19901096123057208
+            ],
+            "cylinder_wall_margin_mm": -4536.136276639327,
+            "cylinder_bottom_margin_mm": -9.010962330132342,
+            "cylinder_top_margin_mm": 398.01096013101176
+          },
+          "last_second_drift_mm": 2.1446264458950033e-08
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.0612,
+          "paired_contact_above_50cm_s": 0.0,
+          "peak_per_finger_N": 3.5530869875241526,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": null,
+          "first_contained_s": null,
+          "final_tilt_deg": 2.091309789151873e-06,
+          "final_geometry": {
+            "center_in_bin_m": [
+              2.175576418617115,
+              -1.1334539470355403,
+              -0.19901096123057208
+            ],
+            "cylinder_wall_margin_mm": -2027.5764186173096,
+            "cylinder_bottom_margin_mm": -9.010962435079998,
+            "cylinder_top_margin_mm": 398.01096002606414
+          },
+          "last_second_drift_mm": 2.1392029382307877e-08
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.0612,
+          "paired_contact_above_50cm_s": 0.0,
+          "peak_per_finger_N": 3.5341166983774697,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": null,
+          "first_contained_s": null,
+          "final_tilt_deg": 2.2588727439225506e-06,
+          "final_geometry": {
+            "center_in_bin_m": [
+              4.280345579701245,
+              -1.7280128258640735,
+              -0.1990109612305721
+            ],
+            "cylinder_wall_margin_mm": -4132.345579701391,
+            "cylinder_bottom_margin_mm": -9.010962531589346,
+            "cylinder_top_margin_mm": 398.0109599295549
+          },
+          "last_second_drift_mm": 2.1340035475028887e-08
+        }
+      ],
+      "contacts": {
+        "samples": 330800,
+        "dt_s": 0.0005,
+        "peaks": {
+          "point_normal_N": {
+            "value": 20.254758134392134,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 14,
+            "step_end_s": 0.007
+          },
+          "depth_mm": {
+            "value": 0.3390840764222407,
+            "pair": [
+              "body/23/left_gripper_finger_link1",
+              "body/40/can__of__soda.n.01_3"
+            ],
+            "sample": 265302,
+            "step_end_s": 132.651
+          },
+          "pair_resultant_N": {
+            "value": 81.01903253756853,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 14,
+            "step_end_s": 0.007
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "profile": "baseline",
+      "mujoco": "4.2.0",
+      "dt_ms": 2.0,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "411178ae55d3b041ca1b6c39d0ee4cc19501cedba2ae23943ed275230226e54b",
+      "positions_sha256": "58a1db666d4c722af3a45f902845cb12c0dd26969bd7aaefd18b63d9f8b8dfbf",
+      "duration_s": 165.4,
+      "base_path_m": 22.742777741720477,
+      "first_success_s": null,
+      "first_all_contained_s": null,
+      "inside": [
+        false,
+        false,
+        false
+      ],
+      "contained": [
+        false,
+        false,
+        false
+      ],
+      "all_contained_last_second": false,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.0612,
+          "paired_contact_above_50cm_s": 0.0,
+          "peak_per_finger_N": 3.7325881469708775,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": null,
+          "first_contained_s": null,
+          "final_tilt_deg": 1.4787793334710982e-06,
+          "final_geometry": {
+            "center_in_bin_m": [
+              4.684400410312497,
+              -1.031783429915741,
+              -0.19901096123057196
+            ],
+            "cylinder_wall_margin_mm": -4536.400410313317,
+            "cylinder_bottom_margin_mm": -9.010961230571969,
+            "cylinder_top_margin_mm": 398.0109612305719
+          },
+          "last_second_drift_mm": 3.569677051276817e-08
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.0612,
+          "paired_contact_above_50cm_s": 0.0,
+          "peak_per_finger_N": 3.731939270542028,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": null,
+          "first_contained_s": null,
+          "final_tilt_deg": 2.699869328381916e-06,
+          "final_geometry": {
+            "center_in_bin_m": [
+              2.1759518511210723,
+              -1.1335186443382073,
+              -0.19901096123057208
+            ],
+            "cylinder_wall_margin_mm": -2027.9518511217307,
+            "cylinder_bottom_margin_mm": -9.010962435079998,
+            "cylinder_top_margin_mm": 398.01096002606414
+          },
+          "last_second_drift_mm": 3.577893197181195e-08
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.0612,
+          "paired_contact_above_50cm_s": 0.0,
+          "peak_per_finger_N": 3.729636177028871,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": null,
+          "first_contained_s": null,
+          "final_tilt_deg": 2.4148365394514667e-06,
+          "final_geometry": {
+            "center_in_bin_m": [
+              4.280503300535003,
+              -1.7284595110228842,
+              -0.1990109612305719
+            ],
+            "cylinder_wall_margin_mm": -4132.503300535232,
+            "cylinder_bottom_margin_mm": -9.010962214048511,
+            "cylinder_top_margin_mm": 398.01096024709534
+          },
+          "last_second_drift_mm": 3.536223406200334e-08
+        }
+      ],
+      "contacts": {
+        "samples": 82700,
+        "dt_s": 0.002,
+        "peaks": {
+          "point_normal_N": {
+            "value": 19.491080709414515,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 4,
+            "step_end_s": 0.008
+          },
+          "depth_mm": {
+            "value": 0.9437859665395567,
+            "pair": [
+              "body/23/left_gripper_finger_link1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 13266,
+            "step_end_s": 26.532
+          },
+          "pair_resultant_N": {
+            "value": 77.96432283765806,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 4,
+            "step_end_s": 0.008
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    }
+  ],
+  "firm/baseline": [
+    {
+      "profile": "baseline",
+      "mujoco": "4.2.0",
+      "dt_ms": 1.0,
+      "exact_replay": true,
+      "actions": 3308,
+      "action_sha256": "449a7952c05b82183b0ecdcc4aa9f5fd28e1b8963e40e9024ff1e01824fb4e35",
+      "positions_sha256": "35c9d13ccd1be5ad8839be3174eb836db09541f5712c2b4cb812f9089018dc1f",
+      "duration_s": 165.4,
+      "base_path_m": 22.744504122228697,
+      "first_success_s": null,
+      "first_all_contained_s": 159.85000000000002,
+      "inside": [
+        false,
+        true,
+        true
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.6912989431890959,
+          "paired_contact_above_50cm_s": 25.226,
+          "peak_per_finger_N": 5.425199675976852,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 54.1,
+          "first_contained_s": 54.1,
+          "final_tilt_deg": 90.00118091930528,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.11651079282913981,
+              -0.0936827293141027,
+              -0.21800239182153563
+            ],
+            "cylinder_wall_margin_mm": 0.15979339876778798,
+            "cylinder_bottom_margin_mm": -0.0023918472369030552,
+            "cylinder_top_margin_mm": 445.00239179583434
+          },
+          "last_second_drift_mm": 0.0004053952742132652
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.6913101106206496,
+          "paired_contact_above_50cm_s": 19.617,
+          "peak_per_finger_N": 5.349817462908198,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 103.25,
+          "first_contained_s": 103.25,
+          "final_tilt_deg": 90.00121778797777,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.0026851907562560734,
+              0.11336631830128588,
+              -0.21800239181790215
+            ],
+            "cylinder_wall_margin_mm": 0.0012151197076593068,
+            "cylinder_bottom_margin_mm": -0.0023918437145192817,
+            "cylinder_top_margin_mm": 445.0023917920898
+          },
+          "last_second_drift_mm": 0.00033001171716273237
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.6914114749477235,
+          "paired_contact_above_50cm_s": 24.527,
+          "peak_per_finger_N": 5.393192319450689,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 159.85000000000002,
+          "first_contained_s": 159.85000000000002,
+          "final_tilt_deg": 179.99870791689233,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.10811238670195118,
+              0.11105014661452892,
+              -0.19000121782221227
+            ],
+            "cylinder_wall_margin_mm": 36.94953725880142,
+            "cylinder_bottom_margin_mm": -0.0014044111464536768,
+            "cylinder_top_margin_mm": 389.00103123327807
+          },
+          "last_second_drift_mm": 0.000289417832389735
+        }
+      ],
+      "contacts": {
+        "samples": 165400,
+        "dt_s": 0.001,
+        "peaks": {
+          "point_normal_N": {
+            "value": 1233.9496327208567,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 54241,
+            "step_end_s": 54.241
+          },
+          "depth_mm": {
+            "value": 2.126603372058685,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 54241,
+            "step_end_s": 54.241
+          },
+          "pair_resultant_N": {
+            "value": 1282.5179851230353,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 54241,
+            "step_end_s": 54.241
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 3,
+          "pair_resultant_N": 3,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "profile": "baseline",
+      "mujoco": "4.2.0",
+      "dt_ms": 0.5,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "449a7952c05b82183b0ecdcc4aa9f5fd28e1b8963e40e9024ff1e01824fb4e35",
+      "positions_sha256": "859d650fe9a41f9e651adfca6f5c86c4ea3e8e93a598cad14034857ecc47d3e1",
+      "duration_s": 165.4,
+      "base_path_m": 22.74484076143927,
+      "first_success_s": 160.20000000000002,
+      "first_all_contained_s": 159.85000000000002,
+      "inside": [
+        true,
+        true,
+        true
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.6913179406894197,
+          "paired_contact_above_50cm_s": 25.2135,
+          "peak_per_finger_N": 5.42529876434884,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 54.1,
+          "first_contained_s": 54.1,
+          "final_tilt_deg": 90.00086114911545,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.07512826174406004,
+              -0.14684842746029544,
+              -0.21800239181951814
+            ],
+            "cylinder_wall_margin_mm": 0.9199534033038775,
+            "cylinder_bottom_margin_mm": -0.0023918389651586547,
+            "cylinder_top_margin_mm": 445.0023918000711
+          },
+          "last_second_drift_mm": 0.00032174969062304104
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.6913292390457304,
+          "paired_contact_above_50cm_s": 19.6155,
+          "peak_per_finger_N": 5.349889728249957,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 103.25,
+          "first_contained_s": 103.25,
+          "final_tilt_deg": 89.99973029092972,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.13878709107736328,
+              0.11543385185196033,
+              -0.21800239181953474
+            ],
+            "cylinder_wall_margin_mm": 0.05848947252631853,
+            "cylinder_bottom_margin_mm": -0.002391825628889066,
+            "cylinder_top_margin_mm": 445.00239181344057
+          },
+          "last_second_drift_mm": 0.0007231956456354923
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.6914303743525965,
+          "paired_contact_above_50cm_s": 24.518,
+          "peak_per_finger_N": 5.393295462378182,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 159.85000000000002,
+          "first_contained_s": 159.85000000000002,
+          "final_tilt_deg": 89.99924358242544,
+          "final_geometry": {
+            "center_in_bin_m": [
+              -0.038790598176282665,
+              0.11484751893774085,
+              -0.2180023918195339
+            ],
+            "cylinder_wall_margin_mm": 21.25926429805286,
+            "cylinder_bottom_margin_mm": -0.0023918366148859005,
+            "cylinder_top_margin_mm": 445.00239180245296
+          },
+          "last_second_drift_mm": 0.0004580195214337333
+        }
+      ],
+      "contacts": {
+        "samples": 330800,
+        "dt_s": 0.0005,
+        "peaks": {
+          "point_normal_N": {
+            "value": 1163.6843479207862,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/40/can__of__soda.n.01_3"
+            ],
+            "sample": 319982,
+            "step_end_s": 159.991
+          },
+          "depth_mm": {
+            "value": 2.3194548101084376,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/40/can__of__soda.n.01_3"
+            ],
+            "sample": 319984,
+            "step_end_s": 159.992
+          },
+          "pair_resultant_N": {
+            "value": 1218.4761723170798,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 319982,
+            "step_end_s": 159.991
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 6,
+          "pair_resultant_N": 6,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "profile": "baseline",
+      "mujoco": "4.2.0",
+      "dt_ms": 2.0,
+      "exact_replay": false,
+      "actions": 3308,
+      "action_sha256": "449a7952c05b82183b0ecdcc4aa9f5fd28e1b8963e40e9024ff1e01824fb4e35",
+      "positions_sha256": "a7572d147f970c3ecf710693781c430de92be0698ea93dc0eec0923b8b8872c0",
+      "duration_s": 165.4,
+      "base_path_m": 22.743843506865822,
+      "first_success_s": 159.85000000000002,
+      "first_all_contained_s": 159.85000000000002,
+      "inside": [
+        true,
+        true,
+        true
+      ],
+      "contained": [
+        true,
+        true,
+        true
+      ],
+      "all_contained_last_second": true,
+      "final_release": true,
+      "furniture_contacts": [],
+      "other_can_contacts": [],
+      "warnings": 0,
+      "cans": [
+        {
+          "name": "can__of__soda.n.01_1",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.6912445757500285,
+          "paired_contact_above_50cm_s": 25.226,
+          "peak_per_finger_N": 5.424996478766925,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 54.1,
+          "first_contained_s": 54.1,
+          "final_tilt_deg": 90.00141294337585,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.09775041283689533,
+              0.1463605464039962,
+              -0.2180095662749079
+            ],
+            "cylinder_wall_margin_mm": 1.4275383863686029,
+            "cylinder_bottom_margin_mm": -0.009566402475291724,
+            "cylinder_top_margin_mm": 445.0095661473404
+          },
+          "last_second_drift_mm": 9.032477023779886e-05
+        },
+        {
+          "name": "can__of__soda.n.01_2",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.6912575735730379,
+          "paired_contact_above_50cm_s": 19.614,
+          "peak_per_finger_N": 5.349707298347898,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 103.25,
+          "first_contained_s": 103.25,
+          "final_tilt_deg": 89.99977011823319,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.09325920350864501,
+              -0.11611931981452595,
+              -0.2180095662749051
+            ],
+            "cylinder_wall_margin_mm": 0.2065521278934862,
+            "cylinder_bottom_margin_mm": -0.009566295662531699,
+            "cylinder_top_margin_mm": 445.00956625414767
+          },
+          "last_second_drift_mm": 0.002209146100600936
+        },
+        {
+          "name": "can__of__soda.n.01_3",
+          "mass_g": 353.0,
+          "peak_center_height_m": 0.6913597844816988,
+          "paired_contact_above_50cm_s": 24.526,
+          "peak_per_finger_N": 5.393016574340141,
+          "peak_surge_during_carry_mm": null,
+          "first_inside_s": 159.85000000000002,
+          "first_contained_s": 159.85000000000002,
+          "final_tilt_deg": 90.0014095943747,
+          "final_geometry": {
+            "center_in_bin_m": [
+              0.09687038587956047,
+              -0.019623883395379675,
+              -0.2180095662749059
+            ],
+            "cylinder_wall_margin_mm": 21.76951892838909,
+            "cylinder_bottom_margin_mm": -0.009566402172971056,
+            "cylinder_top_margin_mm": 445.00956614763874
+          },
+          "last_second_drift_mm": 0.00017847312148810835
+        }
+      ],
+      "contacts": {
+        "samples": 82700,
+        "dt_s": 0.002,
+        "peaks": {
+          "point_normal_N": {
+            "value": 663.1785433935529,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 27121,
+            "step_end_s": 54.242000000000004
+          },
+          "depth_mm": {
+            "value": 6.69854994322272,
+            "pair": [
+              "body/37/ashcan.n.01_1",
+              "body/38/can__of__soda.n.01_1"
+            ],
+            "sample": 27121,
+            "step_end_s": 54.242000000000004
+          },
+          "pair_resultant_N": {
+            "value": 705.7099581202737,
+            "pair": [
+              "body/0/world",
+              "body/37/ashcan.n.01_1"
+            ],
+            "sample": 27121,
+            "step_end_s": 54.242000000000004
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 2,
+          "pair_resultant_N": 2,
+          "depth_mm": 2
+        }
+      }
+    }
+  ]
+}

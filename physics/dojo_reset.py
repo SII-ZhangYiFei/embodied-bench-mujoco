@@ -74,7 +74,11 @@ def _rack(root, dy):
 
 def _recompile(e, xml):
     m = mj.MjModel.from_xml_string(ET.tostring(xml, encoding="unicode"))
-    if e.control == "reference":
+    if e.hardware_control:
+        from emb.x5_control import configure
+
+        configure(m)
+    elif e.control == "reference":
         configure_x5(m)
     e.close_renderer()
     e.model = m
@@ -130,6 +134,7 @@ def repaired(
     *,
     physics="baseline",
     control=None,
+    hardware_control=False,
     historical_usb=False,
     appearance="hardware",
 ):
@@ -138,7 +143,13 @@ def repaired(
         raise ValueError(task)
     if historical_usb and (task != "general_pickup" or index != 14):
         raise ValueError("historical mesh contrast is for general_pickup 14 only")
-    with RoboDojo(task, physics=physics, control=control, appearance=appearance) as e:
+    with RoboDojo(
+        task,
+        physics=physics,
+        control=control,
+        appearance=appearance,
+        hardware_control=hardware_control,
+    ) as e:
         e.reset(index)
         report = {}
         if task == "organize_table":

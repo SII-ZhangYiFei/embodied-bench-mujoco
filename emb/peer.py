@@ -154,7 +154,12 @@ def start(e, key):
     e.frame = 0
     # The release samples every 4 ms. Supply velocity feedforward to the joint PD.
     e.commands = q.copy()
-    e.commands[:, :7] += 0.2 * np.gradient(q[:, :7], 0.004, axis=0)
+    lead = 0.2
+    if getattr(e, "hardware_control", False):
+        from .x5_control import PEER_D, PEER_K
+
+        lead = PEER_D / PEER_K
+    e.commands[:, :7] += lead * np.gradient(q[:, :7], 0.004, axis=0)
 
 
 def reset(e):

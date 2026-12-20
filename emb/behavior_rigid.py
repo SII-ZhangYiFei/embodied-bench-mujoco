@@ -294,12 +294,23 @@ def spatial_scene(name, reference, *, cloth="auto"):
 
 
 class SpatialBehavior(Behavior):
-    def __init__(self, task, *, control=None, physics="baseline", cloth="auto"):
+    def __init__(
+        self,
+        task,
+        *,
+        control=None,
+        physics="baseline",
+        cloth="auto",
+        hardware_control=False,
+    ):
         if task not in tasks() or task == TASK:
             raise ValueError(task)
         self.cloth = paper_mode(task, cloth)
         self.physics = validate(physics)
         self.control = validate(physics if control is None else control)
+        self.hardware_control = hardware_control
+        if hardware_control:
+            self.control = "hardware"
         self.instruction = task.replace("_", " ")
         self.scene_id = templates()[task].parent.parent.name
         self.rooms = {x[1]: x[2] for x in problem(task)[":init"] if x[0] == "inroom"}

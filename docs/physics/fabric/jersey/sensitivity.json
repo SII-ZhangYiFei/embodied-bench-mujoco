@@ -1,0 +1,184 @@
+[
+  {
+    "trial": "baseline",
+    "panel": 0.35,
+    "binding": 0.26,
+    "score": 100.0,
+    "verified": true,
+    "release": [],
+    "physics": [],
+    "p99_peak_pct_25hz": 31.445793393534675,
+    "above_25_at25hz": 71,
+    "above_30_at25hz": 18,
+    "peak_in_binding": false,
+    "strain": {
+      "geometry_samples": 38481,
+      "dt_s": 0.0005,
+      "max_extension": 0.3351526895852788,
+      "time_s": 4.8465,
+      "edge_id": 567,
+      "vertices": [
+        175,
+        180
+      ],
+      "midpoint_m": [
+        0.1540131657005701,
+        0.051145049145055604,
+        0.7895687772055519
+      ],
+      "rest_m": 0.016058482102638893
+    },
+    "actions": "8c98fc020dbfadf8985c002710d638e910cf9de3aedc474cf15a9062f218f9b6",
+    "state": "f112d6947bff6b45f5b6fd4ac2a17f0c0a226eddb6654f0730914da7f216a80e",
+    "events": []
+  },
+  {
+    "trial": "16",
+    "panel": 0.16,
+    "binding": 0.14,
+    "score": 100.0,
+    "verified": true,
+    "release": [],
+    "physics": [],
+    "p99_peak_pct_25hz": 16.486098982403156,
+    "above_25_at25hz": 0,
+    "above_30_at25hz": 0,
+    "peak_in_binding": false,
+    "strain": {
+      "geometry_samples": 38481,
+      "dt_s": 0.0005,
+      "max_extension": 0.1671083835723679,
+      "time_s": 15.8855,
+      "edge_id": 99,
+      "vertices": [
+        31,
+        42
+      ],
+      "midpoint_m": [
+        0.19292403531580735,
+        0.2580204261020059,
+        0.8492067318588241
+      ],
+      "rest_m": 0.018000000000000016
+    },
+    "actions": "8c98fc020dbfadf8985c002710d638e910cf9de3aedc474cf15a9062f218f9b6",
+    "state": "f42a6a752a391552c5cda277327e6d9ffe55cd7340f20e33e9c6a6d86aa05b2a",
+    "events": []
+  },
+  {
+    "trial": "18",
+    "panel": 0.18,
+    "binding": 0.16,
+    "score": 20.0,
+    "verified": false,
+    "release": [
+      "upstream_failed",
+      "short_observation",
+      "lost_geometry",
+      "gripper_or_home",
+      "robot_support",
+      "table_support"
+    ],
+    "physics": [],
+    "p99_peak_pct_25hz": 18.49911672459271,
+    "above_25_at25hz": 0,
+    "above_30_at25hz": 0,
+    "peak_in_binding": false,
+    "strain": {
+      "geometry_samples": 38481,
+      "dt_s": 0.0005,
+      "max_extension": 0.18727097239983959,
+      "time_s": 15.9,
+      "edge_id": 99,
+      "vertices": [
+        31,
+        42
+      ],
+      "midpoint_m": [
+        0.1922690933519105,
+        0.2597004197384705,
+        0.8459343223527672
+      ],
+      "rest_m": 0.018000000000000016
+    },
+    "actions": "8c98fc020dbfadf8985c002710d638e910cf9de3aedc474cf15a9062f218f9b6",
+    "state": "b0f88313b4dd71c2bea4957aa16981ee0ad8c3cf89d7ea1cd2df1e81e9bd9a3d",
+    "events": [
+      {
+        "time_s": 17.598000000004337,
+        "side": "right",
+        "normal_N": 2.255269860806197,
+        "finger_loads_N": [
+          0.0,
+          2.255269860806197
+        ]
+      }
+    ]
+  },
+  {
+    "trial": "20",
+    "panel": 0.2,
+    "binding": 0.18,
+    "score": 100.0,
+    "verified": true,
+    "release": [],
+    "physics": [],
+    "p99_peak_pct_25hz": 20.409466164544664,
+    "above_25_at25hz": 0,
+    "above_30_at25hz": 0,
+    "peak_in_binding": false,
+    "strain": {
+      "geometry_samples": 38481,
+      "dt_s": 0.0005,
+      "max_extension": 0.20546179444020174,
+      "time_s": 4.824,
+      "edge_id": 567,
+      "vertices": [
+        175,
+        180
+      ],
+      "midpoint_m": [
+        0.15309083529845613,
+        0.05089785080250771,
+        0.7926505783469242
+      ],
+      "rest_m": 0.016058482102638893
+    },
+    "actions": "8c98fc020dbfadf8985c002710d638e910cf9de3aedc474cf15a9062f218f9b6",
+    "state": "d5299fec93b3028202984c3ccb59e3897c7ff4d8588fccb8a305bca8ed438452",
+    "events": []
+  },
+  {
+    "trial": "24",
+    "panel": 0.24,
+    "binding": 0.22,
+    "score": 100.0,
+    "verified": true,
+    "release": [],
+    "physics": [],
+    "p99_peak_pct_25hz": 24.33211204159257,
+    "above_25_at25hz": 0,
+    "above_30_at25hz": 0,
+    "peak_in_binding": false,
+    "strain": {
+      "geometry_samples": 38481,
+      "dt_s": 0.0005,
+      "max_extension": 0.2463880058882304,
+      "time_s": 9.3125,
+      "edge_id": 727,
+      "vertices": [
+        225,
+        230
+      ],
+      "midpoint_m": [
+        -0.15164962145458616,
+        0.05253632862752902,
+        0.8017844684252279
+      ],
+      "rest_m": 0.016058482102638893
+    },
+    "actions": "8c98fc020dbfadf8985c002710d638e910cf9de3aedc474cf15a9062f218f9b6",
+    "state": "962f2a42062b883c42ee648973aee675873185c24d5db03cd72b9db0f1390671",
+    "events": []
+  }
+]

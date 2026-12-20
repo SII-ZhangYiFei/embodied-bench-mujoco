@@ -41,11 +41,18 @@ def rollout(env, seed, n, output=None):
         if i:
             a = np.clip(a + rng.uniform(-0.03, 0.03, a.shape), -1, 1)
         obs, reward, done, trunc, info = env.step(a)
-        if not np.isfinite(reward) or not isinstance(info["success"], bool):
+        success = info.get("success")
+        if not np.isfinite(reward) or (
+            success is not None and not isinstance(success, bool)
+        ):
             raise ValueError("Invalid reward or success flag")
-        h.update(np.array([reward, done, trunc, info["success"]], float).tobytes())
+        h.update(
+            np.array(
+                [reward, done, trunc, -1 if success is None else success], float
+            ).tobytes()
+        )
         depth.append(capture())
-        if info["success"] and first is None:
+        if success and first is None:
             first = env.steps
         if done or trunc:
             break
@@ -54,6 +61,7 @@ def rollout(env, seed, n, output=None):
         "trajectory": h.hexdigest(),
         "peak_mm": round(max(depth), 5),
         "first_success": first,
+        "has_success_flag": success is not None,
         "action_dim": int(a.size),
         "steps": env.steps,
         "nq": m.nq,

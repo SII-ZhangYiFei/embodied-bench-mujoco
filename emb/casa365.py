@@ -110,6 +110,7 @@ class Casa365(Casa):
         task,
         *,
         control=None,
+        hardware_control=False,
         physics="baseline",
         seed=0,
         split="all",
@@ -119,7 +120,9 @@ class Casa365(Casa):
         if task not in kitchens():
             raise KeyError(task)
         self.physics = validate(physics)
-        self.control = validate(physics if control is None else control)
+        self.hardware_control = hardware_control
+        source_control = validate(physics if control is None else control)
+        self.control = "hardware" if hardware_control else source_control
         self.task = task
         self.seed = seed
         self.split = split
@@ -199,7 +202,11 @@ class Casa365(Casa):
             e._reset_internal = reset
         self.model = e.sim.model._model
         self.data = e.sim.data._data
-        if self.control == "reference":
+        if self.hardware_control:
+            from .panda_control import install
+
+            install(self.model, self.data, self.env.robots[0])
+        elif self.control == "reference":
             limit_osc(e.robots[0].part_controllers["right"], self.model.opt.timestep)
         self.meta = e.get_ep_meta()
         self.instruction = self.meta["lang"]

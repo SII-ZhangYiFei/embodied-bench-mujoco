@@ -11,10 +11,17 @@ from xml.etree import ElementTree as ET
 import mujoco as mj
 import numpy as np
 
-from emb import cotton, sewn, sewn_strain
+from emb import adult, cotton, sewn, sewn_strain
+
+ADULT_PROFILES = ("adult_fine_220", "adult_strain")
 
 
-def strip(reinforced, *, panels=False):
+def strip(reinforced, *, panels=False, adult_profile=None):
+    if adult_profile is not None and (
+        adult_profile not in ADULT_PROFILES or not panels
+    ):
+        raise ValueError("Use a 220 g/m² panel profile")
+    material = adult.fabric(adult_profile) if adult_profile is not None else sewn
     # Ten intervals along the edge, four across the specimen. A single layer
     # is enough to distinguish the perimeter response from the panel response.
     columns, rows = 11, 5
@@ -32,6 +39,8 @@ def strip(reinforced, *, panels=False):
     )
     faces = np.vstack((cells[:, [0, 1, 2]], cells[:, [0, 2, 3]]))
     weights = cotton.masses(p, faces, layers=1)
+    if adult_profile is not None:
+        weights = weights * material.gsm / cotton.GSM
     xml = ET.Element("mujoco")
     ET.SubElement(
         xml,
@@ -51,17 +60,17 @@ def strip(reinforced, *, panels=False):
         point=" ".join(map(str, p.ravel())),
         element=" ".join(map(str, faces.ravel())),
         mass=str(weights.sum()),
-        radius=str(sewn.RADIUS),
+        radius=str(material.RADIUS),
     )
     ET.SubElement(flex, "contact", selfcollide="none", contype="0", conaffinity="0")
     ET.SubElement(flex, "edge", equality="true", solref=".003 1", solimp=".85 .85 .003")
-    young = 12 * (1 - cotton.POISSON**2) * sewn.BENDING / sewn.THICKNESS**3
+    young = 12 * (1 - cotton.POISSON**2) * material.BENDING / material.THICKNESS**3
     ET.SubElement(
         flex,
         "elasticity",
         young=str(young),
         poisson=str(cotton.POISSON),
-        thickness=str(sewn.THICKNESS),
+        thickness=str(material.THICKNESS),
         damping=".002",
         elastic2d="bend",
     )
@@ -75,7 +84,14 @@ def strip(reinforced, *, panels=False):
             axis=0,
             return_counts=True,
         )
-        sewn_strain.hems(spec, spec.flexes[0], edges, counts, panels=panels)
+        sewn_strain.hems(
+            spec,
+            spec.flexes[0],
+            edges,
+            counts,
+            panels=panels,
+            jersey=adult_profile == "adult_strain",
+        )
     model = spec.compile()
     ids = model.flex_vertbodyid[: nodes.size]
     model.body_inertia[ids] *= (weights / model.body_mass[ids])[:, None]
@@ -134,10 +150,15 @@ def measure(model, nodes, load, *, corners=False):
     }
 
 
-def run():
+def run(*, jersey=False):
     profiles = {}
-    for key in ("sewn_recovery", "sewn_strain", "sewn_panel"):
-        m, n = strip(key != "sewn_recovery", panels=key == "sewn_panel")
+    keys = ADULT_PROFILES if jersey else ("sewn_recovery", "sewn_strain", "sewn_panel")
+    for key in keys:
+        m, n = strip(
+            key != "sewn_recovery",
+            panels=jersey or key == "sewn_panel",
+            adult_profile=key if jersey else None,
+        )
         profiles[key] = {
             mode: [
                 measure(m, n, f, corners=mode == "corners")
@@ -151,6 +172,15 @@ def run():
         "panel_ease": sewn_strain.PANEL_EASE,
         "solref_s": sewn_strain.RESPONSE_S,
         "impedance": sewn_strain.IMPEDANCE,
+        **(
+            {
+                "gsm": adult.fabric("adult_fine_220").gsm,
+                "jersey_ease": sewn_strain.JERSEY_BINDING_EASE,
+                "jersey_panel_ease": sewn_strain.JERSEY_EASE,
+            }
+            if jersey
+            else {}
+        ),
         "profiles": profiles,
     }
 
@@ -158,6 +188,14 @@ def run():
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
-    out = p.parse_args().out
+    p.add_argument(
+        "--jersey",
+        action="store_true",
+        help="Compare two 220 g/m² adult panel profiles",
+    )
+    args = p.parse_args()
+    out = args.out
     out.parent.mkdir(exist_ok=True, parents=True)
-    out.write_text(json.dumps(run(), indent=2, allow_nan=False) + "\n")
+    out.write_text(
+        json.dumps(run(jersey=args.jersey), indent=2, allow_nan=False) + "\n"
+    )

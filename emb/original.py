@@ -32,11 +32,11 @@ def native(*args, root=CACHE / "dojo"):
     ).returncode
 
 
-def mapped(task, *, mass="layout"):
+def mapped(task, *, mass="layout", hardware_control=False):
     """Create the explicitly approximate MuJoCo environment, without an Isaac fallback."""
     from .mapped_dojo import MappedDojo
 
-    return MappedDojo(task, mass=mass)
+    return MappedDojo(task, mass=mass, hardware_control=hardware_control)
 
 
 def main(argv):
@@ -55,8 +55,11 @@ def main(argv):
         default="layout",
         help="isaac replays the anomalous measured garment mass for fold_clothes layout 0 only",
     )
+    parser.add_argument("--hardware-control", action="store_true")
     args = parser.parse_args(argv)
-    with mapped(args.task, mass=args.mass) as env:
+    with mapped(
+        args.task, mass=args.mass, hardware_control=args.hardware_control
+    ) as env:
         env.reset(args.episode)
         print(json.dumps(env.mapping_report(), indent=2, allow_nan=False))
     return 0

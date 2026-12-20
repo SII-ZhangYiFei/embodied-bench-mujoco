@@ -61,7 +61,7 @@ def flat_panel(m, w, y0, y1, subdivisions):
 def pattern(layout, cloth="flex"):
     """Subdivide each original interval while keeping semantic landmark targets."""
     if cloth in ADULT:
-        return adult.pattern(cloth)
+        return adult.pattern(cloth, layout.get("_adult_seed", 0))
     subdivisions = 1 if cloth == "legacy" else 2
     o = layout["Garment"]["Top_Long"][0]
     m = markers(folder("Garment", o))

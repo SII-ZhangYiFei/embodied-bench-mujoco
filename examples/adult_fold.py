@@ -1,4 +1,4 @@
-"""Generate open-loop dual X5 commands at 25 Hz for adult layout zero.
+"""Generate open-loop dual X5 commands at 25 Hz for seeded adult layouts.
 
 Replay fold.csv for a full fold, stress.csv for a partial fold with a
 wider hem release, or lift.csv to try that release on a flat shirt. Each
@@ -7,7 +7,7 @@ are simulated motion targets for the adult layout. A replay determines
 whether the grippers actually hold the cloth or the release guard fires.
 
     ./run examples.adult_fold
-    ./run examples.dual_fold --cloth adult_fine --plan artifacts/adult-ik/fold.csv --out artifacts/fold
+    ./run examples.dual_fold --cloth adult_ref --plan artifacts/adult-ik/fold.csv --out artifacts/fold
 """
 
 import argparse
@@ -17,7 +17,8 @@ from pathlib import Path
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 
-from emb.adult import BASE_X, BASE_Y
+from emb.adult import BASE_X, BASE_Y, pose
+from emb.x5_ik import inverse
 
 # The original three motion tapes are retained as controls. They approach
 # at 40 mm per jaw and can activate the withdrawal guard before pickup.
@@ -31,32 +32,6 @@ PARK = (-283, 31, 141, 0.17, 0, OPEN)
 HIGH = (-578, -147, 107, 0, 0.34, OPEN)
 CUFF = (-578, -147, 0.55, 0, 0.34)
 HEM = (-195, -321, 0.55, 0, -0.485)
-
-
-def inverse(x, y, z, pitch, roll, jaw, side):
-    """Elbow-up radial IK with neutral wrist swivel. Inputs mm and radians."""
-    h = np.pi / 2 - pitch
-    dx = side * (-x * 0.001 - BASE_X)
-    dy = y * 0.001 - BASE_Y
-    # X5 joint origins from the URDF. Resolve the lateral 0.5 mm offset
-    # before projecting the elbow triangle onto the radial plane.
-    r = np.sqrt(dx * dx + dy * dy - 0.0005**2)
-    yaw = np.arctan2(-dx, dy) + np.arctan(0.0005 / r)
-    height = z * 0.001 - 0.1005 + 0.25397 * np.sin(h)
-    radius = r - 0.02 - 0.25397 * np.cos(h)
-    a = 0.264
-    b = np.hypot(0.245, 0.056)
-    c = (height**2 + radius**2 - a * a - b * b) / (2 * a * b)
-    if not abs(c) < 1:
-        raise ValueError((x, y, z, pitch, c))
-    angle = np.arccos(c)
-    u = (
-        np.pi
-        - np.arctan2(height, radius)
-        - np.arctan2(b * np.sin(angle), a + b * np.cos(angle))
-    )
-    v = np.pi - np.arctan2(0.056, 0.245) - angle
-    return np.array([yaw, u, v, u - v - h, 0, -side * roll, jaw / 44])
 
 
 def sleeve(start, closed):
@@ -122,7 +97,19 @@ def hem(mode, closed):
     ]
 
 
-def arm(side, mode, closed):
+def placed(p, side, seed):
+    if not seed:
+        return inverse(*p, side)
+    shift, angle = pose(seed)
+    c, s = np.cos(angle), np.sin(angle)
+    x, y = np.array([[c, -s], [s, c]]) @ [-side * p[0], p[1]] + 1000 * shift
+    q = inverse(-side * x, y, *p[2:], side)
+    # The downward jaw axis rotates opposite to the base yaw.
+    q[5] += q[0] - inverse(*p, side)[0] - angle
+    return q
+
+
+def arm(side, mode, closed, seed=0):
     if mode == "probe":
         keys = []
     elif side == -1:
@@ -139,7 +126,7 @@ def arm(side, mode, closed):
         keys = [(t - 258, p) for t, p in keys]
     t, v = zip(*keys)
     poses = PchipInterpolator(t, v)(np.arange(t[0], t[-1] + 1))
-    q = np.array([inverse(*p, side) for p in poses])
+    q = np.array([placed(p, side, seed) for p in poses])
     rest = np.array([0.0, 0, 0, 0, 0, 0, 1])
     a = np.arange(t[0])[:, None] / t[0]
     b = np.arange(1, 30)[:, None] / 29
@@ -153,14 +140,14 @@ def arm(side, mode, closed):
     )
 
 
-def make_plan(mode="fold"):
+def make_plan(mode="fold", seed=0):
     """Return the phase labels and 14 X5 targets per frame."""
     if mode not in MODES:
         raise ValueError(mode)
     revised = mode in CONTROL
     mode = CONTROL.get(mode, mode)
     closed = 0.4 if revised else 1.2
-    q = np.column_stack([arm(s, mode, closed) for s in (-1, 1)])
+    q = np.column_stack([arm(s, mode, closed, seed) for s in (-1, 1)])
     if revised:
         # Narrow to 56 mm before contact. Keep the release opening and
         # the withdrawal safeguard unchanged.
@@ -205,7 +192,7 @@ def make_plan(mode="fold"):
     return phase, q
 
 
-def write_plans(out):
+def write_plans(out, seed=0):
     """Write CSVs in the format accepted by examples.dual_fold."""
     header = ["phase"] + [
         s + "_" + k
@@ -214,7 +201,7 @@ def write_plans(out):
     ]
     out.mkdir(exist_ok=True, parents=True)
     for name in MODES:
-        phase, q = make_plan(name)
+        phase, q = make_plan(name, seed)
         with (out / (name + ".csv")).open("w") as f:
             writer = csv.writer(f, lineterminator="\n")
             writer.writerow(header)
@@ -224,7 +211,9 @@ def write_plans(out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("artifacts/adult-ik"))
-    write_plans(parser.parse_args().out)
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args()
+    write_plans(args.out, args.seed)
 
 
 if __name__ == "__main__":

@@ -2,10 +2,18 @@
 
 from . import gym_tasks
 
-SUITES = ("metaworld", "robosuite", "gym", *gym_tasks.FAMILIES)
+SUITES = ("dmc", "mamujoco", "metaworld", "robosuite", "gym", *gym_tasks.FAMILIES)
 
 
 def module(suite):
+    if suite == "dmc":
+        from . import dmc
+
+        return dmc
+    if suite == "mamujoco":
+        from . import mamujoco
+
+        return mamujoco
     if suite == "metaworld":
         from . import metaworld
 
@@ -24,14 +32,18 @@ def names(suite):
     return adapter.names(suite) if adapter is gym_tasks else adapter.names()
 
 
-def make(suite, task):
+def make(suite, task, *, hardware_control=False):
     if task not in names(suite):
         raise ValueError(f"Unknown {suite} task. See ./run emb list {suite}")
+    if hardware_control:
+        if suite == "mamujoco":
+            raise ValueError("No matching physical robot for MaMuJoCo")
+        return module(suite).make(task, hardware_control=True)
     return module(suite).make(task)
 
 
 def camera(suite, env, name):
-    if isinstance(env, gym_tasks.Robotics):
+    if suite in ("dmc", "mamujoco") or isinstance(env, gym_tasks.Robotics):
         return env.camera(name)
     if suite != "metaworld" or name != "overview":
         return name

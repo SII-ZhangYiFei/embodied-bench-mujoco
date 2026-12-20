@@ -1,0 +1,1176 @@
+{
+  "mujoco": "4.2.0",
+  "dm_control": "1.0.54",
+  "seed": 7,
+  "limit": 1000,
+  "tasks": [
+    {
+      "task": "acrobot-swingup",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 1.9865694861244997e-05,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "acrobot-swingup_sparse",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "ball_in_cup-catch",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "cartpole-balance",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 633.866533149673,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "cartpole-balance_sparse",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 189.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "cartpole-swingup",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.031610389275154444,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "cartpole-swingup_sparse",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "cartpole-two_poles",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.010534907303917632,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "cartpole-three_poles",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.053478443305182616,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "cheetah-run",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.5113621148342892,
+      "peak_contact": {
+        "step": 388,
+        "bodies": [
+          "world",
+          "ffoot"
+        ],
+        "depth_mm": 0.5836433803979926,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "dog-stand",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 18.580214840104553,
+      "peak_contact": {
+        "step": 53,
+        "bodies": [
+          "world",
+          "finger_R"
+        ],
+        "depth_mm": 10.419180716195354,
+        "sliding": 0.9
+      },
+      "exact": true
+    },
+    {
+      "task": "dog-walk",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 12.561101610993845,
+      "peak_contact": {
+        "step": 53,
+        "bodies": [
+          "world",
+          "finger_R"
+        ],
+        "depth_mm": 10.419180716195354,
+        "sliding": 0.9
+      },
+      "exact": true
+    },
+    {
+      "task": "dog-trot",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 6.863845035346767,
+      "peak_contact": {
+        "step": 53,
+        "bodies": [
+          "world",
+          "finger_R"
+        ],
+        "depth_mm": 10.419180716195354,
+        "sliding": 0.9
+      },
+      "exact": true
+    },
+    {
+      "task": "dog-run",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 4.765310323796205,
+      "peak_contact": {
+        "step": 53,
+        "bodies": [
+          "world",
+          "finger_R"
+        ],
+        "depth_mm": 10.419180716195354,
+        "sliding": 0.9
+      },
+      "exact": true
+    },
+    {
+      "task": "dog-fetch",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 1.8155923100691274,
+      "peak_contact": {
+        "step": 68,
+        "bodies": [
+          "world",
+          "ball"
+        ],
+        "depth_mm": 58.88759187031553,
+        "sliding": 0.5
+      },
+      "exact": true
+    },
+    {
+      "task": "finger-spin",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "finger-turn_easy",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "finger-turn_hard",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "fish-upright",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 962.8348072730058,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "fish-swim",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 116.9848108670122,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "hopper-stand",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {
+        "step": 20,
+        "bodies": [
+          "world",
+          "torso"
+        ],
+        "depth_mm": 27.623842132629363,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "hopper-hop",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {
+        "step": 20,
+        "bodies": [
+          "world",
+          "torso"
+        ],
+        "depth_mm": 27.623842132629363,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "humanoid-stand",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 3.158632923875983,
+      "peak_contact": {
+        "step": 23,
+        "bodies": [
+          "world",
+          "left_foot"
+        ],
+        "depth_mm": 22.489337999743565,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "humanoid-walk",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.5319329644543058,
+      "peak_contact": {
+        "step": 23,
+        "bodies": [
+          "world",
+          "left_foot"
+        ],
+        "depth_mm": 22.489337999743565,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "humanoid-run",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.5269889885681543,
+      "peak_contact": {
+        "step": 23,
+        "bodies": [
+          "world",
+          "left_foot"
+        ],
+        "depth_mm": 22.489337999743565,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "humanoid-run_pure_state",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.5269889885681543,
+      "peak_contact": {
+        "step": 23,
+        "bodies": [
+          "world",
+          "left_foot"
+        ],
+        "depth_mm": 22.489337999743565,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "humanoid_CMU-stand",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.043016317891112495,
+      "peak_contact": {
+        "step": 23,
+        "bodies": [
+          "world",
+          "rfemur"
+        ],
+        "depth_mm": 25.01235785584928,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "humanoid_CMU-walk",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.010042916087386432,
+      "peak_contact": {
+        "step": 23,
+        "bodies": [
+          "world",
+          "rfemur"
+        ],
+        "depth_mm": 25.01235785584928,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "humanoid_CMU-run",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.007470886180118234,
+      "peak_contact": {
+        "step": 23,
+        "bodies": [
+          "world",
+          "rfemur"
+        ],
+        "depth_mm": 25.01235785584928,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "lqr-lqr_2_1",
+      "steps": 1000,
+      "nominal_horizon": null,
+      "final_type": "MID",
+      "discount": 1.0,
+      "episode_return": 458.1306888188803,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "lqr-lqr_6_2",
+      "steps": 1000,
+      "nominal_horizon": null,
+      "final_type": "MID",
+      "discount": 1.0,
+      "episode_return": 467.34300667518244,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "manipulator-bring_ball",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 6.148364062250132e-119,
+      "peak_contact": {
+        "step": 14,
+        "bodies": [
+          "world",
+          "ball"
+        ],
+        "depth_mm": 3.751005436952233,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulator-bring_peg",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.1886795728619996,
+      "peak_contact": {
+        "step": 19,
+        "bodies": [
+          "world",
+          "peg"
+        ],
+        "depth_mm": 3.8928788111467174,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulator-insert_ball",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 6.148364062250132e-119,
+      "peak_contact": {
+        "step": 14,
+        "bodies": [
+          "world",
+          "ball"
+        ],
+        "depth_mm": 3.751005436952233,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulator-insert_peg",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.18867957286204823,
+      "peak_contact": {
+        "step": 19,
+        "bodies": [
+          "world",
+          "peg"
+        ],
+        "depth_mm": 3.8928788111467174,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "pendulum-swingup",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "point_mass-easy",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "point_mass-hard",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "quadruped-walk",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 494.5394582282767,
+      "peak_contact": {
+        "step": 24,
+        "bodies": [
+          "world",
+          "toe_front_right"
+        ],
+        "depth_mm": 7.45862694617476,
+        "sliding": 1.5
+      },
+      "exact": true
+    },
+    {
+      "task": "quadruped-run",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 498.9996999193651,
+      "peak_contact": {
+        "step": 24,
+        "bodies": [
+          "world",
+          "toe_front_right"
+        ],
+        "depth_mm": 7.45862694617476,
+        "sliding": 1.5
+      },
+      "exact": true
+    },
+    {
+      "task": "quadruped-escape",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 43.17641096311825,
+      "peak_contact": {
+        "step": 32,
+        "bodies": [
+          "world",
+          "toe_front_right"
+        ],
+        "depth_mm": 8.16423948729722,
+        "sliding": 1.5
+      },
+      "exact": true
+    },
+    {
+      "task": "quadruped-fetch",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 166.05320783925916,
+      "peak_contact": {
+        "step": 12,
+        "bodies": [
+          "world",
+          "ball"
+        ],
+        "depth_mm": 103.06621891588149,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "reacher-easy",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "reacher-hard",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "stacker-stack_2",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 2.3346087648858322e-125,
+      "peak_contact": {
+        "step": 26,
+        "bodies": [
+          "lower_arm",
+          "box0"
+        ],
+        "depth_mm": 5.784424465004184,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "stacker-stack_4",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 3.8478895372097375e-102,
+      "peak_contact": {
+        "step": 22,
+        "bodies": [
+          "world",
+          "box2"
+        ],
+        "depth_mm": 5.816737994248561,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "swimmer-swimmer6",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 8.5786442845303,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "swimmer-swimmer15",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 25.566592793533424,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "walker-stand",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 129.473343660689,
+      "peak_contact": {
+        "step": 64,
+        "bodies": [
+          "world",
+          "left_foot"
+        ],
+        "depth_mm": 35.447259427450845,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "walker-walk",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 23.65391835384069,
+      "peak_contact": {
+        "step": 64,
+        "bodies": [
+          "world",
+          "left_foot"
+        ],
+        "depth_mm": 35.447259427450845,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "walker-run",
+      "steps": 1000,
+      "nominal_horizon": 1000,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 21.847602839444992,
+      "peak_contact": {
+        "step": 64,
+        "bodies": [
+          "world",
+          "left_foot"
+        ],
+        "depth_mm": 35.447259427450845,
+        "sliding": 0.7
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-stack_2_bricks_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 2.8613279715653785e-07,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4_2/"
+        ],
+        "depth_mm": 0.0036482538165964057,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-stack_2_bricks_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 2.8613279715653785e-07,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4_2/"
+        ],
+        "depth_mm": 0.0036482538165964057,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-stack_2_bricks_moveable_base_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 2.86170713544257e-07,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4_2/"
+        ],
+        "depth_mm": 0.003648253816594671,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-stack_2_bricks_moveable_base_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 2.86170713544257e-07,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4_2/"
+        ],
+        "depth_mm": 0.003648253816594671,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-stack_3_bricks_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0396442014923799,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4_4/"
+        ],
+        "depth_mm": 0.0036486364728052084,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-stack_3_bricks_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0396442014923799,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4_4/"
+        ],
+        "depth_mm": 0.0036486364728052084,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-stack_3_bricks_random_order_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.15271837147648867,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4/"
+        ],
+        "depth_mm": 0.0036488259920388483,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-stack_2_of_3_bricks_random_order_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.19559887449096233,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4/"
+        ],
+        "depth_mm": 0.0036488259920388483,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-stack_2_of_3_bricks_random_order_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.19559887449096233,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4/"
+        ],
+        "depth_mm": 0.0036488259920388483,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-reassemble_3_bricks_fixed_order_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {
+        "step": 250,
+        "bodies": [
+          "duplo2x4/",
+          "duplo2x4_2/"
+        ],
+        "depth_mm": 0.008170471088518995,
+        "sliding": 0.35
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-reassemble_3_bricks_fixed_order_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0,
+      "peak_contact": {
+        "step": 250,
+        "bodies": [
+          "duplo2x4/",
+          "duplo2x4_2/"
+        ],
+        "depth_mm": 0.008170471088518995,
+        "sliding": 0.35
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-reassemble_5_bricks_random_order_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 125.0,
+      "peak_contact": {
+        "step": 158,
+        "bodies": [
+          "duplo2x4_2/",
+          "duplo2x4_4/"
+        ],
+        "depth_mm": 0.046116135715815736,
+        "sliding": 0.35
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-reassemble_5_bricks_random_order_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 125.0,
+      "peak_contact": {
+        "step": 158,
+        "bodies": [
+          "duplo2x4_2/",
+          "duplo2x4_4/"
+        ],
+        "depth_mm": 0.046116135715815736,
+        "sliding": 0.35
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-lift_brick_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0007314968653241438,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4/"
+        ],
+        "depth_mm": 0.003662015120258974,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-lift_brick_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0007314968653241438,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4/"
+        ],
+        "depth_mm": 0.003662015120258974,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-lift_large_box_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0015554387044233176,
+      "peak_contact": {
+        "step": 234,
+        "bodies": [
+          "world",
+          "unnamed_model/"
+        ],
+        "depth_mm": 0.39989525391756486,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-lift_large_box_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 0.0015554387044233176,
+      "peak_contact": {
+        "step": 234,
+        "bodies": [
+          "world",
+          "unnamed_model/"
+        ],
+        "depth_mm": 0.39989525391756486,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-place_brick_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 2.4842657905281107,
+      "peak_contact": {
+        "step": 249,
+        "bodies": [
+          "pedestal/",
+          "jaco_arm/jaco_hand/b_finger_tip_1"
+        ],
+        "depth_mm": 0.06565389108107882,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-place_brick_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 2.4842657905281107,
+      "peak_contact": {
+        "step": 249,
+        "bodies": [
+          "pedestal/",
+          "jaco_arm/jaco_hand/b_finger_tip_1"
+        ],
+        "depth_mm": 0.06565389108107882,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-place_cradle_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 3.306634685416613,
+      "peak_contact": {
+        "step": 226,
+        "bodies": [
+          "pedestal/cradle/",
+          "jaco_arm/jaco_hand/b_finger_tip_3"
+        ],
+        "depth_mm": 0.038014175291895096,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-place_cradle_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 3.306634685416613,
+      "peak_contact": {
+        "step": 226,
+        "bodies": [
+          "pedestal/cradle/",
+          "jaco_arm/jaco_hand/b_finger_tip_3"
+        ],
+        "depth_mm": 0.038014175291895096,
+        "sliding": 1.0
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-reach_duplo_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 1.8517932571890106e-38,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4/"
+        ],
+        "depth_mm": 0.0037385332726149606,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-reach_duplo_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 1.8517932571890106e-38,
+      "peak_contact": {
+        "step": 0,
+        "bodies": [
+          "world",
+          "duplo2x4/"
+        ],
+        "depth_mm": 0.0037385332726149606,
+        "sliding": 0.4
+      },
+      "exact": true
+    },
+    {
+      "task": "manipulation-reach_site_features",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 1.1442006348657554e-13,
+      "peak_contact": {},
+      "exact": true
+    },
+    {
+      "task": "manipulation-reach_site_vision",
+      "steps": 250,
+      "nominal_horizon": 250,
+      "final_type": "LAST",
+      "discount": 1.0,
+      "episode_return": 1.1442006348657554e-13,
+      "peak_contact": {},
+      "exact": true
+    }
+  ]
+}

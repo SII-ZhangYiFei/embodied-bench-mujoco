@@ -8,10 +8,11 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 
-from emb.adult import SIZED
+from emb.adult import RANDOMIZED, SIZED
 from emb.dojo import RoboDojo
 from physics.fold_judge import Adapter, evaluate
 from physics.fold_metrics import FoldMetrics
+from physics.hem_clearance import triangle_gap_m
 from physics.sewn_audit import audit
 
 # Local diagnostics for the small shirt on the fixed horizontal table.
@@ -103,6 +104,7 @@ def verify_evidence(folder):
         ):
             raise ValueError("Contact channels do not match trace")
         variant = str(tr["cloth"])
+        hardware_control = bool(tr.get("hardware_control", False))
         if variant not in (
             "sewn",
             "sewn_contact",
@@ -123,7 +125,12 @@ def verify_evidence(folder):
     mesh = audit(source)
     with (
         np.load(metrics, allow_pickle=False) as raw,
-        RoboDojo(report["task"], physics="reference", cloth=variant) as e,
+        RoboDojo(
+            report["task"],
+            physics="reference",
+            cloth=variant,
+            hardware_control=hardware_control,
+        ) as e,
     ):
         e.reset(report["episode"])
         m, d = e.model, e.data
@@ -158,14 +165,34 @@ def verify_evidence(folder):
         arm_geoms = np.flatnonzero(
             robot[:-1] & ((m.geom_contype | m.geom_conaffinity) != 0)
         )
-        gap = np.inf
+        whole_gap = gap = np.inf
+        link_peaks = {}
         # Recompute all arm/garment contacts, including links outside the pad and wrist channels.
         for i in range(min(first, tail), n):
             d.qpos[:], d.qvel[:], d.ctrl[:] = qpos[i], qvel[i], ctrl[i]
             d.time = (i + 1) * 0.04
             mj.mj_forward(m, d)
+            c = d.contact
+            active = (
+                (c.efc_address >= 0)
+                & (c.flex >= 0).any(axis=1)
+                & robot[c.geom.max(axis=1)]
+            )
             if i >= tail:
-                gap = min(gap, clearance_bound(m, d, arm_geoms))
+                bound = clearance_bound(m, d, arm_geoms)
+                whole_gap = min(whole_gap, bound)
+                if variant in RANDOMIZED:
+                    bound = max(bound, triangle_gap_m(m, d, arm_geoms))
+                    # The wrist channels miss sleeves resting against a fixed base.
+                    links = m.geom_bodyid[c.geom[active].max(axis=1)]
+                    forces = d.efc_force[c.efc_address[active]]
+                    for link in np.unique(links):
+                        name = m.body(link).name
+                        link_peaks[name] = max(
+                            link_peaks.get(name, 0.0),
+                            float(forces[links == link].sum()),
+                        )
+                gap = min(gap, bound)
             if i < first:
                 continue
             adapter.update()
@@ -176,12 +203,6 @@ def verify_evidence(folder):
                 for c in (*adapter.gate, *adapter.homes)
             ):
                 gates.append(i + 1)
-            c = d.contact
-            active = (
-                (c.efc_address >= 0)
-                & (c.flex >= 0).any(axis=1)
-                & robot[c.geom.max(axis=1)]
-            )
             peak = max(peak, float(d.efc_force[c.efc_address[active]].sum()))
             centers.append(
                 np.average(d.flexvert_xpos[: len(ids)], weights=masses, axis=0)
@@ -199,6 +220,14 @@ def verify_evidence(folder):
             "failed_geometry_steps": failed,
             "gate_failed_steps": gates,
             "robot_peak_N": peak,
+            **(
+                {
+                    "whole_shirt_gap_mm": whole_gap * 1000,
+                    "sampled_tail_link_peak_N": link_peaks,
+                }
+                if variant in RANDOMIZED
+                else {}
+            ),
             "sampled_tail_gap_mm": gap * 1000,
             "worst_support_error": worst,
             "com_drift_mm": float(drift * 1000),

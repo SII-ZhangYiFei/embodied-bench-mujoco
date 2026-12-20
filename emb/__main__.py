@@ -59,7 +59,13 @@ def main():
         choices=["hardware", "legacy"],
         help="Visual finish for Panda and X5",
     )
-    parser.add_argument("--control", choices=["baseline", "reference"])
+    controls = parser.add_mutually_exclusive_group()
+    controls.add_argument("--control", choices=["baseline", "reference", "hardware"])
+    controls.add_argument(
+        "--hardware-control",
+        action="store_true",
+        help="Use fixed robot-specific simulation references (alias for --control hardware)",
+    )
     parser.add_argument(
         "--physics", choices=["baseline", "reference", "published"], default="baseline"
     )
@@ -175,13 +181,29 @@ def main():
     )
     args = parser.parse_args()
     native = args.suite in native_tasks.SUITES
+    hw = args.hardware_control or args.control == "hardware"
+    if hw:
+        if args.suite in ("mamujoco", "list") or (
+            args.suite == "dmc" and not (args.task or "").startswith("manipulation-")
+        ):
+            parser.error("No hardware controller for this task")
+        if (
+            args.contact_guard
+            or args.light_grasp
+            or args.force_control
+            or args.repair_metaworld
+        ):
+            parser.error(
+                "Select hardware control separately from contact guards and Meta-World repairs"
+            )
+        args.control = None
     if (
         args.audit_contacts
-        and args.suite not in ("metaworld", "robodojo")
+        and args.suite not in ("metaworld", "robodojo", "bddl")
         and not args.suite.startswith(("libero_", "pro_", "plus_"))
     ):
         parser.error(
-            "--audit-contacts requires LIBERO, Pro, Plus, RoboDojo or Meta-World"
+            "--audit-contacts requires LIBERO, Pro, Plus, RoboDojo, BDDL or Meta-World"
         )
     if args.light_grasp:
         if not args.suite.startswith(("libero_", "pro_", "plus_")):
@@ -210,7 +232,9 @@ def main():
     ):
         parser.error("--repair-clearance requires LIBERO, Pro, Plus or robosuite")
     if native and (args.control == "reference" or args.physics != "baseline"):
-        parser.error("Native suites use upstream physics and controls only")
+        parser.error(
+            "Native suites require baseline physics and do not support --control reference"
+        )
     if args.scripted and (args.actions or args.suite != "metaworld"):
         parser.error("--scripted requires metaworld without --actions")
     if args.size < 0:
@@ -269,7 +293,7 @@ def main():
         or args.control not in (None, "reference")
     ):
         parser.error(
-            f"{args.cloth} requires robodojo --physics reference and reference control"
+            f"{args.cloth} requires robodojo --physics reference and reference or hardware control"
         )
     if args.cloth:
         if args.suite == "behavior":
@@ -290,7 +314,7 @@ def main():
             or args.cloth == "panels"
         ):
             parser.error(
-                "Use --cloth with bddl (auto/flex/panels) or robodojo fold_clothes[_random] (adult variants require fold_clothes layout 0)"
+                "Use --cloth with bddl (auto/flex/panels) or robodojo fold_clothes[_random] (adult variants require fold_clothes, use adult_ref with a nonnegative layout seed)"
             )
     if args.r1_appearance is not None and args.suite != "bddl":
         parser.error("--r1-appearance requires bddl")
@@ -307,6 +331,12 @@ def main():
     if args.control is None:
         args.control = "reference" if args.physics == "reference" else "baseline"
     if args.suite == "list":
+        if args.task == "suites":
+            from .catalog import FAMILIES
+
+            for family, label in FAMILIES.items():
+                print(f"{family:14s} {label}")
+            return
         if args.task in native_tasks.SUITES:
             for name in native_tasks.names(args.task):
                 print(args.task, name)
@@ -340,16 +370,23 @@ def main():
                 for i, t in enumerate(tasks):
                     print(suite, i, t.category, t.level, t.name)
             return
+        if args.task not in (None, "robodojo", "libero"):
+            parser.error("Unknown family. Run ./run emb list suites")
         if args.task != "robodojo":
             for suite, tasks in suites().items():
                 for i, t in enumerate(tasks.values()):
                     print(suite, i, t.language)
+            if args.task == "libero":
+                return
         for t in TASKS:
             print("robodojo", t)
         return
     if args.task is None or args.steps < 1:
         parser.error("provide a task and positive steps")
     options = {"control": args.control, "physics": args.physics}
+    if hw:
+        options.update(control=None, hardware_control=True)
+        args.control = "hardware"
     if args.compliant:
         options["compliant"] = True
     if (
@@ -373,7 +410,7 @@ def main():
     if arms:
         options["appearance"] = args.appearance or "hardware"
     if native:
-        env = native_tasks.make(args.suite, args.task)
+        env = native_tasks.make(args.suite, args.task, hardware_control=hw)
         if args.repair_metaworld:
             env.repair = True
         if args.force_control:
@@ -469,6 +506,7 @@ def main():
             actions = [e.neutral] * args.steps
         peak = deepest(e)
         first_success = None
+        cumulative_reward = 0.0
         audit = None
         if args.audit_contacts:
             from .contact_audit import ContactAudit
@@ -509,6 +547,8 @@ def main():
                         raise SystemExit(3) from exc
                 else:
                     obs, reward, done, trunc, info = e.step(a)
+                if native:
+                    cumulative_reward += float(reward)
                 if native and info.get("success") and first_success is None:
                     first_success = e.steps
                 c = deepest(e)
@@ -618,7 +658,10 @@ def main():
                     "episode": args.episode,
                     "action_dim": int(e.neutral.size),
                     "first_success_step": first_success,
-                    "ever_success": first_success is not None,
+                    "ever_success": (first_success is not None)
+                    if info.get("success") is not None
+                    else None,
+                    "episode_return": cumulative_reward,
                     **(
                         {
                             "repair_metaworld": args.repair_metaworld,
@@ -627,7 +670,9 @@ def main():
                         if args.suite == "metaworld"
                         else {}
                     ),
-                    "final_success": bool(info["success"]),
+                    "final_success": bool(info["success"])
+                    if info.get("success") is not None
+                    else None,
                     "terminated": bool(done),
                     "policy": "upstream"
                     if args.scripted
@@ -640,11 +685,15 @@ def main():
             ),
             "support_lifts_m": getattr(e, "shifts", {}),
             "occlusion": getattr(e, "occlusion", None),
-            "control": e.control if args.suite == "metaworld" else args.control,
+            "control": e.control if hw or args.suite == "metaworld" else args.control,
             **({"peer_fingers": args.peer_fingers} if args.suite == "robodojo" else {}),
             **({"appearance": e.appearance} if arms else {}),
             "physics": e.physics if args.suite == "metaworld" else args.physics,
-            "masses": e.changes,
+            **(
+                {"masses": [], "controller_parameters": e.changes}
+                if hw and native and args.suite != "robosuite"
+                else {"masses": e.changes}
+            ),
             **({"compliance": e.compliance} if args.compliant else {}),
             **(
                 {"cloth": e.cloth}

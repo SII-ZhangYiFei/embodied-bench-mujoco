@@ -1,0 +1,122 @@
+{
+  "task": "picking_up_trash",
+  "goal": [
+    "and",
+    [
+      "forall",
+      [
+        "?can__of__soda.n.01",
+        "-",
+        "can__of__soda.n.01"
+      ],
+      [
+        "inside",
+        "?can__of__soda.n.01",
+        "?ashcan.n.01_1"
+      ]
+    ]
+  ],
+  "episode": 0,
+  "physics": "reference",
+  "control": "reference",
+  "split_fingers": true,
+  "mujoco": "4.2.0",
+  "actions": 2221,
+  "frames": 2222,
+  "seconds": 111.05000000000001,
+  "first_success_s": 106.2,
+  "terminal_success": true,
+  "warnings": 0,
+  "cans": [
+    {
+      "name": "can__of__soda.n.01_1",
+      "mass_g": 13.0,
+      "peak_center_height_m": 0.7029861599415238,
+      "hand": "left",
+      "paired_contact_above_50cm_s": 16.906,
+      "peak_single_finger_N": 2.5425417240054164,
+      "first_inside_s": 25.6,
+      "final_center_m": [
+        1.4521042249045888,
+        0.0003802059344501626,
+        0.06994346032809533
+      ],
+      "last_second_drift_mm": 0.0015854657347958844
+    },
+    {
+      "name": "can__of__soda.n.01_2",
+      "mass_g": 13.0,
+      "peak_center_height_m": 0.7029579052231454,
+      "hand": "left",
+      "paired_contact_above_50cm_s": 12.106,
+      "peak_single_finger_N": 2.542663318473076,
+      "first_inside_s": 61.900000000000006,
+      "final_center_m": [
+        1.548764316163712,
+        0.007425411824378218,
+        0.06994343997743636
+      ],
+      "last_second_drift_mm": 0.0017020697335156376
+    },
+    {
+      "name": "can__of__soda.n.01_3",
+      "mass_g": 13.0,
+      "peak_center_height_m": 0.7027894823393117,
+      "hand": "right",
+      "paired_contact_above_50cm_s": 16.004,
+      "peak_single_finger_N": 2.5524330052970123,
+      "first_inside_s": 106.2,
+      "final_center_m": [
+        1.6266895197968403,
+        -0.004684319744652064,
+        0.06994349069460265
+      ],
+      "last_second_drift_mm": 0.001477748866722653
+    }
+  ],
+  "contacts": {
+    "samples": 55525,
+    "dt_s": 0.002,
+    "peaks": {
+      "point_normal_N": {
+        "value": 17.834479278444753,
+        "pair": [
+          "body/0/world",
+          "body/37/ashcan.n.01_1"
+        ],
+        "sample": 4,
+        "step_end_s": 0.008
+      },
+      "depth_mm": {
+        "value": 5.696662074495881,
+        "pair": [
+          "body/37/ashcan.n.01_1",
+          "body/38/can__of__soda.n.01_1"
+        ],
+        "sample": 12851,
+        "step_end_s": 25.702
+      },
+      "pair_resultant_N": {
+        "value": 71.33791711377901,
+        "pair": [
+          "body/0/world",
+          "body/37/ashcan.n.01_1"
+        ],
+        "sample": 4,
+        "step_end_s": 0.008
+      }
+    },
+    "thresholds": {
+      "point_normal_N": 500,
+      "pair_resultant_N": 500,
+      "depth_mm": 5
+    },
+    "samples_above": {
+      "point_normal_N": 0,
+      "pair_resultant_N": 0,
+      "depth_mm": 2
+    }
+  },
+  "action_sha256": "8f86880b8f354efd2277495d0f1fc32a87a2b09f8133b90fa25ef04221e98c1b",
+  "positions_sha256": "93a33e3233e5759cd578ae483e55fd36d27c54d60ce54812de9acf9dc9d1fc5d"
+}

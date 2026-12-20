@@ -266,3 +266,146 @@ class HemRecovery(SnagRecovery):
         if len(self.events) > before:
             self.events[-1]["threshold_N"] = self.threshold()
         return cmd
+
+
+class JerseyRecovery(SnagRecovery):
+    """Retract both open pads vertically if either catches a sewn hem.
+
+    The posture gate is specific to the adult bench. At wide grasps,
+    feed both hands inward to relax the stretched hem before lifting.
+    Hold above the fold before handing back to the open-loop trajectory.
+    """
+
+    RELIEF = 0.014
+    FEED_S = 0.18
+    INWARD_S = 0.25
+    NARROW_LIFT_S = 0.45
+    LIFT_S = 0.25
+    HOLD_S = 1.28
+    TIMEOUT_S = 1.35
+    OVERLOAD_N = 4.0
+
+    def __init__(self, m):
+        super().__init__(m)
+        self.sustained = 0
+
+    def threshold(self):
+        # An open jaw can support just one corner. Use a sustained fraction
+        # of the garment weight as a signal, not as a vertical force estimate.
+        return self.weight * (0.1 if self.sustained >= 12 else 1.0)
+
+    def _zone(self, m, d, target):
+        # The loaded hand must be open. Allow a small lag on the peer
+        # without moving an arm whose jaws still enclose a pinch.
+        if max(min(d.qpos[i + 6 : i + 8]) for i, *_ in self.arms) < self.OPEN:
+            return False
+        if not all(
+            min(d.qpos[i + 6 : i + 8]) >= 0.032
+            and min(target[i + 6 : i + 8]) >= 0.032
+            and target[i + 6] + 1e-6 >= d.ctrl[i + 6]
+            and d.xmat[body, 6] < -0.995
+            for i, body, *_ in self.arms
+        ):
+            return False
+        tips = self._tips(d)
+        return (
+            -0.27 < tips[0, 0] < -0.155
+            and 0.155 < tips[1, 0] < 0.27
+            and np.all(np.abs(tips[:, 1]) < 0.055)
+            and np.all(np.abs(tips[:, 2] - self.height - 0.040) < 0.020)
+            and np.max(np.abs(d.ctrl[[4, 12]])) < 0.04
+            and self._housing_gap(m, d) >= 0.04
+        )
+
+    def _rise(self, m, d, target, elapsed):
+        from .x5_ik import inverse
+
+        def smooth(t):
+            t = np.clip(t, 0.0, 1.0)
+            return t * t * (3 - 2 * t)
+
+        feed_s = self.INWARD_S if self.inward_mm else self.FEED_S
+        feed = smooth(elapsed / feed_s) if self.inward_mm else 0.0
+        lift_s = self.NARROW_LIFT_S if self.inward_mm == 30 else self.LIFT_S
+        blend = smooth((elapsed - feed_s) / lift_s)
+        cmd = d.ctrl[:16].copy()
+        for k, (i, *_) in enumerate(self.arms):
+            side = 1 if i else -1
+            x, y, z = self.start[k]
+            # Millimetres. Lower by 6 mm only when feeding the hem inward.
+            q = inverse(
+                -side * x + self.inward_mm * feed,
+                y,
+                z - 6 * feed + (151 - z + 6 * feed) * blend,
+                0.0,
+                0.0,
+                self.RELIEF * 1000,
+                side,
+            )
+            if self.inward_mm:
+                cmd[i] = q[0]
+                # Keep the downward pads aligned while changing yaw.
+                cmd[i + 5] = self.anchor[i + 5] + q[0] - self.anchor[i]
+            cmd[i + 1 : i + 4] = q[1:4]
+            cmd[i + 6 : i + 8] = np.minimum(self.RELIEF, target[i + 6 : i + 8])
+        step = X5_RATE * 0.001
+        return np.clip(
+            d.ctrl[:16] + np.clip(cmd - d.ctrl[:16], -step, step),
+            *m.actuator_ctrlrange[:16].T,
+        )
+
+    def command(self, m, d, target):
+        if not self.latched:
+            zone = self._zone(m, d, target)
+            loaded = zone and any(
+                self._load(m, d, a, b) > 0.1 * self.weight for _, _, a, b in self.arms
+            )
+            self.sustained = self.sustained + 1 if loaded else 0
+            cmd = SnagGuard.command(self, m, d, target)
+            if self.latched and zone:
+                self.start = (self._tips(d) - [0.0, 0.0, self.height]) * 1000
+                self.anchor = d.ctrl[:16].copy()
+                self.wide = bool(
+                    self.start[1, 0] - self.start[0, 0] > 420
+                    and np.min(np.abs(self.start[:, 0])) > 195
+                    and np.max(np.abs(self.start[:, 1])) < 35
+                    and np.min(self.start[:, 2]) > 30
+                )
+                self.events[-1].update(recovery_s=d.time, threshold_N=self.threshold())
+                # Leave room for vertical IK and the 6 mm downward feed.
+                narrow = (
+                    np.min(np.abs(self.start[:, 0])) > 170
+                    and np.max(np.abs(self.start[:, 1])) < 35
+                    and np.min(self.start[:, 2]) > 30
+                )
+                self.inward_mm = 42 if self.wide else (30 if narrow else 0)
+                if self.inward_mm:
+                    self.events[-1]["inward_feed_mm"] = self.inward_mm
+                self.sustained = 0
+            return cmd
+        event = self.events[-1]
+        if "recovery_s" not in event or "aborted_s" in event:
+            return SnagGuard.command(self, m, d, target)
+        elapsed = d.time - event["recovery_s"]
+        tips = self._tips(d)
+        peak = max(self._load(m, d, a, b) for _, _, a, b in self.arms)
+        if (
+            elapsed > self.TIMEOUT_S
+            or peak > self.OVERLOAD_N
+            or tips[1, 0] - tips[0, 0] < 0.20
+            or self._housing_gap(m, d) < 0.04
+            or min(tips[:, 2]) - self.height < 0.015
+        ):
+            self.quiet = 0
+            event["aborted_s"] = d.time
+            return SnagGuard.command(self, m, d, target)
+        free = peak < self.UNLOADED_N and min(tips[:, 2]) - self.height >= 0.090
+        self.quiet = self.quiet + 1 if free else 0
+        if self.quiet >= self.QUIET_SAMPLES:
+            event.setdefault("released_s", d.time)
+            if elapsed >= self.HOLD_S and min(tips[:, 2]) - self.height >= 0.135:
+                event["cleared_s"] = d.time
+                self.latched = False
+                self.quiet = 0
+                return SnagGuard.command(self, m, d, target)
+        return self._rise(m, d, target, elapsed)

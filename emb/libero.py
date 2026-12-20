@@ -78,6 +78,7 @@ class Libero(Env):
         guard_runtime_move=False,
         contact_guard=False,
         light_grasp=False,
+        hardware_control=False,
     ):
         contact_guard = contact_guard or light_grasp
         if appearance not in ("hardware", "legacy"):
@@ -91,7 +92,15 @@ class Libero(Env):
         self._first_fixtures = None
         self.repair_occlusion = False
         self.physics = validate(physics)
-        self.control = validate(physics if control is None else control)
+        self.hardware_control = hardware_control
+        if hardware_control:
+            if control not in (None, "baseline") or contact_guard:
+                raise ValueError(
+                    "Panda hardware control replaces reference control and contact_guard"
+                )
+            self.control = "hardware"
+        else:
+            self.control = validate(physics if control is None else control)
         self.changes = []
         self.compliant = compliant
         self.compliance = []
@@ -267,6 +276,10 @@ class Libero(Env):
                 # Apply the reference slew and joint effort limits to the
                 # combined torque request, including the contact response.
                 limit_osc(self.env.robots[0].controller, self.model.opt.timestep)
+        if self.hardware_control:
+            from .panda_control import install
+
+            install(self.model, self.data, self.env.robots[0])
         return obs
 
     def render(self, camera="agentview", size=256, *, renderer="mujoco", samples=16):

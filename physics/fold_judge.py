@@ -16,7 +16,7 @@ import mujoco as mj
 import numpy as np
 
 from emb import CACHE, cloth
-from emb.adult import ADULT, SIZED
+from emb.adult import ADULT, RANDOMIZED, SIZED, layout_bytes, pose
 from emb.assets import REV, layout
 from emb.dojo import RoboDojo
 from emb.dojo_assets import folder, rotation
@@ -102,7 +102,7 @@ def project(triangles, p):
     return i, np.roll([1 - u[i, j], u[i, j], 0], j)
 
 
-def project_landmarks(path, tags, o, points, faces, axes, variant):
+def project_landmarks(path, tags, o, points, faces, axes, variant, episode=0):
     """Map each upstream vertex to the initial front panel before averaging."""
     mapping = {}
     first_ids = {}
@@ -146,7 +146,7 @@ def project_landmarks(path, tags, o, points, faces, axes, variant):
         for idx in ids:
             position = xy if len(ids) == 1 else sources[idx, :2]
             p = (
-                position
+                position @ axes.T + pose(episode)[0]
                 if variant in ADULT
                 else (position * o["scale"][:2]) @ axes.T + o["default_pos"][:2]
             )
@@ -180,11 +180,12 @@ class Adapter:
             )
             for side, i in (("left", 6), ("right", 14))
         ]
-        desc = json.loads(layout(e.task, e.episode).read_text())
+        desc = json.loads(layout_bytes(e.task, e.episode, e.cloth))
         o = desc["Garment"]["Top_Long"][0]
 
+        angle = pose(e.episode)[1] if e.cloth in ADULT else 0.0
         self.ori = (
-            np.array([1.0, 0.0, 0.0, 0.0])
+            np.array([np.cos(angle / 2), 0.0, 0.0, np.sin(angle / 2)])
             if e.cloth in ADULT
             else np.asarray(o["default_ori"])
         )
@@ -197,7 +198,7 @@ class Adapter:
         )
         self.vertices = {}
         self.mapping, self.ids, self.landmarks, self.offset_mm = project_landmarks(
-            path, tags, o, points, faces, axes, e.cloth
+            path, tags, o, points, faces, axes, e.cloth, e.episode
         )
         self.api = upstream(task=e.task)
         rm = self.reward_manager = self.api.RewardManager(1)
@@ -294,18 +295,26 @@ class Adapter:
 
 
 def trace_layout(tr):
+    variant = str(tr["cloth"]) if "cloth" in tr else ""
     if not any(k in tr for k in ("task", "episode", "layout_sha256")):
+        if variant in RANDOMIZED:
+            raise ValueError("Missing adult layout identity")
         return "fold_clothes", 0
     if "task" not in tr or "episode" not in tr:
         raise ValueError("Incomplete fold layout")
     task, episode = str(tr["task"]), tr["episode"].item()
     if task not in ("fold_clothes", "fold_clothes_random") or type(episode) is not int:
         raise ValueError("Invalid fold layout")
-    path = layout(task, episode)
-    if (
-        "layout_sha256" in tr
-        and str(tr["layout_sha256"]) != hashlib.sha256(path.read_bytes()).hexdigest()
-    ):
+    if variant in RANDOMIZED:
+        if task != "fold_clothes" or episode < 0 or "layout_sha256" not in tr:
+            raise ValueError("Invalid or missing adult layout identity")
+        raw = layout_bytes(task, episode, variant)
+    else:
+        path = layout(task, episode)
+        if "layout_sha256" not in tr:
+            return task, episode
+        raw = path.read_bytes()
+    if str(tr["layout_sha256"]) != hashlib.sha256(raw).hexdigest():
         raise ValueError("Layout has changed since replay")
     return task, episode
 
@@ -314,7 +323,10 @@ def evaluate(trace):
     with np.load(trace, allow_pickle=False) as data:
         variant = str(data["cloth"]) if "cloth" in data else "flex"
         task, episode = trace_layout(data)
-    with RoboDojo(task, physics="reference", cloth=variant) as e:
+        hardware_control = bool(data.get("hardware_control", False))
+    with RoboDojo(
+        task, physics="reference", cloth=variant, hardware_control=hardware_control
+    ) as e:
         e.reset(episode)
         adapter = Adapter(e)
         m, d = e.model, e.data

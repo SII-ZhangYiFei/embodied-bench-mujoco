@@ -1,0 +1,89 @@
+{
+  "timestep_s": 0.001,
+  "fingers": "split",
+  "mujoco": "4.2.0",
+  "actions": 2221,
+  "action_sha256": "8f86880b8f354efd2277495d0f1fc32a87a2b09f8133b90fa25ef04221e98c1b",
+  "first_success_s": null,
+  "final_geometry": [
+    {
+      "center_in_bin_m": [
+        -0.14205966218534255,
+        -9.946625804691802e-05,
+        -0.19000997146061482
+      ],
+      "cylinder_wall_margin_mm": 5.939426389767903,
+      "cylinder_bottom_margin_mm": -0.010970407260370296,
+      "cylinder_top_margin_mm": 389.00897251396924
+    },
+    {
+      "center_in_bin_m": [
+        -0.08386361301037537,
+        -0.13887686828840018,
+        -0.21801973330972962
+      ],
+      "cylinder_wall_margin_mm": 4.355345241471173,
+      "cylinder_bottom_margin_mm": -0.019733323219459087,
+      "cylinder_top_margin_mm": 445.0197332962398
+    },
+    {
+      "center_in_bin_m": [
+        -0.03944395812975477,
+        -0.06376483039686735,
+        -0.21801973330958185
+      ],
+      "cylinder_wall_margin_mm": 77.84968883801906,
+      "cylinder_bottom_margin_mm": -0.01973332319259169,
+      "cylinder_top_margin_mm": 445.0197332959711
+    }
+  ],
+  "inside_at_end": [
+    true,
+    false,
+    true
+  ],
+  "terminal_success": false,
+  "contacts": {
+    "samples": 111050,
+    "dt_s": 0.001,
+    "peaks": {
+      "point_normal_N": {
+        "value": 17.675393643122842,
+        "pair": [
+          "body/0/world",
+          "body/37/ashcan.n.01_1"
+        ],
+        "sample": 7,
+        "step_end_s": 0.007
+      },
+      "depth_mm": {
+        "value": 6.343155598994233,
+        "pair": [
+          "body/37/ashcan.n.01_1",
+          "body/39/can__of__soda.n.01_2"
+        ],
+        "sample": 62005,
+        "step_end_s": 62.005
+      },
+      "pair_resultant_N": {
+        "value": 70.70157457249137,
+        "pair": [
+          "body/0/world",
+          "body/37/ashcan.n.01_1"
+        ],
+        "sample": 7,
+        "step_end_s": 0.007
+      }
+    },
+    "thresholds": {
+      "point_normal_N": 500,
+      "pair_resultant_N": 500,
+      "depth_mm": 5
+    },
+    "samples_above": {
+      "point_normal_N": 0,
+      "pair_resultant_N": 0,
+      "depth_mm": 20
+    }
+  }
+}

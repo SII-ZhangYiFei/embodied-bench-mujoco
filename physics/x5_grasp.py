@@ -97,12 +97,17 @@ def fixture(width_m, friction):
     return mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 
-def run(width_mm, friction, effort, *, closed_mm=1.0):
+def run(width_mm, friction, effort, *, closed_mm=1.0, hardware_control=False):
     target = closed_mm * 0.001
     if not 0 <= target < FULL_GAP_M / 2:
         raise ValueError("Invalid closed slide target")
     m = fixture(width_mm * 0.001, friction)
     effort = configure(m, effort)
+    if hardware_control:
+        from emb.x5_control import configure_hand
+
+        configure_hand(m)
+        effort = float(m.actuator(FINGERS[0]).forcerange[1])
     d = mj.MjData(m)
     # Four 44 mm slides start fully open. Only the coupon has a free joint.
     d.qpos[1:5] = d.ctrl[1:5] = FULL_GAP_M / 2
@@ -187,8 +192,9 @@ def run(width_mm, friction, effort, *, closed_mm=1.0):
     }
 
 
-def report():
+def report(*, hardware_control=False):
     return {
+        **({"hardware_control": True} if hardware_control else {}),
         "asset_revision": REV,
         "mujoco": mj.__version__,
         "dt": DT,
@@ -198,7 +204,7 @@ def report():
         "static_effort_per_pad_N_mu_0.5_margin_2": static_effort(MASS, 0.5),
         "lift_m": LIFT,
         "trials": [
-            run(w, mu, f, closed_mm=q)
+            run(w, mu, f, closed_mm=q, hardware_control=hardware_control)
             for q in (0.4, 1.0, 1.2)
             for w in (4.8, 10.0)
             for mu in (0.5, 1.0)
@@ -210,7 +216,8 @@ def report():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--hardware-control", action="store_true")
     args = parser.parse_args()
-    obj = report()
+    obj = report(hardware_control=args.hardware_control)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(obj, indent=2, allow_nan=False) + "\n")

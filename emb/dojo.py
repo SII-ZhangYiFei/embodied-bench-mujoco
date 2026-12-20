@@ -6,7 +6,7 @@ import json
 import mujoco
 import numpy as np
 
-from emb.adult import ADULT, SIZED, fabric, weights
+from emb.adult import ADULT, RANDOMIZED, SIZED, fabric, layout_bytes, weights
 
 from . import buttons, dojo_tasks, peer
 from .assets import ADDED, TASKS, layout
@@ -44,6 +44,7 @@ class RoboDojo(Env):
         task,
         *,
         control=None,
+        hardware_control=False,
         physics="baseline",
         parcel_radius=0.006,
         peer_fingers="box",
@@ -88,6 +89,7 @@ class RoboDojo(Env):
             raise ValueError(
                 f"{cloth} requires a folding task and reference physics and control"
             )
+        self.hardware_control = hardware_control
         self.observer = None
         self.touch = None
         self.cloth = cloth
@@ -98,20 +100,24 @@ class RoboDojo(Env):
         self.parcel_radius = parcel_radius
         self.physics = "published" if physics == "published" else validate(physics)
         default = "reference" if physics == "reference" else "baseline"
-        self.control = validate(default if control is None else control)
+        self._source_control = validate(default if control is None else control)
+        self.control = "hardware" if hardware_control else self._source_control
         self.changes = []
         self.task = task
         self.horizon = TASKS[task]
         self.episode = None
 
     def reset(self, episode=0):
-        if self.cloth in ADULT and (self.task != "fold_clothes" or episode != 0):
+        if self.cloth in ADULT and (
+            self.task != "fold_clothes"
+            or (episode != 0 and self.cloth not in RANDOMIZED)
+        ):
             raise ValueError("Adult sizing uses the fixed folding layout 0 only")
         if episode != self.episode:
-            path = layout(self.task, episode)
+            path = layout(self.task, 0 if self.cloth in RANDOMIZED else episode)
             if not path.is_file():
                 raise FileNotFoundError(f"Run ./run emb.assets --count {episode + 1}")
-            description = json.loads(path.read_text())
+            description = json.loads(layout_bytes(self.task, episode, self.cloth))
             if self.task == "pour_balls_into_vase":
                 from .dojo_assets import dimensions, folder
 
@@ -165,10 +171,11 @@ class RoboDojo(Env):
                     xml,
                     strain=self.cloth in ("sewn_strain", "sewn_panel", *SIZED),
                     panels=self.cloth in ("sewn_panel", *SIZED),
+                    jersey=self.cloth in ("adult_ref", "adult_strain"),
                 )
             else:
                 model = mujoco.MjModel.from_xml_string(xml)
-            if self.control == "reference":
+            if self._source_control == "reference":
                 configure_x5(model)
             if self.appearance == "hardware":
                 from . import x5_appearance
@@ -218,6 +225,10 @@ class RoboDojo(Env):
 
                     configure(model, fabric(self.cloth).effort)
                 self.touch = cotton.Touch(model)
+            if self.hardware_control:
+                from . import x5_control
+
+                x5_control.configure(model, peer=self.task in peer.TASKS)
             self.episode = episode
         if self.cloth in (
             "sewn_guard",
@@ -226,15 +237,15 @@ class RoboDojo(Env):
             "sewn_panel",
             *SIZED,
         ):
-            from .sewn_guard import HemRecovery, SnagGuard, SnagRecovery
+            from .sewn_guard import HemRecovery, JerseyRecovery, SnagGuard, SnagRecovery
 
-            self.touch = (
-                HemRecovery
-                if self.cloth == "adult_release"
-                else SnagRecovery
-                if self.cloth in ("sewn_recovery", "sewn_strain", "sewn_panel", *SIZED)
-                else SnagGuard
-            )(self.model)
+            controller = {
+                "sewn_guard": SnagGuard,
+                "adult_release": HemRecovery,
+                "adult_ref": JerseyRecovery,
+                "adult_guard": JerseyRecovery,
+            }.get(self.cloth, SnagRecovery)
+            self.touch = controller(self.model)
             if self.cloth in ADULT:
                 # The 2 N small-shirt abort would fall below the trigger for
                 # >204 g. Bound active recovery at twice nominal adult weight,
@@ -252,6 +263,8 @@ class RoboDojo(Env):
         )
         if self.task in peer.TASKS:
             peer.reset(self)
+            if self.hardware_control:
+                self.support_target = self.data.ctrl[16:25].copy()
         mujoco.mj_forward(self.model, self.data)
         self.steps = self.score = 0
         if self.task == "solve_equation":
@@ -370,14 +383,24 @@ class RoboDojo(Env):
         grip = np.clip(command[:, 6], 0, 1) * 0.044
         goal = np.column_stack([command[:, :6], grip, grip]).ravel()
         start = self.data.ctrl[:16].copy()
-        for target in x5_targets(self.model, start, goal, self.control == "reference"):
+        for target in x5_targets(
+            self.model,
+            start,
+            goal,
+            self.control in ("hardware", "reference"),
+        ):
             self.data.ctrl[:16] = (
                 target
                 if self.touch is None
                 else self.touch.command(self.model, self.data, target)
             )
             if self.task in peer.TASKS:
-                peer.drive(self)
+                if self.hardware_control:
+                    from .x5_control import support_drive
+
+                    support_drive(self)
+                else:
+                    peer.drive(self)
             if self.task == "play_Xylophone":
                 speed = -self.data.joint("mallet").qvel[2]
             if "conveyor" in self.task:

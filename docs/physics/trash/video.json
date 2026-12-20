@@ -1,0 +1,15 @@
+{
+  "trace": "e39f3b0453e709c32fdd2717267f0e64d55a3c9b3e8ee8469b4699cd6f8a225d",
+  "frames": 2222,
+  "width": 1600,
+  "height": 760,
+  "samples": 4,
+  "optix": true,
+  "fps": 20,
+  "video_sha256": "f79db2340d385fff2fa30d77fe48ac78e9fc5bd8c12835e69f5d2ef4207cc196",
+  "success": true,
+  "episode": 0,
+  "video_width": 1920,
+  "video_height": 1080,
+  "seconds": 111.04999999992259
+}

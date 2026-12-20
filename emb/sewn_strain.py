@@ -7,6 +7,11 @@ PANEL_EASE = 0.35
 RESPONSE_S = 0.001
 IMPEDANCE = 0.985
 
+# Sensitivity settings for the adult jersey experiment, not measured elongation
+# limits. The solver still permits extension beyond these engagement points.
+JERSEY_EASE = 0.20
+JERSEY_BINDING_EASE = 0.18
+
 
 def binding_mask(edges, counts):
     """Identify all edges entirely inside the first ring around an opening."""
@@ -17,21 +22,24 @@ def binding_mask(edges, counts):
     return np.isin(edges, vertices).all(axis=1)
 
 
-def hems(spec, shirt, edges, counts, *, panels=False):
+def hems(spec, shirt, edges, counts, *, panels=False, jersey=False):
     """Add massless, tension-only reinforcement on open rims, including the cuffs.
 
     Travel is relative to each individual cut length. The underlying fabric
     supplies elasticity at smaller strain and all bending/contact response.
     """
     binding = binding_mask(edges, counts)
-    selected = np.arange(len(edges)) if panels else np.flatnonzero(binding)
+    selected = np.arange(len(edges)) if panels or jersey else np.flatnonzero(binding)
     vertices = np.unique(edges[selected])
     bodies = {i: spec.body(shirt.vertbody[i]) for i in vertices}
     for i, body in bodies.items():
         body.add_site(name=f"hem_{i}", size=[1e-5, 0, 0], rgba=[0, 0, 0, 0])
     for i in selected:
         a, b = edges[i]
-        ease = EASE if binding[i] else PANEL_EASE
+        if jersey:
+            ease = JERSEY_BINDING_EASE if binding[i] else JERSEY_EASE
+        else:
+            ease = EASE if binding[i] else PANEL_EASE
         rest = np.linalg.norm(bodies[a].pos - bodies[b].pos)
         hem = spec.add_tendon(
             name=f"hem_{a}_{b}",

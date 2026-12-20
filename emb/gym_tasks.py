@@ -79,7 +79,8 @@ class Robotics(Env):
     hide_collision = False
     physics = control = "baseline"
 
-    def __init__(self, task):
+    def __init__(self, task, *, hardware_control=False):
+        self.hardware_control = hardware_control
         import gymnasium as gym
 
         if task not in names():
@@ -108,12 +109,21 @@ class Robotics(Env):
         self.steps = 0
         self.episode = episode
         self.reset_info = _json(info)
+        if self.hardware_control:
+            from .native_control import gym_reset
+
+            self.control = "hardware"
+            self.changes = [gym_reset(self)]
         return copy.deepcopy(obs)
 
     def step(self, action):
         action = self.action(action).astype(self.neutral.dtype)
         if not self.env.action_space.contains(action):
             raise ValueError("Action outside the upstream action space")
+        if self.hardware_control:
+            from .native_control import gym_action
+
+            action = gym_action(self, action)
         with _joint_constants():
             obs, reward, terminated, truncated, info = self.env.step(action)
         self.steps += 1
@@ -181,5 +191,5 @@ class Robotics(Env):
         self.env.close()
 
 
-def make(task):
-    return Robotics(task)
+def make(task, *, hardware_control=False):
+    return Robotics(task, hardware_control=hardware_control)

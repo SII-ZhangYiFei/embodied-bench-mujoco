@@ -1,0 +1,1101 @@
+{
+  "versions": {
+    "mujoco": "4.2.0",
+    "gymnasium": "1.4.0",
+    "gymnasium-robotics": "1.4.2",
+    "pettingzoo": "1.28.0",
+    "numpy": "2.2.6"
+  },
+  "cases": [
+    {
+      "task": "Ant-2x4",
+      "observation_dims": [
+        63,
+        63
+      ],
+      "actuators": {
+        "agent_0": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "agent_1": [
+          6,
+          7,
+          0,
+          1
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 35.534302701508466,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "cb64590a587fb886885d75b61f4ca712867fa97f28396cd0caff5a25297d37d4",
+          "rgb_std": 110.23,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": 27.304079731985176,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "ca14b4587d63910a5cfa1371f8e3fc454eceab179d998576fe47f6fe91862e4f",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "Ant-2x4d",
+      "observation_dims": [
+        63,
+        63
+      ],
+      "actuators": {
+        "agent_0": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "agent_1": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 35.534302701508466,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "04df7ef0441be6ef9e86c44c64738393abec0128a00c93364704ffa66add8581",
+          "rgb_std": 110.23,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": 27.304079731985176,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "3a71a8f9b3c81c2ab66c99f36f20af51e94b2890ba3225521bb9b4551f949d1e",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "Ant-4x2",
+      "observation_dims": [
+        42,
+        42,
+        42,
+        42
+      ],
+      "actuators": {
+        "agent_0": [
+          2,
+          3
+        ],
+        "agent_1": [
+          4,
+          5
+        ],
+        "agent_2": [
+          6,
+          7
+        ],
+        "agent_3": [
+          0,
+          1
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 35.534302701508466,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "9f2ade6cc28bb7a41e1c2a9c7b10da8f20fa33060b7bd057aced55aac6e294e8",
+          "rgb_std": 110.23,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": 27.304079731985176,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "b08e9ac88a5ce04916d63dbc8f8fb31a2278ca97dee4c7fc9ba3d61695eb7833",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "CoupledHalfCheetah-1p1",
+      "observation_dims": [
+        28,
+        28
+      ],
+      "actuators": {
+        "agent_0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "agent_1": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": -0.12539147745221535,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 12.54259,
+          "sampled_max_depth_mm": 12.54259,
+          "peak_contact": {
+            "step": 0,
+            "bodies": [
+              "world",
+              "bfoot0"
+            ],
+            "depth_mm": 12.54259290652064,
+            "normal_N": 101.83400320129635,
+            "sliding": 0.4
+          },
+          "trajectory_sha256": "d62db2cb04243d4e84464c70ffa50017eefff5dfbd11b0a798183b8cdf041869",
+          "rgb_std": 109.66,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": -1.0093604654611807,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 4.25673,
+          "peak_contact": {
+            "step": 5,
+            "bodies": [
+              "world",
+              "ffoot1"
+            ],
+            "depth_mm": 4.256730829113209,
+            "normal_N": 77.57251661666129,
+            "sliding": 0.4
+          },
+          "trajectory_sha256": "b56714e269f70456ba826739012b2d23e08663d92cdf5ffacb78e5d948fe7b69",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "HalfCheetah-2x3",
+      "observation_dims": [
+        12,
+        12
+      ],
+      "actuators": {
+        "agent_0": [
+          0,
+          1,
+          2
+        ],
+        "agent_1": [
+          3,
+          4,
+          5
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 0.04342263433320531,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 12.54259,
+          "sampled_max_depth_mm": 12.54259,
+          "peak_contact": {
+            "step": 0,
+            "bodies": [
+              "world",
+              "bfoot"
+            ],
+            "depth_mm": 12.54259290652064,
+            "normal_N": 224.628283622535,
+            "sliding": 0.4
+          },
+          "trajectory_sha256": "85ef665a25da09021b0f990b07e164cb17e3c544a0a55a288024cb1f4e3354df",
+          "rgb_std": 112.05,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": -2.9260231198734394,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 7.02778,
+          "peak_contact": {
+            "step": 4,
+            "bodies": [
+              "world",
+              "ffoot"
+            ],
+            "depth_mm": 7.027783741651854,
+            "normal_N": 0.0,
+            "sliding": 0.4
+          },
+          "trajectory_sha256": "474de5909eef80fc385bf42bf4c69c3c01bd3556d71a36d8e58fe94c064aa2d1",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "HalfCheetah-6x1",
+      "observation_dims": [
+        9,
+        9,
+        8,
+        9,
+        9,
+        8
+      ],
+      "actuators": {
+        "agent_0": [
+          0
+        ],
+        "agent_1": [
+          1
+        ],
+        "agent_2": [
+          2
+        ],
+        "agent_3": [
+          3
+        ],
+        "agent_4": [
+          4
+        ],
+        "agent_5": [
+          5
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 0.04342263433320531,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 12.54259,
+          "sampled_max_depth_mm": 12.54259,
+          "peak_contact": {
+            "step": 0,
+            "bodies": [
+              "world",
+              "bfoot"
+            ],
+            "depth_mm": 12.54259290652064,
+            "normal_N": 224.628283622535,
+            "sliding": 0.4
+          },
+          "trajectory_sha256": "a18dceea57aa833dc5982da3f10bf19853967a0185495b66016a9dc58b6e6c8a",
+          "rgb_std": 112.05,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": -2.9260231198734394,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 7.02778,
+          "peak_contact": {
+            "step": 4,
+            "bodies": [
+              "world",
+              "ffoot"
+            ],
+            "depth_mm": 7.027783741651854,
+            "normal_N": 0.0,
+            "sliding": 0.4
+          },
+          "trajectory_sha256": "ba1f5b295f05a467ab3a9d672df7ec247bdcdfc65c637bca4eb9304947f000fa",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "Hopper-3x1",
+      "observation_dims": [
+        8,
+        9,
+        8
+      ],
+      "actuators": {
+        "agent_0": [
+          0
+        ],
+        "agent_1": [
+          1
+        ],
+        "agent_2": [
+          2
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 30.1941501905969,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 10.83262,
+          "peak_contact": {
+            "step": 16,
+            "bodies": [
+              "world",
+              "foot"
+            ],
+            "depth_mm": 10.83262340847027,
+            "normal_N": 182.962738622949,
+            "sliding": 2.0
+          },
+          "trajectory_sha256": "870c8c578dc45acd3798456f29aff1f3fe4d327f50273945de261afa5518b476",
+          "rgb_std": 74.93,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": 30.12089962905501,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 11.45887,
+          "peak_contact": {
+            "step": 16,
+            "bodies": [
+              "world",
+              "foot"
+            ],
+            "depth_mm": 11.458871679585709,
+            "normal_N": 191.15673615924416,
+            "sliding": 2.0
+          },
+          "trajectory_sha256": "5fee9b62fcd6e83251b28aa5d24b7123396c91d2f01d5ffa5ecbeb295758b6af",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "Humanoid-9+8",
+      "observation_dims": [
+        242,
+        170
+      ],
+      "actuators": {
+        "agent_0": [
+          2,
+          0,
+          1,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "agent_1": [
+          3,
+          5,
+          4,
+          6,
+          7,
+          9,
+          8,
+          10
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 160.1687289070904,
+          "terminated": true,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 10.1268,
+          "peak_contact": {
+            "step": 11,
+            "bodies": [
+              "world",
+              "left_foot"
+            ],
+            "depth_mm": 10.12679769167095,
+            "normal_N": 701.1545376431261,
+            "sliding": 1.0
+          },
+          "trajectory_sha256": "310e88072a7efaa8aee193352a61322dffefc7bd9acad079ca46f61f5da4fab7",
+          "rgb_std": 68.69,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 25,
+          "return": 123.88480619594907,
+          "terminated": true,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 8.88425,
+          "peak_contact": {
+            "step": 12,
+            "bodies": [
+              "world",
+              "left_foot"
+            ],
+            "depth_mm": 8.884245436385537,
+            "normal_N": 622.8551381208981,
+            "sliding": 1.0
+          },
+          "trajectory_sha256": "4f32ae05a02028d9461fdf29a6490d4300066d12da0b0da18a737d77e7b5ce05",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "HumanoidStandup-9+8",
+      "observation_dims": [
+        242,
+        170
+      ],
+      "actuators": {
+        "agent_0": [
+          2,
+          0,
+          1,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "agent_1": [
+          3,
+          5,
+          4,
+          6,
+          7,
+          9,
+          8,
+          10
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 1031.9560665672866,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 52.04903,
+          "sampled_max_depth_mm": 52.04903,
+          "peak_contact": {
+            "step": 0,
+            "bodies": [
+              "world",
+              "right_lower_arm"
+            ],
+            "depth_mm": 52.04903448790901,
+            "normal_N": 233.92122669275736,
+            "sliding": 1.0
+          },
+          "trajectory_sha256": "fb9abf94df556c5207ca4789bb28c23b3988fd786ade2c5827831fa464e07825",
+          "rgb_std": 74.08,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": 1071.6017182745568,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 37.91115,
+          "sampled_max_depth_mm": 37.91115,
+          "peak_contact": {
+            "step": 0,
+            "bodies": [
+              "world",
+              "left_lower_arm"
+            ],
+            "depth_mm": 37.91115139827686,
+            "normal_N": 185.9821753516879,
+            "sliding": 1.0
+          },
+          "trajectory_sha256": "ada67a4d0143ced07a02c0976e865ad91cf1df3d0bed03b3ba3c4449893c5db7",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "ManySegmentAnt-2x1",
+      "observation_dims": [
+        61,
+        63
+      ],
+      "actuators": {
+        "agent_0": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "agent_1": [
+          6,
+          7,
+          4,
+          5
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 28.373648995408068,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0.78601,
+          "peak_contact": {
+            "step": 4,
+            "bodies": [
+              "world",
+              ""
+            ],
+            "depth_mm": 0.786005317724478,
+            "normal_N": 6.652967245584747,
+            "sliding": 1.0
+          },
+          "trajectory_sha256": "b3f08a0645e696b14f9ae535fcb572a2e8b7432c10e8fa708c85d9a202381bd0",
+          "rgb_std": 109.32,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": 34.76707486693732,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "5c9a639ac4477d4716e1ddc54b63226ffe99621ed48006f8cbe837cac22604c8",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "ManySegmentAnt-4x2",
+      "observation_dims": [
+        113,
+        115,
+        115,
+        115
+      ],
+      "actuators": {
+        "agent_0": [
+          2,
+          3,
+          0,
+          1,
+          6,
+          7,
+          4,
+          5
+        ],
+        "agent_1": [
+          10,
+          11,
+          8,
+          9,
+          14,
+          15,
+          12,
+          13
+        ],
+        "agent_2": [
+          18,
+          19,
+          16,
+          17,
+          22,
+          23,
+          20,
+          21
+        ],
+        "agent_3": [
+          26,
+          27,
+          24,
+          25,
+          30,
+          31,
+          28,
+          29
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 34.269968852923476,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 26.62275,
+          "peak_contact": {
+            "step": 10,
+            "bodies": [
+              "world",
+              ""
+            ],
+            "depth_mm": 26.622753463793046,
+            "normal_N": 240.75736695776547,
+            "sliding": 1.0
+          },
+          "trajectory_sha256": "6c83298fa6091c5116b0ce0c97c4cf9a026ec174937ba32bc9f2c18b3880b6ac",
+          "rgb_std": 105.67,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": 26.309527304985515,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 29.63127,
+          "peak_contact": {
+            "step": 8,
+            "bodies": [
+              "world",
+              ""
+            ],
+            "depth_mm": 29.63126851724217,
+            "normal_N": 230.36762369371183,
+            "sliding": 1.0
+          },
+          "trajectory_sha256": "454a297798480898ab88446936b3ba16f340a61a3089aced7b87d6565d81bfc1",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "ManySegmentSwimmer-10x2",
+      "observation_dims": [
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5
+      ],
+      "actuators": {
+        "agent_0": [
+          0,
+          1
+        ],
+        "agent_1": [
+          2,
+          3
+        ],
+        "agent_2": [
+          4,
+          5
+        ],
+        "agent_3": [
+          6,
+          7
+        ],
+        "agent_4": [
+          8,
+          9
+        ],
+        "agent_5": [
+          10,
+          11
+        ],
+        "agent_6": [
+          12,
+          13
+        ],
+        "agent_7": [
+          14,
+          15
+        ],
+        "agent_8": [
+          16,
+          17
+        ],
+        "agent_9": [
+          18,
+          19
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": -6.748397007436612,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "3f0440d2081331e95b8575d6faca9504c3710397ffee162916acead8ee0501df",
+          "rgb_std": 100.04,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": -6.550437110219683,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "fd2c14b5cb1e0e3bddaafea79fca79f9e1d0354306e81482142a36b78d7a7d64",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "ManySegmentSwimmer-2x3",
+      "observation_dims": [
+        7,
+        7
+      ],
+      "actuators": {
+        "agent_0": [
+          0,
+          1,
+          2
+        ],
+        "agent_1": [
+          3,
+          4,
+          5
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 1.1749407261655753,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "c638fc9b875bf3bf8bfd581249321c3a18258bef943d571d206738665d1aae96",
+          "rgb_std": 109.77,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": -2.8375951515763767,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "b83358be4e7c701fd0e63dbb734675315bc2ed5dac6c0a9f368acadbb04d500f",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "Pusher-3p",
+      "observation_dims": [
+        16,
+        13,
+        16
+      ],
+      "actuators": {
+        "agent_0": [
+          0,
+          1,
+          2
+        ],
+        "agent_1": [
+          3
+        ],
+        "agent_2": [
+          4,
+          5,
+          6
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": -23.300445401674,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0.0,
+          "sampled_max_depth_mm": 0.0,
+          "peak_contact": {
+            "step": 0,
+            "bodies": [
+              "world",
+              "object"
+            ],
+            "depth_mm": 1.3877787807814457e-14,
+            "normal_N": 0.0015707963267949008,
+            "sliding": 0.8
+          },
+          "trajectory_sha256": "8fdf609a2d999726cbb7c85ddd13e01f7960e1537dd96d9865b24932136febce",
+          "rgb_std": 36.09,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": -16.68036298531174,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0.0,
+          "sampled_max_depth_mm": 0.0,
+          "peak_contact": {
+            "step": 0,
+            "bodies": [
+              "world",
+              "object"
+            ],
+            "depth_mm": 1.3877787807814457e-14,
+            "normal_N": 0.0015707963267949008,
+            "sliding": 0.8
+          },
+          "trajectory_sha256": "ebe94bda2acdbbd094b8aa6e837bcc35f052dea97859ea1e2ca38b87919f52c8",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "Reacher-2x1",
+      "observation_dims": [
+        7,
+        10
+      ],
+      "actuators": {
+        "agent_0": [
+          0
+        ],
+        "agent_1": [
+          1
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": -6.02398531198193,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "850ba225d1be534c5c6570acac52e3e07a31f7e5b5a3164dd2d45a9c7c1c772c",
+          "rgb_std": 33.65,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": -11.008364299452454,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "1f4c2df3d0016630db6539caa4d972fd479233962f34d406e895f15eeaa60c6b",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "Swimmer-2x1",
+      "observation_dims": [
+        6,
+        6
+      ],
+      "actuators": {
+        "agent_0": [
+          0
+        ],
+        "agent_1": [
+          1
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 3.628537678735541,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "3978831cafa34f26d8d575cd2bfc59af5211423bf075e48ab4ecd8e778bdd54e",
+          "rgb_std": 110.78,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 32,
+          "return": 2.8837924385707354,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 0,
+          "peak_contact": {},
+          "trajectory_sha256": "b9cac2b9e4d76e308176cc002fc990f646c720b4beb31dd5e3c9b8b8aae958c8",
+          "local_matches_global": true
+        }
+      ]
+    },
+    {
+      "task": "Walker2d-2x3",
+      "observation_dims": [
+        12,
+        12
+      ],
+      "actuators": {
+        "agent_0": [
+          2,
+          1,
+          0
+        ],
+        "agent_1": [
+          5,
+          4,
+          3
+        ]
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "steps": 32,
+          "return": 28.742626838865,
+          "terminated": false,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 11.42864,
+          "peak_contact": {
+            "step": 13,
+            "bodies": [
+              "world",
+              "foot_left"
+            ],
+            "depth_mm": 11.428635034396063,
+            "normal_N": 0.0,
+            "sliding": 1.9
+          },
+          "trajectory_sha256": "feb79933eef5ecaf4ef9ee4f3a9ca7a76f0bd89074763a4faf238ca3a482db20",
+          "rgb_std": 81.15,
+          "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "local_matches_global": true
+        },
+        {
+          "seed": 7,
+          "steps": 27,
+          "return": 16.978278690335376,
+          "terminated": true,
+          "truncated": false,
+          "reset_depth_mm": 0,
+          "sampled_max_depth_mm": 9.83208,
+          "peak_contact": {
+            "step": 15,
+            "bodies": [
+              "world",
+              "foot_left"
+            ],
+            "depth_mm": 9.832076140006475,
+            "normal_N": 284.87309541129684,
+            "sliding": 1.9
+          },
+          "trajectory_sha256": "c8eafb69643a6029ac5df24ab26d6e4b93cf12b3a51aacf524d2439d94954509",
+          "local_matches_global": true
+        }
+      ]
+    }
+  ]
+}
