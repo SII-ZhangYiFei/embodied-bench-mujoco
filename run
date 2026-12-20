@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export MUJOCO_GL="${MUJOCO_GL:-osmesa}" LP_NUM_THREADS="${LP_NUM_THREADS:-2}" OPENBLAS_NUM_THREADS=1
+if [[ -d .cache/mesa ]]; then
+    export LD_LIBRARY_PATH="$PWD/.cache/mesa/usr/lib/$(uname -m)-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+exec .venv/bin/python -m "$@"

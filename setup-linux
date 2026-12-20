@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Ubuntu 24.04. No sudo or shell profile edits.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PATH="$HOME/.local/bin:$PATH"
+uv sync --locked --python 3.12 --extra libero --extra usd
+if ! ./run emb.glcheck 2>/dev/null; then
+    mkdir -p .cache/mesa
+    (cd .cache/mesa && apt-get download libosmesa6 && dpkg-deb -x "$(ls -t libosmesa6_*.deb | head -1)" .)
+    ./run emb.glcheck
+fi
+./run emb.prepare
+./run emb.assets --count "${1:-1}"
+./run pytest -q

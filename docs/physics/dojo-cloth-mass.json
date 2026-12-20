@@ -1,0 +1,51 @@
+{
+  "scope": "isolated garment without visual material, robot or table",
+  "task": "fold_clothes",
+  "episode": 0,
+  "isaacsim": "5.1.0.0",
+  "source": "d419d611ff7c5541be986c43e63420fa70e792c8",
+  "asset_revision": "7289160159f99f9a65d3dc56921b053e14676326",
+  "layout_sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+  "usd_sha256": "4aaa99e37742c850bec40de1a32b42c49dce41903d728a6e44398fc640e483b7",
+  "dt_s": 0.004,
+  "layout_mass_kg": 0.05,
+  "configured_particle_mass_kg": 0.01,
+  "gravity_scale": 2,
+  "usd_points": 9665,
+  "kg_per_unit": 1.0,
+  "usd_mass_kg_before_reset": 96.6500015258789,
+  "runtime": [
+    {
+      "steps_after_reset": 0,
+      "particle_count": 9625,
+      "min_kg": 0.010041399858891964,
+      "max_kg": 0.010041399858891964,
+      "total_kg": 96.64847364183515,
+      "mean_vz_m_s": -0.15691256217368238
+    },
+    {
+      "steps_after_reset": 1,
+      "particle_count": 9625,
+      "min_kg": 0.010041399858891964,
+      "max_kg": 0.010041399858891964,
+      "total_kg": 96.64847364183515,
+      "mean_vz_m_s": -0.23534204616949156
+    },
+    {
+      "steps_after_reset": 2,
+      "particle_count": 9625,
+      "min_kg": 0.010041399858891964,
+      "max_kg": 0.010041399858891964,
+      "total_kg": 96.64847364183515,
+      "mean_vz_m_s": -0.3137560599593373
+    },
+    {
+      "steps_after_reset": 3,
+      "particle_count": 9625,
+      "min_kg": 0.010041399858891964,
+      "max_kg": 0.010041399858891964,
+      "total_kg": 96.64847364183515,
+      "mean_vz_m_s": -0.3921468692599953
+    }
+  ]
+}

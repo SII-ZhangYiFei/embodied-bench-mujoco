@@ -1,0 +1,676 @@
+import argparse
+import json
+from contextlib import nullcontext
+from pathlib import Path
+
+import mujoco
+import numpy as np
+from PIL import Image
+
+from . import native_tasks
+from .assets import TASKS
+from .casa import Casa, kitchens
+from .diagnostics import deepest
+from .dojo import RoboDojo
+from .libero import Libero, suites
+from .r1_appearance import PROFILES
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Run an open-gripper smoke rollout or replay an action array"
+    )
+    parser.add_argument(
+        "suite",
+        help="list, libero_*, pro_*, plus_*, robodojo, bddl, behavior, robocasa, robocasa365, "
+        + ", ".join(native_tasks.SUITES),
+    )
+    parser.add_argument("task", nargs="?")
+    parser.add_argument("--episode", type=int, default=0)
+    parser.add_argument("--steps", type=int, default=10)
+    parser.add_argument(
+        "--actions", type=Path, help="NumPy .npy with one action per row"
+    )
+    parser.add_argument("--out", type=Path, default=Path("artifacts"))
+    parser.add_argument("--size", type=int, default=256, help="0 skips rendering")
+    parser.add_argument(
+        "--renderer",
+        choices=["mujoco", "blender"],
+        default="mujoco",
+        help="Render the final state with Blender Cycles on CPU",
+    )
+    parser.add_argument(
+        "--samples", type=int, help="Blender Cycles samples per pixel (default 16)"
+    )
+    parser.add_argument(
+        "--save-blend",
+        action="store_true",
+        help="Save a standalone Blender snapshot alongside the images",
+    )
+    parser.add_argument(
+        "--camera",
+        action="append",
+        help="Environment camera to render, repeat to select multiple",
+    )
+    parser.add_argument(
+        "--appearance",
+        choices=["hardware", "legacy"],
+        help="Visual finish for Panda and X5",
+    )
+    parser.add_argument("--control", choices=["baseline", "reference"])
+    parser.add_argument(
+        "--physics", choices=["baseline", "reference", "published"], default="baseline"
+    )
+    parser.add_argument(
+        "--max-penetration-mm",
+        type=float,
+        help="Fail after saving diagnostic results if an active contact exceeds this depth",
+    )
+    parser.add_argument(
+        "--repair-support",
+        action="store_true",
+        help="Project LIBERO free objects out of deep floor/table overlaps",
+    )
+    parser.add_argument(
+        "--repair-occlusion",
+        action="store_true",
+        help="Try planar clearance on PRO group 05",
+    )
+    parser.add_argument("--peer-fingers", choices=["box", "usd"], default="box")
+    parser.add_argument(
+        "--r1-appearance",
+        choices=PROFILES,
+        help="BDDL R1 Pro visual finish (default hardware)",
+    )
+    parser.add_argument(
+        "--cloth",
+        choices=[
+            "auto",
+            "panels",
+            "flex",
+            "legacy",
+            "cotton",
+            "sewn",
+            "sewn_contact",
+            "sewn_guard",
+            "sewn_recovery",
+        ],
+        help="BDDL or RoboDojo garment model",
+    )
+    parser.add_argument("--r1-fingers", choices=["hull", "split"], default="hull")
+    parser.add_argument(
+        "--repair-dojo",
+        action="store_true",
+        help="Use audited X5 shelf or desk corrections",
+    )
+    parser.add_argument(
+        "--extra-tools",
+        action="store_true",
+        help="Supplement missing equipment in independent BDDL scenes",
+    )
+    parser.add_argument(
+        "--repair-dishwasher",
+        action="store_true",
+        help="Use explicit local dishwasher cleaning goal, independent scenes only",
+    )
+    parser.add_argument(
+        "--compliant",
+        action="store_true",
+        help="Use soft contacts for selected kitchen sponges or flexible packages",
+    )
+    parser.add_argument(
+        "--audit-contacts",
+        action="store_true",
+        help="Measure contact depth, single-point and body-pair force peaks at each integration step",
+    )
+    parser.add_argument(
+        "--contact-guard",
+        action="store_true",
+        help="Use optional Panda contact control for LIBERO and guard PRO runtime moves",
+    )
+    parser.add_argument(
+        "--force-control",
+        action="store_true",
+        help="Use Meta-World contact-force control and the repaired geometry",
+    )
+    parser.add_argument(
+        "--guard-runtime-move",
+        action="store_true",
+        help="Refuse PRO runtime changes that would cause a deep overlap at the destination",
+    )
+    parser.add_argument(
+        "--strict-clearance",
+        action="store_true",
+        help="Apply LIBERO clearance, rejecting invalid starts without substituting another episode",
+    )
+    parser.add_argument(
+        "--repair-clearance",
+        action="store_true",
+        help="Correct LIBERO support and residual object / arm overlaps",
+    )
+    parser.add_argument(
+        "--repair-metaworld",
+        action="store_true",
+        help="Apply the optional Meta-World geometry and contact corrections",
+    )
+    parser.add_argument(
+        "--repair-casa",
+        action="store_true",
+        help="Apply RoboCasa365 layout and fixture repairs",
+    )
+    parser.add_argument(
+        "--scripted",
+        action="store_true",
+        help="Use the upstream Meta-World policy for up to --steps actions",
+    )
+    args = parser.parse_args()
+    native = args.suite in native_tasks.SUITES
+    if (
+        args.audit_contacts
+        and args.suite not in ("metaworld", "robodojo")
+        and not args.suite.startswith(("libero_", "pro_", "plus_"))
+    ):
+        parser.error(
+            "--audit-contacts requires LIBERO, Pro, Plus, RoboDojo or Meta-World"
+        )
+    if args.contact_guard and not args.suite.startswith(("libero_", "pro_", "plus_")):
+        parser.error("--contact-guard requires LIBERO, Pro or Plus")
+    if args.force_control:
+        if args.suite != "metaworld":
+            parser.error("--force-control requires metaworld")
+        args.repair_metaworld = True
+    if args.guard_runtime_move and not args.suite.startswith("pro_"):
+        parser.error("--guard-runtime-move requires PRO")
+    if args.strict_clearance:
+        if not args.suite.startswith(("libero_", "pro_", "plus_")):
+            parser.error("--strict-clearance requires LIBERO, Pro or Plus")
+        args.repair_clearance = True
+    if args.repair_metaworld and args.suite != "metaworld":
+        parser.error("--repair-metaworld requires metaworld")
+    if args.repair_casa and args.suite != "robocasa365":
+        parser.error("--repair-casa requires robocasa365")
+    if (
+        args.repair_clearance
+        and args.suite != "robosuite"
+        and not args.suite.startswith(("libero_", "pro_", "plus_"))
+    ):
+        parser.error("--repair-clearance requires LIBERO, Pro, Plus or robosuite")
+    if native and (args.control == "reference" or args.physics != "baseline"):
+        parser.error("Native suites use upstream physics and controls only")
+    if args.scripted and (args.actions or args.suite != "metaworld"):
+        parser.error("--scripted requires metaworld without --actions")
+    if args.size < 0:
+        parser.error("--size must be nonnegative")
+    arms = args.suite == "robodojo" or args.suite.startswith(
+        ("libero_", "pro_", "plus_")
+    )
+    if (
+        args.compliant
+        and args.suite not in ("robocasa", "robocasa365")
+        and not args.suite.startswith(("libero_", "plus_", "pro_"))
+    ):
+        parser.error("Use --compliant with LIBERO, Pro, Plus or RoboCasa")
+    if args.appearance and not arms:
+        parser.error("--appearance requires LIBERO, PRO, Plus or RoboDojo")
+    if (
+        args.suite != "bddl"
+        and not native
+        and not arms
+        and (args.renderer == "blender" or args.camera)
+    ):
+        parser.error("Renderer or camera selection unavailable for this suite")
+    if args.renderer != "blender" and (args.save_blend or args.samples is not None):
+        parser.error("--save-blend and --samples require --renderer blender")
+    if args.samples is not None and args.samples < 1:
+        parser.error("--samples must be positive")
+    if args.size == 0 and args.save_blend:
+        parser.error("--save-blend requires rendering")
+    if args.renderer == "blender" and 0 < args.size < 4:
+        parser.error("Blender needs at least 4 pixels per side")
+    if args.repair_dishwasher and (
+        args.suite != "bddl" or args.task != "clean_a_stainless_steel_dishwasher"
+    ):
+        parser.error("Dishwasher cleaning only")
+    if args.extra_tools and args.suite != "bddl":
+        parser.error("--extra-tools requires bddl")
+    if args.repair_dojo and (
+        args.suite != "robodojo"
+        or args.task not in ("make_toast", "make_toast_random", "organize_table")
+    ):
+        parser.error(
+            "--repair-dojo requires make_toast, make_toast_random, or organize_table"
+        )
+    if args.cloth in (
+        "cotton",
+        "sewn",
+        "sewn_contact",
+        "sewn_guard",
+        "sewn_recovery",
+    ) and (
+        args.suite != "robodojo"
+        or args.physics != "reference"
+        or args.control not in (None, "reference")
+    ):
+        parser.error(
+            f"{args.cloth} requires robodojo --physics reference and reference control"
+        )
+    if args.cloth:
+        if args.suite == "behavior":
+            from .behavior_rigid import PAPER_TASKS
+
+            if args.task not in PAPER_TASKS or args.cloth == "legacy":
+                parser.error("Use --cloth with a newspaper task (auto/flex/panels)")
+        elif args.suite == "bddl":
+            from .bddl_cloth import mode
+
+            try:
+                mode(args.task, args.cloth)
+            except (ValueError, KeyError) as exc:
+                parser.error(str(exc))
+        elif (
+            args.suite != "robodojo"
+            or not (args.task or "").startswith("fold_clothes")
+            or args.cloth == "panels"
+        ):
+            parser.error(
+                "Use --cloth with bddl (auto/flex/panels) or robodojo fold_clothes[_random] (auto/flex/legacy/cotton/sewn/sewn_contact/sewn_guard/sewn_recovery)"
+            )
+    if args.r1_appearance is not None and args.suite != "bddl":
+        parser.error("--r1-appearance requires bddl")
+    if args.r1_fingers == "split" and args.suite != "bddl":
+        parser.error("split R1Pro fingers apply to bddl only")
+    if args.peer_fingers == "usd" and (
+        args.suite != "robodojo"
+        or args.task
+        not in ("make_kong", "play_tic_tac_toe", "imitate_sorting_sequence")
+    ):
+        parser.error("only supported for X5 interaction tasks")
+    if args.physics == "published" and args.suite != "robodojo":
+        parser.error("published table contact parameters only available for RoboDojo")
+    if args.control is None:
+        args.control = "reference" if args.physics == "reference" else "baseline"
+    if args.suite == "list":
+        if args.task in native_tasks.SUITES:
+            for name in native_tasks.names(args.task):
+                print(args.task, name)
+            return
+        if args.task == "robocasa365":
+            from .casa365 import kitchens as kitchens365
+
+            for name in kitchens365():
+                print(args.task, name)
+            return
+        if args.task == "bddl":
+            from .bddl_scene import names
+
+            for n in names():
+                print("bddl", n)
+            return
+        if args.task == "behavior":
+            from .behavior_rigid import tasks
+
+            for name in tasks():
+                print("behavior", name, "(reduced scene)")
+            return
+        if args.task == "robocasa":
+            for n in kitchens():
+                print("robocasa", n)
+            return
+        if args.task in ("plus", "pro"):
+            from .variants import catalogue
+
+            for suite, tasks in catalogue(args.task).items():
+                for i, t in enumerate(tasks):
+                    print(suite, i, t.category, t.level, t.name)
+            return
+        if args.task != "robodojo":
+            for suite, tasks in suites().items():
+                for i, t in enumerate(tasks.values()):
+                    print(suite, i, t.language)
+        for t in TASKS:
+            print("robodojo", t)
+        return
+    if args.task is None or args.steps < 1:
+        parser.error("provide a task and positive steps")
+    options = {"control": args.control, "physics": args.physics}
+    if args.compliant:
+        options["compliant"] = True
+    if (
+        args.suite == "robodojo"
+        and args.task.startswith("fold_clothes")
+        and args.cloth
+        in (
+            "legacy",
+            "flex",
+            "cotton",
+            "sewn",
+            "sewn_contact",
+            "sewn_guard",
+            "sewn_recovery",
+        )
+    ):
+        options["cloth"] = args.cloth
+    if arms:
+        options["appearance"] = args.appearance or "hardware"
+    if native:
+        env = native_tasks.make(args.suite, args.task)
+        if args.repair_metaworld:
+            env.repair = True
+        if args.force_control:
+            env.force_control = True
+        if args.repair_clearance:
+            env.repair_clearance = True
+    elif args.suite == "robocasa365":
+        from .casa365 import Casa365
+
+        env = Casa365(args.task, repair=args.repair_casa, **options)
+    elif args.suite == "bddl":
+        from .bddl_scene import BDDLScene
+
+        env = BDDLScene(
+            args.task,
+            r1_fingers=args.r1_fingers,
+            cloth=args.cloth or "auto",
+            r1_appearance=args.r1_appearance or "hardware",
+            extra_tools=args.extra_tools,
+            repair_dishwasher=args.repair_dishwasher,
+            **options,
+        )
+    elif args.suite == "behavior":
+        from .behavior_rigid import make
+
+        if args.cloth:
+            options["cloth"] = args.cloth
+        env = make(args.task, **options)
+    elif args.suite == "robocasa":
+        env = Casa(args.task, **options)
+    elif args.suite == "robodojo":
+        if args.repair_dojo:
+            from physics.dojo_reset import repaired
+
+            env = repaired(args.task, args.episode, **options)
+        else:
+            env = RoboDojo(args.task, peer_fingers=args.peer_fingers, **options)
+    else:
+        env = Libero(
+            args.suite,
+            int(args.task),
+            repair_clearance=args.repair_clearance,
+            strict_clearance=args.strict_clearance,
+            guard_runtime_move=args.guard_runtime_move,
+            contact_guard=args.contact_guard,
+            **options,
+        )
+    if args.repair_support:
+        if not isinstance(env, Libero) or env.states is None:
+            parser.error("requires a released LIBERO state")
+        env.repair_support = True
+    if args.repair_occlusion:
+        if not isinstance(env, Libero) or "object_placement" not in env.cfg:
+            parser.error("requires PRO group 05")
+        env.repair_occlusion = True
+    with env as current:
+        if args.repair_dojo:
+            e, repair = current
+        else:
+            e = current
+            from .libero_clearance import ClearanceRejected
+
+            try:
+                obs = e.reset(args.episode)
+            except ClearanceRejected as exc:
+                rejection = {
+                    "suite": args.suite,
+                    "task": args.task,
+                    "episode": args.episode,
+                    "physics": args.physics,
+                    "steps": 0,
+                    "rejected": True,
+                    "reason": str(exc),
+                    "clearance": e.clearance,
+                }
+                print(json.dumps(rejection, indent=2))
+                raise SystemExit(3) from exc
+        available = (*e.cameras, *getattr(e, "views", ()))
+        if args.suite == "metaworld":
+            available += ("overview",)
+        if args.camera and not set(args.camera).issubset(available):
+            parser.error(f"Available cameras: {available}")
+        if args.actions:
+            actions = np.load(args.actions, allow_pickle=False)
+            if (
+                actions.ndim != 2
+                or actions.shape[1:] != e.neutral.shape
+                or not len(actions)
+            ):
+                parser.error("invalid trajectory shape")
+        else:
+            actions = [e.neutral] * args.steps
+        peak = deepest(e)
+        first_success = None
+        audit = None
+        if args.audit_contacts:
+            from .contact_audit import ContactAudit
+
+            audit = ContactAudit(e.model, e.data)
+        with audit.observe() if audit else nullcontext():
+            for a in actions:
+                if args.scripted:
+                    a = e.scripted_action(obs)
+                if args.guard_runtime_move or args.contact_guard:
+                    try:
+                        obs, reward, done, trunc, info = e.step(a)
+                    except ClearanceRejected as exc:
+                        print(
+                            json.dumps(
+                                {
+                                    "suite": args.suite,
+                                    "task": args.task,
+                                    "episode": args.episode,
+                                    "steps": e.steps,
+                                    "runtime_move": e.runtime_move_check,
+                                    **(
+                                        {"integration_contacts": audit.summary()}
+                                        if audit
+                                        else {}
+                                    ),
+                                    **(
+                                        {"contact_guard": e.contact_report}
+                                        if args.contact_guard
+                                        else {}
+                                    ),
+                                    "reason": str(exc),
+                                    "rejected": True,
+                                },
+                                indent=2,
+                            )
+                        )
+                        raise SystemExit(3) from exc
+                else:
+                    obs, reward, done, trunc, info = e.step(a)
+                if native and info.get("success") and first_success is None:
+                    first_success = e.steps
+                c = deepest(e)
+                if c.get("depth_mm", 0) > peak.get("depth_mm", 0):
+                    peak = c
+                if done or trunc:
+                    break
+        dst = args.out / f"{args.suite}-{args.task}-{args.episode}"
+        if args.repair_dojo:
+            dst = dst.with_name(dst.name + "-repaired")
+        if args.repair_dishwasher:
+            dst = dst.with_name(dst.name + "-local-goal")
+        if args.extra_tools:
+            dst = dst.with_name(dst.name + "-extra-tools")
+        if args.compliant:
+            dst = dst.with_name(dst.name + "-compliant")
+        if args.appearance == "legacy":
+            dst = dst.with_name(dst.name + "-legacy")
+        if args.cloth in (
+            "cotton",
+            "sewn",
+            "sewn_contact",
+            "sewn_guard",
+            "sewn_recovery",
+        ):
+            dst = dst.with_name(dst.name + f"-{args.cloth}")
+        if args.cloth == "legacy":
+            dst = dst.with_name(dst.name + "-legacy-cloth")
+        if args.cloth == "panels":
+            dst = dst.with_name(dst.name + "-panels")
+        if args.r1_appearance in ("legacy", "asset"):
+            dst = dst.with_name(dst.name + "-" + args.r1_appearance)
+        if args.r1_fingers == "split":
+            dst = dst.with_name(dst.name + "-split")
+        if args.peer_fingers == "usd":
+            dst = dst.with_name(dst.name + "-usd")
+        if args.control != "baseline":
+            dst = dst.with_name(dst.name + "-" + args.control)
+        if args.physics != "baseline":
+            dst = dst.with_name(
+                dst.name
+                + ("-published" if args.physics == "published" else "-materials")
+            )
+        if args.repair_clearance:
+            dst = dst.with_name(
+                dst.name
+                + ("-strict-clearance" if args.strict_clearance else "-clearance")
+            )
+        if audit:
+            dst = dst.with_name(dst.name + "-audit")
+        if args.contact_guard:
+            dst = dst.with_name(dst.name + "-contact-guard")
+        if args.force_control:
+            dst = dst.with_name(dst.name + "-force-control")
+        if args.guard_runtime_move:
+            dst = dst.with_name(dst.name + "-guard-move")
+        if args.repair_metaworld:
+            dst = dst.with_name(dst.name + "-metaworld-repaired")
+        if args.repair_casa:
+            dst = dst.with_name(dst.name + "-repaired")
+        if args.scripted:
+            dst = dst.with_name(dst.name + "-scripted")
+        if args.repair_support:
+            dst = dst.with_name(dst.name + "-support")
+        if args.repair_occlusion:
+            dst = dst.with_name(dst.name + "-occlusion")
+        if args.renderer == "blender":
+            dst = dst.with_name(dst.name + "-blender")
+        dst.mkdir(exist_ok=True, parents=True)
+        threshold = args.max_penetration_mm
+        exceeded = threshold is not None and peak.get("depth_mm", 0) > threshold
+        result = {
+            "deepest_sampled_contact": peak,
+            **({"integration_contacts": audit.summary()} if audit else {}),
+            **({"contact_guard": e.contact_report} if args.contact_guard else {}),
+            **(
+                {"snag_events": e.touch.events, "snag_hold": e.touch.latched}
+                if args.cloth in ("sewn_guard", "sewn_recovery")
+                else {}
+            ),
+            **(
+                {"runtime_move": e.runtime_move_check}
+                if args.guard_runtime_move
+                or (args.contact_guard and args.suite.startswith("pro_"))
+                else {}
+            ),
+            **({"dojo_repair": repair} if args.repair_dojo else {}),
+            "max_penetration_mm": threshold,
+            "depth_limit_exceeded": exceeded,
+            "instruction": getattr(e, "instruction", args.task),
+            **({"clearance": e.clearance} if args.repair_clearance else {}),
+            **({"casa_repairs": e.repairs} if args.repair_casa else {}),
+            **(
+                {
+                    "task": args.task,
+                    "suite": args.suite,
+                    "episode": args.episode,
+                    "action_dim": int(e.neutral.size),
+                    "first_success_step": first_success,
+                    "ever_success": first_success is not None,
+                    **(
+                        {
+                            "repair_metaworld": args.repair_metaworld,
+                            "force_control": args.force_control,
+                        }
+                        if args.suite == "metaworld"
+                        else {}
+                    ),
+                    "final_success": bool(info["success"]),
+                    "terminated": bool(done),
+                    "policy": "upstream"
+                    if args.scripted
+                    else "replay"
+                    if args.actions
+                    else "neutral",
+                }
+                if native
+                else {}
+            ),
+            "support_lifts_m": getattr(e, "shifts", {}),
+            "occlusion": getattr(e, "occlusion", None),
+            "control": e.control if args.suite == "metaworld" else args.control,
+            **({"peer_fingers": args.peer_fingers} if args.suite == "robodojo" else {}),
+            **({"appearance": e.appearance} if arms else {}),
+            "physics": e.physics if args.suite == "metaworld" else args.physics,
+            "masses": e.changes,
+            **({"compliance": e.compliance} if args.compliant else {}),
+            **(
+                {"cloth": e.cloth}
+                if args.task.startswith("fold_clothes") and args.suite == "robodojo"
+                else {}
+            ),
+            "steps": e.steps,
+            "reward": reward,
+            "truncated": trunc,
+            "info": info,
+            "mujoco": mujoco.__version__,
+        }
+        if args.size and args.renderer == "blender":
+            from .blender import render_views
+
+            cameras = {
+                cam: native_tasks.camera(args.suite, e, cam) if native else cam
+                for cam in args.camera or e.cameras
+            }
+            with (
+                e.visual_state()
+                if isinstance(e, native_tasks.gym_tasks.Robotics)
+                else nullcontext()
+            ):
+                frames, metadata = render_views(
+                    e,
+                    cameras,
+                    args.size,
+                    args.size,
+                    samples=args.samples or 16,
+                    save_blend=dst / "scene.blend" if args.save_blend else None,
+                )
+            for name, frame in frames.items():
+                if isinstance(e, Libero):
+                    frame = e.postprocess(name, frame)
+                Image.fromarray(frame).save(dst / f"{name}.png")
+            result["renderer"] = "Blender Cycles CPU"
+            result["blender"] = metadata
+        elif args.size:
+            for cam in args.camera or e.cameras:
+                view = (
+                    native_tasks.camera(args.suite, e, cam)
+                    if args.suite == "metaworld"
+                    else cam
+                )
+                Image.fromarray(e.render(view, args.size)).save(dst / f"{cam}.png")
+            from OpenGL import GL
+
+            result["renderer"] = GL.glGetString(GL.GL_RENDERER).decode()
+        report = json.dumps(
+            native_tasks.gym_tasks._json(result) if native else result, indent=2
+        )
+        (dst / "result.json").write_text(report + "\n")
+        print(report)
+        if exceeded:
+            raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

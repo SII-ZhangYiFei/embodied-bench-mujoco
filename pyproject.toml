@@ -1,0 +1,36 @@
+[project]
+name = "embodied-bench-mujoco"
+version = "0.1.0"
+license = "MIT"
+requires-python = ">=3.11,<3.14"
+dependencies = ["mujoco==4.2.0", "numpy==2.2.6", "pillow", "PyOpenGL>=3.1.7"]
+[project.optional-dependencies]
+robotics = ["gymnasium-robotics==1.4.2", "gymnasium>=1.1", "scipy>=1.13", "imageio"]
+libero = [
+    "h5py>=3.16.0",
+    "robosuite==1.4.1",
+    "future",
+    "bddl==1.0.1",
+    "easydict",
+    "pyyaml",
+    "wand>=0.6.13",
+    "scikit-image>=0.24",
+]
+kitchen = [
+    "h5py>=3.16.0",
+    "lxml>=6.2.1",
+    "pygame>=2.6.1",
+    "qpsolvers>=4.14.0",
+    "quadprog>=0.1.14",
+    "tqdm>=4.70.2",
+]
+replay = ["pyarrow>=18", "h5py>=3.16.0", "scipy>=1.13"]
+usd = [
+    "usd-core>=26.11",
+]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+[dependency-groups]
+dev = ["pytest", "ruff"]
