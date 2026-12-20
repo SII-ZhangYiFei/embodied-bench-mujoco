@@ -10,10 +10,11 @@ import mujoco as mj
 import numpy as np
 
 from emb import blender
+from emb.adult import SIZED
 from emb.dojo import RoboDojo
 
 
-def prepare(trace, root):
+def prepare(trace, root, *, camera=None):
     with (
         np.load(trace, allow_pickle=False) as states,
         RoboDojo(
@@ -35,6 +36,8 @@ def prepare(trace, root):
             ("cuff", [0.276, -0.143, 0.768], 0.157, 149, -18),
             ("pattern", [0.012, -0.136, 0.768], 0.79, 104, -88),
         ]:
+            if camera is not None and name == "overhead":
+                target, distance, az, el = camera[:3], *camera[3:]
             c = mj.MjvCamera()
             c.lookat[:] = target
             c.distance = distance
@@ -54,6 +57,7 @@ def prepare(trace, root):
                     "sewn_recovery",
                     "sewn_strain",
                     "sewn_panel",
+                    *SIZED,
                 )
                 else 1
             )
@@ -79,7 +83,10 @@ def prepare(trace, root):
         np.testing.assert_allclose(np.diff(times), 0.04, atol=1e-6)
         for q in states["qpos"]:
             d.qpos[:] = q
-            mj.mj_forward(m, d)
+            # Poses and flex coordinates need only forward kinematics. Re-solving
+            # contacts for a recorded state would add considerable time here.
+            mj.mj_kinematics(m, d)
+            mj.mj_flex(m, d)
             poses.append(transforms() @ local)
             vertices.append(d.flexvert_xpos[: m.flex_vertnum[0]].copy())
         np.savez(
@@ -93,10 +100,13 @@ def prepare(trace, root):
 def render(a):
     root = a.out.resolve()
     root.mkdir(exist_ok=True, parents=True)
-    cfg, n = prepare(a.trace, root)
+    camera = getattr(a, "camera", None)
+    cfg, n = prepare(a.trace, root, camera=camera)
     view = 3 if a.front else 2 if a.overhead else int(a.detail)
     if getattr(a, "closeup", None):
         view = 4 + ("neck", "cuff", "pattern").index(a.closeup)
+    if camera is not None:
+        view = 2
     cfg.update(
         width=a.width,
         height=a.height,
@@ -180,6 +190,13 @@ if __name__ == "__main__":
         "--closeup",
         choices=("neck", "cuff", "pattern"),
         help="Inspect the garment at the initial layout",
+    )
+    p.add_argument(
+        "--camera",
+        nargs=6,
+        type=float,
+        metavar=("X", "Y", "Z", "DIST", "AZ", "EL"),
+        help="Override the preset with a MuJoCo look-at camera (metres and degrees)",
     )
     p.add_argument("--frames", nargs="+", type=int)
     p.add_argument(

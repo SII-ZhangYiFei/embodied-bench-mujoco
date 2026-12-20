@@ -16,6 +16,7 @@ import mujoco as mj
 import numpy as np
 
 from emb import CACHE, cloth
+from emb.adult import ADULT, SIZED
 from emb.assets import REV, layout
 from emb.dojo import RoboDojo
 from emb.dojo_assets import folder, rotation
@@ -110,7 +111,10 @@ def project_landmarks(path, tags, o, points, faces, axes, variant):
     # Asset 00007 has two widely separated left-shoulder vertex IDs.
     # Project each separately. Upstream averages them *after* deformation.
     sources = None
-    for name, xy in cloth.markers(path).items():
+    from emb.adult import markers
+
+    positions = markers() if variant in ADULT else cloth.markers(path)
+    for name, xy in positions.items():
         if name.rsplit("_", 1)[-1] not in {"sleeve", "chest", "hem", "shoulder"}:
             continue
         ids = tuple(tags[name]["id"])
@@ -134,13 +138,18 @@ def project_landmarks(path, tags, o, points, faces, axes, variant):
                 "sewn_recovery",
                 "sewn_strain",
                 "sewn_panel",
+                *SIZED,
             )
             else faces
         )
         offsets = []
         for idx in ids:
             position = xy if len(ids) == 1 else sources[idx, :2]
-            p = (position * o["scale"][:2]) @ axes.T + o["default_pos"][:2]
+            p = (
+                position
+                if variant in ADULT
+                else (position * o["scale"][:2]) @ axes.T + o["default_pos"][:2]
+            )
             i, w = project(points[front, :2], p)
             mapping[idx] = (front[i], w)
             offsets.append(float(1000 * np.linalg.norm(w @ points[front[i], :2] - p)))
@@ -173,7 +182,12 @@ class Adapter:
         ]
         desc = json.loads(layout(e.task, e.episode).read_text())
         o = desc["Garment"]["Top_Long"][0]
-        self.ori = np.asarray(o["default_ori"])
+
+        self.ori = (
+            np.array([1.0, 0.0, 0.0, 0.0])
+            if e.cloth in ADULT
+            else np.asarray(o["default_ori"])
+        )
         path = folder("Garment", o)
         self.metadata = json.loads((path / "metadata.json").read_text())
         tags = self.metadata["passive"]["functional"]
@@ -369,7 +383,9 @@ def evaluate(trace):
             "cloth": variant,
             "upstream": UPSTREAM,
             "asset_revision": REV,
-            "mapping": "USD xy barycentric on MuJoCo flex",
+            "mapping": "adult S xy barycentric on MuJoCo flex (off-benchmark)"
+            if variant in ADULT
+            else "USD xy barycentric on MuJoCo flex",
             "mapping_offset_mm": adapter.offset_mm,
             "evaluated_steps": i + 1,
             "ignored_tail_steps": len(times) - i - 1,

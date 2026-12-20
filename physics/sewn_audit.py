@@ -8,6 +8,7 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 
+from emb.adult import SIZED
 from emb.dojo import RoboDojo
 from physics.fold_judge import trace_layout
 
@@ -135,6 +136,7 @@ def audit(source):
             "sewn_recovery",
             "sewn_strain",
             "sewn_panel",
+            *SIZED,
         ):
             raise ValueError("Expected a sewn trace")
         qpos = tr["qpos"]
@@ -235,6 +237,7 @@ def replay_window(source, start, stop):
         "sewn_recovery",
         "sewn_strain",
         "sewn_panel",
+        *SIZED,
     ) or not (0 <= start < stop <= len(commands) == len(expected)):
         raise ValueError("Invalid sewn trace or integration window")
     with RoboDojo(task, physics="reference", cloth=mode) as env:

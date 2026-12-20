@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from emb.adult import SIZED
 from emb.dojo import RoboDojo
 from physics.fold_judge import trace_layout
 from physics.sewn_audit import crossings, edges_of
@@ -65,6 +66,7 @@ def replay(trace, *, strain=False, probe=None):
         "sewn_recovery",
         "sewn_strain",
         "sewn_panel",
+        *SIZED,
     ) or len(actions) != len(expected):
         raise ValueError("Expected sewn contact or guarded trace")
     with RoboDojo(task, physics="reference", cloth=mode) as e:
@@ -73,7 +75,7 @@ def replay(trace, *, strain=False, probe=None):
             from emb.sewn_guard import SnagRecovery
 
             if (
-                mode not in ("sewn_recovery", "sewn_strain", "sewn_panel")
+                mode not in ("sewn_recovery", "sewn_strain", "sewn_panel", *SIZED)
                 or rates not in SnagRecovery.TESTED_RATES
             ):
                 raise ValueError("Invalid recovery rates")

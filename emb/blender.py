@@ -11,6 +11,8 @@ import mujoco as mj
 import numpy as np
 from PIL import Image
 
+from emb.adult import SIZED
+
 
 def camera_spec(c):
     """MuJoCo's cyclopean camera in world coordinates (metres, Z up)."""
@@ -161,6 +163,8 @@ def snapshot(env, cameras, folder):
     """Use the same groups, sites, stereo midpoint and compiled transforms as mjv."""
     m, d = env.model, env.data
     opt = mj.MjvOption()
+    if getattr(env, "cloth", None) in ("sewn_strain", "sewn_panel", *SIZED):
+        opt.flags[mj.mjtVisFlag.mjVIS_TENDON] = False
     if getattr(env, "hide_collision", True):
         opt.geomgroup[0] = 0
     from .dojo import RoboDojo
@@ -174,7 +178,7 @@ def snapshot(env, cameras, folder):
 
         if dojo:
             from . import x5_appearance
-    sc = mj.MjvScene(m, maxgeom=m.ngeom + m.nsite + 1024)
+    sc = mj.MjvScene(m, maxgeom=m.ngeom + m.nsite + 2 * m.ntendon + 1024)
     views = []
     for name, camera in cameras.items():
         if isinstance(camera, str):
@@ -211,9 +215,14 @@ def snapshot(env, cameras, folder):
                     "sewn_recovery",
                     "sewn_strain",
                     "sewn_panel",
+                    *SIZED,
                 ),
             )
             if item is not None:
+                from .adult import fabric
+
+                if getattr(env, "cloth", None) in SIZED:
+                    item["thickness"] = fabric(env.cloth).THICKNESS
                 objects.append(item)
             continue
         if g.objtype == mj.mjtObj.mjOBJ_GEOM:

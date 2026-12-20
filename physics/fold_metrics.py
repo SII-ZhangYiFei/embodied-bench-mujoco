@@ -13,6 +13,8 @@ import mujoco as mj
 import numpy as np
 from PIL import Image, ImageDraw
 
+from emb.adult import SIZED
+
 
 def footprint_mm2(vertices, faces):
     """XY union area estimated by rasterizing triangles at 0.25 mm pitch."""
@@ -74,6 +76,7 @@ class FoldMetrics:
                     "sewn_recovery",
                     "sewn_strain",
                     "sewn_panel",
+                    *SIZED,
                 )
                 else 1
             )

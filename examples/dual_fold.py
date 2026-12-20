@@ -9,6 +9,7 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 
+from emb.adult import SIZED
 from emb.assets import layout
 from emb.dojo import RoboDojo
 from physics.fold_judge import evaluate
@@ -64,6 +65,7 @@ def replay(
         "sewn_recovery",
         "sewn_strain",
         "sewn_panel",
+        *SIZED,
     ):
         raise ValueError("Expected a sewn shirt for edge measurement")
     plan_hash = hashlib.sha256(plan.read_bytes()).hexdigest()
@@ -83,7 +85,7 @@ def replay(
             from emb.sewn_guard import SnagRecovery
 
             if (
-                cloth not in ("sewn_recovery", "sewn_strain", "sewn_panel")
+                cloth not in ("sewn_recovery", "sewn_strain", "sewn_panel", *SIZED)
                 or tuple(recovery_rates) not in SnagRecovery.TESTED_RATES
             ):
                 raise ValueError(
@@ -183,7 +185,8 @@ def replay(
             **{k: v for k, v in settings.items() if k.startswith("recovery_")},
             **(
                 {"snag_hold": env.touch.latched, "snag_events": env.touch.events}
-                if cloth in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel")
+                if cloth
+                in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel", *SIZED)
                 else {}
             ),
             "actions_sha256": plan_hash,
@@ -240,6 +243,7 @@ if __name__ == "__main__":
             "sewn_recovery",
             "sewn_strain",
             "sewn_panel",
+            *SIZED,
         ],
         default="flex",
     )
@@ -266,6 +270,7 @@ if __name__ == "__main__":
         "sewn_recovery",
         "sewn_strain",
         "sewn_panel",
+        *SIZED,
     ):
         p.error("--recovery-rates requires sewn_recovery, sewn_strain or sewn_panel")
     if args.verify and args.cloth not in (
@@ -275,6 +280,7 @@ if __name__ == "__main__":
         "sewn_recovery",
         "sewn_strain",
         "sewn_panel",
+        *SIZED,
     ):
         p.error("--verify requires a sewn cloth model")
     if args.verify:

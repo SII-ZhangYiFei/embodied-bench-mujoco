@@ -7,6 +7,8 @@ import mujoco
 import numpy as np
 from PIL import Image
 
+from emb.adult import SIZED
+
 from . import native_tasks
 from .assets import TASKS
 from .casa import Casa, kitchens
@@ -96,6 +98,7 @@ def main():
             "sewn_recovery",
             "sewn_strain",
             "sewn_panel",
+            *SIZED,
         ],
         help="BDDL or RoboDojo garment model",
     )
@@ -259,6 +262,7 @@ def main():
         "sewn_recovery",
         "sewn_strain",
         "sewn_panel",
+        *SIZED,
     ) and (
         args.suite != "robodojo"
         or args.physics != "reference"
@@ -286,7 +290,7 @@ def main():
             or args.cloth == "panels"
         ):
             parser.error(
-                "Use --cloth with bddl (auto/flex/panels) or robodojo fold_clothes[_random] (auto/flex/legacy/cotton/sewn/sewn_contact/sewn_guard/sewn_recovery/sewn_strain/sewn_panel)"
+                "Use --cloth with bddl (auto/flex/panels) or robodojo fold_clothes[_random] (adult variants require fold_clothes layout 0)"
             )
     if args.r1_appearance is not None and args.suite != "bddl":
         parser.error("--r1-appearance requires bddl")
@@ -362,6 +366,7 @@ def main():
             "sewn_recovery",
             "sewn_strain",
             "sewn_panel",
+            *SIZED,
         )
     ):
         options["cloth"] = args.cloth
@@ -530,6 +535,7 @@ def main():
             "sewn_recovery",
             "sewn_strain",
             "sewn_panel",
+            *SIZED,
         ):
             dst = dst.with_name(dst.name + f"-{args.cloth}")
         if args.cloth == "legacy":
@@ -590,7 +596,7 @@ def main():
             **(
                 {"snag_events": e.touch.events, "snag_hold": e.touch.latched}
                 if args.cloth
-                in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel")
+                in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel", *SIZED)
                 else {}
             ),
             **(

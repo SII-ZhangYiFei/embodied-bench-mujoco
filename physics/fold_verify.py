@@ -8,6 +8,7 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 
+from emb.adult import SIZED
 from emb.dojo import RoboDojo
 from physics.fold_judge import Adapter, evaluate
 from physics.fold_metrics import FoldMetrics
@@ -109,6 +110,7 @@ def verify_evidence(folder):
             "sewn_recovery",
             "sewn_strain",
             "sewn_panel",
+            *SIZED,
         ):
             raise ValueError("Expected a dual-panel trace")
         qpos, qvel, ctrl = (tr[k] for k in ("qpos", "qvel", "ctrl"))

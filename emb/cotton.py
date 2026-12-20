@@ -26,11 +26,11 @@ def masses(p, t, layers=LAYERS):
     )
 
 
-def configure(m, d, pattern, layers=LAYERS):
+def configure(m, d, pattern, layers=LAYERS, *, nodal_weights=None):
     """Override compiled vertex masses and prioritize the rigid side of mixed contacts."""
     p, t, _, _ = pattern
     ids = m.flex_vertbodyid[: m.flex_vertnum[0]]
-    weights = masses(p, t, layers)
+    weights = masses(p, t, layers) if nodal_weights is None else nodal_weights
     m.body_inertia[ids] *= (weights / m.body_mass[ids])[:, None]
     m.body_mass[ids] = weights
     mj.mj_setConst(m, d)

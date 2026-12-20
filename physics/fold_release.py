@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
+from emb.adult import SIZED
 from emb.dojo import RoboDojo
 from physics.fold_judge import Adapter
 
@@ -20,6 +21,7 @@ def inspect(folder):
         "sewn_recovery",
         "sewn_strain",
         "sewn_panel",
+        *SIZED,
     ) or report["task"] not in ("fold_clothes", "fold_clothes_random"):
         raise ValueError("Expected a sewn shirt folding task")
     with (

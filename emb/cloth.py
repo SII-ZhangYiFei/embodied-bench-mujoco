@@ -6,7 +6,9 @@ from xml.etree.ElementTree import SubElement as add
 
 import numpy as np
 
-from . import cotton, sewn
+from emb.adult import ADULT, SIZED
+
+from . import adult, cotton, sewn
 from .dojo_assets import folder, rotation
 from .x5 import vec
 
@@ -58,6 +60,8 @@ def flat_panel(m, w, y0, y1, subdivisions):
 
 def pattern(layout, cloth="flex"):
     """Subdivide each original interval while keeping semantic landmark targets."""
+    if cloth in ADULT:
+        return adult.pattern(cloth)
     subdivisions = 1 if cloth == "legacy" else 2
     o = layout["Garment"]["Top_Long"][0]
     m = markers(folder("Garment", o))
@@ -71,6 +75,7 @@ def pattern(layout, cloth="flex"):
         "sewn_recovery",
         "sewn_strain",
         "sewn_panel",
+        *SIZED,
     ):
         # Allow a flared hem and a single bad shoulder height (asset 00007).
         w = max(
@@ -108,9 +113,10 @@ def garment(world, layout, cloth="flex"):
         "sewn_recovery",
         "sewn_strain",
         "sewn_panel",
+        *SIZED,
     )
     knit = stitched or cloth == "cotton"
-    material = sewn if stitched else cotton
+    material = adult.fabric(cloth) if cloth in SIZED else sewn if stitched else cotton
     legacy = cloth == "legacy"
     config = layout["Garment"]["Top_Long"][0]["physics"]
     particle = config["particle_material"]
@@ -120,6 +126,8 @@ def garment(world, layout, cloth="flex"):
     mass = config["mass"]
     if knit:
         mass = cotton.masses(p, t, layers=1 if stitched else 2).sum()
+        if cloth in SIZED:
+            mass = adult.weights(p, t, cloth).sum()
         mu = cotton.SELF_MU
         radius = material.RADIUS
     f = add(
@@ -168,7 +176,7 @@ def garment(world, layout, cloth="flex"):
         for g in pads:
             g.set("solref", ".001 1")
             g.set("solimp", ".96 .995 .001")
-    if cloth in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel"):
+    if cloth in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel", *SIZED):
         from .sewn_guard import backing
 
         backing(world, f)

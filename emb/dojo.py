@@ -6,6 +6,8 @@ import json
 import mujoco
 import numpy as np
 
+from emb.adult import ADULT, SIZED, fabric, weights
+
 from . import buttons, dojo_tasks, peer
 from .assets import ADDED, TASKS, layout
 from .base import Env
@@ -64,6 +66,7 @@ class RoboDojo(Env):
             "sewn_recovery",
             "sewn_strain",
             "sewn_panel",
+            *SIZED,
         ):
             raise ValueError(
                 "Expected cloth=flex, cotton, sewn, sewn_contact, sewn_guard, sewn_recovery, sewn_strain, sewn_panel or legacy"
@@ -76,6 +79,7 @@ class RoboDojo(Env):
             "sewn_recovery",
             "sewn_strain",
             "sewn_panel",
+            *SIZED,
         ) and (
             not task.startswith("fold_clothes")
             or physics != "reference"
@@ -101,6 +105,8 @@ class RoboDojo(Env):
         self.episode = None
 
     def reset(self, episode=0):
+        if self.cloth in ADULT and (self.task != "fold_clothes" or episode != 0):
+            raise ValueError("Adult sizing uses the fixed folding layout 0 only")
         if episode != self.episode:
             path = layout(self.task, episode)
             if not path.is_file():
@@ -151,13 +157,14 @@ class RoboDojo(Env):
                 "sewn_recovery",
                 "sewn_strain",
                 "sewn_panel",
+                *SIZED,
             ):
                 from .sewn import contact_model
 
                 model = contact_model(
                     xml,
-                    strain=self.cloth in ("sewn_strain", "sewn_panel"),
-                    panels=self.cloth == "sewn_panel",
+                    strain=self.cloth in ("sewn_strain", "sewn_panel", *SIZED),
+                    panels=self.cloth in ("sewn_panel", *SIZED),
                 )
             else:
                 model = mujoco.MjModel.from_xml_string(xml)
@@ -181,13 +188,18 @@ class RoboDojo(Env):
                 "sewn_recovery",
                 "sewn_strain",
                 "sewn_panel",
+                *SIZED,
             ):
                 from . import cotton
 
+                base_pattern = pattern(description, self.cloth)
                 cotton.configure(
                     model,
                     self.data,
-                    pattern(description, self.cloth),
+                    base_pattern,
+                    nodal_weights=weights(*base_pattern[:2], self.cloth)
+                    if self.cloth in SIZED
+                    else None,
                     layers=1
                     if self.cloth
                     in (
@@ -197,19 +209,39 @@ class RoboDojo(Env):
                         "sewn_recovery",
                         "sewn_strain",
                         "sewn_panel",
+                        *SIZED,
                     )
                     else 2,
                 )
+                if self.cloth in SIZED:
+                    from .x5_grasp import configure
+
+                    configure(model, fabric(self.cloth).effort)
                 self.touch = cotton.Touch(model)
             self.episode = episode
-        if self.cloth in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel"):
-            from .sewn_guard import SnagGuard, SnagRecovery
+        if self.cloth in (
+            "sewn_guard",
+            "sewn_recovery",
+            "sewn_strain",
+            "sewn_panel",
+            *SIZED,
+        ):
+            from .sewn_guard import HemRecovery, SnagGuard, SnagRecovery
 
             self.touch = (
-                SnagRecovery
-                if self.cloth in ("sewn_recovery", "sewn_strain", "sewn_panel")
+                HemRecovery
+                if self.cloth == "adult_release"
+                else SnagRecovery
+                if self.cloth in ("sewn_recovery", "sewn_strain", "sewn_panel", *SIZED)
                 else SnagGuard
             )(self.model)
+            if self.cloth in ADULT:
+                # The 2 N small-shirt abort would fall below the trigger for
+                # >204 g. Bound active recovery at twice nominal adult weight,
+                # capped at 4 N and at the selected per-slide effort.
+                self.touch.OVERLOAD_N = min(
+                    4.0, fabric(self.cloth).effort, 2 * self.touch.weight
+                )
         mujoco.mj_resetData(self.model, self.data)
         if self.task.startswith("store_laptop"):
             self.data.joint("screen").qpos[0] = np.deg2rad(-110)
@@ -389,7 +421,13 @@ class RoboDojo(Env):
                         "snag_events": len(self.touch.events),
                     }
                     if self.cloth
-                    in ("sewn_guard", "sewn_recovery", "sewn_strain", "sewn_panel")
+                    in (
+                        "sewn_guard",
+                        "sewn_recovery",
+                        "sewn_strain",
+                        "sewn_panel",
+                        *SIZED,
+                    )
                     else {}
                 ),
                 **(

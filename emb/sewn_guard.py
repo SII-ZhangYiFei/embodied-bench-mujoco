@@ -57,6 +57,9 @@ class SnagGuard(Touch):
         self.latched = False
         self.events = []
 
+    def threshold(self):
+        return self.weight
+
     def _load(self, m, d, finger_a, finger_b):
         c = d.contact
         g = c.geom.max(axis=1)
@@ -83,7 +86,7 @@ class SnagGuard(Touch):
                 ):
                     continue
                 load = self._load(m, d, a, b)
-                if load > self.weight:
+                if load > self.threshold():
                     self.latched = True
                     self.events.append(
                         {
@@ -176,7 +179,7 @@ class SnagRecovery(SnagGuard):
             and all(
                 d.xmat[body, 6] < -0.97
                 and min(d.qpos[i + 6 : i + 8]) > 0.030
-                and self._load(m, d, a, b) > self.weight
+                and self._load(m, d, a, b) > self.threshold()
                 for i, body, a, b in self.arms
             )
         )
@@ -227,3 +230,39 @@ class SnagRecovery(SnagGuard):
             d.ctrl[:16] + np.clip(cmd - d.ctrl[:16], -step, step),
             *m.actuator_ctrlrange[:16].T,
         )
+
+
+class HemRecovery(SnagRecovery):
+    """Use a shared-load trigger only for a sustained two-handed hem release."""
+
+    def __init__(self, m):
+        super().__init__(m)
+        self.shared_samples = 0
+
+    def threshold(self):
+        return self.weight * (0.25 if self.shared_samples >= 20 else 1.0)
+
+    def command(self, m, d, target):
+        if not self.latched:
+            # A hanging half shirt shared by two hands is a load scale,
+            # not an equivalence between vertical and normal force. Require
+            # 20 ms of open-jaw contact by both arms, clear of the table.
+            shared = (
+                all(
+                    min(target[i + 6 : i + 8]) >= self.OPEN
+                    and min(d.qpos[i + 6 : i + 8]) >= self.OPEN
+                    and target[i + 6] + 1e-6 >= d.ctrl[i + 6]
+                    for i, *_ in self.arms
+                )
+                and min(self._tips(d)[:, 2]) > self.height + 0.015
+                and all(
+                    self._load(m, d, a, b) > self.weight * 0.25
+                    for _, _, a, b in self.arms
+                )
+            )
+            self.shared_samples = self.shared_samples + 1 if shared else 0
+        before = len(self.events)
+        cmd = super().command(m, d, target)
+        if len(self.events) > before:
+            self.events[-1]["threshold_N"] = self.threshold()
+        return cmd

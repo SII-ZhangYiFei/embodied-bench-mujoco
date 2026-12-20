@@ -217,11 +217,16 @@ def trial(job):
         )
     else:
         result = json.loads((folder / "judge.json").read_text())
+    return collect_trial(folder, plan, result, identity, TASK, index, args.cloth, name)
+
+
+def collect_trial(folder, plan, result, identity, task, index, cloth, name):
+    """Check a saved fixed or random folding trial against its actual commands."""
     record = result["replay"]
     if (
-        result["task"] != TASK
+        result["task"] != task
         or result["episode"] != index
-        or result["cloth"] != args.cloth
+        or result["cloth"] != cloth
         or result["asset_revision"] != REV
         or result["upstream"] != UPSTREAM
         or record["actions_sha256"] != fingerprint(plan.read_bytes())
@@ -230,7 +235,7 @@ def trial(job):
         raise ValueError(f"Unexpected run identity or warnings at {folder}")
     trace = folder / "trace.npz"
     with np.load(trace, allow_pickle=False) as tr:
-        if trace_layout(tr) != (TASK, index) or str(tr["cloth"]) != args.cloth:
+        if trace_layout(tr) != (task, index) or str(tr["cloth"]) != cloth:
             raise ValueError(f"Unexpected trace layout at {folder}")
         binding = bindings(tr, record, result["metrics"])
         strain_hash = str(tr["strain_sha256"]) if "strain_sha256" in tr else None
@@ -298,7 +303,7 @@ def trial(job):
     return {
         **identity,
         "plan": name,
-        "cloth": args.cloth,
+        "cloth": cloth,
         "mujoco": record["mujoco"],
         "actions_sha256": record["actions_sha256"],
         "final_state_sha256": record["final_state_sha256"],

@@ -10,14 +10,26 @@ THICKNESS = 0.0006
 BENDING = 5.5e-6
 
 
-def panels(markers, w, y0, y1):
+def panels(
+    markers,
+    w,
+    y0,
+    y1,
+    *,
+    cuff_vector=(0.027, 0.026),
+    neck=(0.036, 0.01),
+    rows=None,
+    stations=None,
+):
     """Return rest vertices and faces in garment coordinates, front faces first.
 
     Stitching is permanent: both pieces use the same nodes along each sewn
     edge. Free edges at both cuffs, neckline and hem remain independent.
     """
     x = np.linspace(-w, w, 11)
-    y = np.linspace(y0, y1, 13)
+    y = np.linspace(y0, y1, 13) if rows is None else rows
+    if stations is None:
+        stations = np.linspace(0, 1, 11)[1:]
     xy = np.stack(np.meshgrid(x, y), axis=-1).reshape(-1, 2).tolist()
     body = np.arange(len(xy)).reshape(len(y), len(x))
     faces = []
@@ -35,10 +47,10 @@ def panels(markers, w, y0, y1):
         prev = col[-5:]
         start = np.asarray(xy)[prev]
         end = markers[side + "_sleeve"] + np.linspace(-1, 1, len(prev))[:, None] * [
-            0.027 * sign,
-            0.026,
+            cuff_vector[0] * sign,
+            cuff_vector[1],
         ]
-        for alpha in np.linspace(0, 1, 11)[1:]:
+        for alpha in stations:
             row = np.arange(len(xy), len(xy) + len(prev))
             xy.extend((1 - alpha) * start + alpha * end)
             seam.update((row[0], row[-1]))
@@ -48,7 +60,7 @@ def panels(markers, w, y0, y1):
     back = front.copy()
     back[:, 2] *= -1
     # Keep both shoulder seams coincident. Fade the scoop into the chest.
-    for panel, depth in [(front, 0.036), (back, 0.010)]:
+    for panel, depth in [(front, neck[0]), (back, neck[1])]:
         for a, row in zip(np.linspace(0.25, 1, 4), body[-4:]):
             panel[row[4:7], 1] -= depth * a * np.array([0.74, 1, 0.74])
     front[list(seam), 2] = 0

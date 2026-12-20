@@ -1,6 +1,8 @@
 import mujoco
 import numpy as np
 
+from .adult import SIZED
+
 
 class Env:
     renderer = None
@@ -25,6 +27,8 @@ class Env:
             self.close_renderer()
             self.renderer = mujoco.Renderer(self.model, size, size)
         opt = mujoco.MjvOption()
+        if getattr(self, "cloth", None) in ("sewn_strain", "sewn_panel", *SIZED):
+            opt.flags[mujoco.mjtVisFlag.mjVIS_TENDON] = False
         if self.hide_collision:
             opt.geomgroup[0] = 0
         self.renderer.update_scene(self.data, camera=camera, scene_option=opt)

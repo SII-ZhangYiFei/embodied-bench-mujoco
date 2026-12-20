@@ -5,6 +5,8 @@ from xml.etree.ElementTree import SubElement as add
 
 import numpy as np
 
+from emb.adult import SIZED
+
 from .assets import ROBOT
 
 COLORS = {
@@ -226,6 +228,10 @@ def scene(
         )
     add(world, "geom", type="plane", size="3 3 .1", rgba=".34 .39 .43 1")
     arms(root, world)
+    from .adult import ADULT, workspace
+
+    if cloth in ADULT:
+        workspace(world)
     labels = {o.get("label") for l in layout.get("Rigid", {}).values() for o in l}
     if labels.intersection({"aim0", "player_piece0", "mahjong0_0"}):
         from .peer import build
@@ -388,6 +394,7 @@ def scene(
             "sewn_recovery",
             "sewn_strain",
             "sewn_panel",
+            *SIZED,
         ):
             root.find("option").set("timestep", ".0005")
     if published:
