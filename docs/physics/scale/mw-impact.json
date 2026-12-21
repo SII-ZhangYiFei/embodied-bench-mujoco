@@ -1,0 +1,884 @@
+[
+  {
+    "profile": "fixture",
+    "divisor": 1,
+    "rollout_sha256": "70b1a25b0a10a5266c09568ad1ef4266825564808a74217bb438555a5cad12dd",
+    "mass_kg": 0.75,
+    "inertia_kg_m2": [
+      0.000880012,
+      0.000880012,
+      0.000880012
+    ],
+    "first": 224,
+    "final": false,
+    "peak_z_m": 0.21368616065929083,
+    "landing": {
+      "sample": 2465,
+      "solve_end_s": 6.1625000000000005,
+      "vz_before_m_s": -1.8632584793552822,
+      "center_z_m": 0.02274656133961829,
+      "last_pad_sample": 2391
+    },
+    "audit": {
+      "samples": 2500,
+      "dt_s": 0.0025,
+      "entry_contact": {
+        "depth_mm": 0.004209041110296815,
+        "pair": [
+          "body/33/obj",
+          "body/1/tablelink"
+        ]
+      },
+      "phase_peaks": {
+        "first_substep": {
+          "point_normal_N": {
+            "value": 3.090715092646295,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "depth_mm": {
+            "value": 0.004209041110296815,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "pair_resultant_N": {
+            "value": 6.882271916696984,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          }
+        },
+        "later_substeps": {
+          "point_normal_N": {
+            "value": 398.4159445423279,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 2465
+          },
+          "depth_mm": {
+            "value": 5.792389398513465,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 2466
+          },
+          "pair_resultant_N": {
+            "value": 399.8895126382788,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 2465
+          }
+        }
+      },
+      "peaks": {
+        "point_normal_N": {
+          "value": 398.4159445423279,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 2465,
+          "step_end_s": 6.1625000000000005
+        },
+        "depth_mm": {
+          "value": 5.792389398513465,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 2466,
+          "step_end_s": 6.165
+        },
+        "pair_resultant_N": {
+          "value": 399.8895126382788,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 2465,
+          "step_end_s": 6.1625000000000005
+        }
+      },
+      "thresholds": {
+        "point_normal_N": 500,
+        "pair_resultant_N": 500,
+        "depth_mm": 5
+      },
+      "samples_above": {
+        "point_normal_N": 0,
+        "pair_resultant_N": 0,
+        "depth_mm": 3
+      }
+    }
+  },
+  {
+    "profile": "fixture",
+    "divisor": 2,
+    "rollout_sha256": "70b1a25b0a10a5266c09568ad1ef4266825564808a74217bb438555a5cad12dd",
+    "mass_kg": 0.75,
+    "inertia_kg_m2": [
+      0.000880012,
+      0.000880012,
+      0.000880012
+    ],
+    "first": 224,
+    "final": false,
+    "peak_z_m": 0.2137105155034616,
+    "landing": {
+      "sample": 4911,
+      "solve_end_s": 6.13875,
+      "vz_before_m_s": -1.8546819201786071,
+      "center_z_m": 0.02550259607613104,
+      "last_pad_sample": 4765
+    },
+    "audit": {
+      "samples": 5000,
+      "dt_s": 0.00125,
+      "entry_contact": {
+        "depth_mm": 0.004209041110296815,
+        "pair": [
+          "body/33/obj",
+          "body/1/tablelink"
+        ]
+      },
+      "phase_peaks": {
+        "first_substep": {
+          "point_normal_N": {
+            "value": 3.090715092646295,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "depth_mm": {
+            "value": 0.004209041110296815,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "pair_resultant_N": {
+            "value": 6.882271916696984,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          }
+        },
+        "later_substeps": {
+          "point_normal_N": {
+            "value": 367.0352698121192,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 4911
+          },
+          "depth_mm": {
+            "value": 5.2456691401882525,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 4916
+          },
+          "pair_resultant_N": {
+            "value": 368.2844034127322,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 4911
+          }
+        }
+      },
+      "peaks": {
+        "point_normal_N": {
+          "value": 367.0352698121192,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 4911,
+          "step_end_s": 6.13875
+        },
+        "depth_mm": {
+          "value": 5.2456691401882525,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 4916,
+          "step_end_s": 6.1450000000000005
+        },
+        "pair_resultant_N": {
+          "value": 368.2844034127322,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 4911,
+          "step_end_s": 6.13875
+        }
+      },
+      "thresholds": {
+        "point_normal_N": 500,
+        "pair_resultant_N": 500,
+        "depth_mm": 5
+      },
+      "samples_above": {
+        "point_normal_N": 0,
+        "pair_resultant_N": 0,
+        "depth_mm": 3
+      }
+    }
+  },
+  {
+    "profile": "fixture",
+    "divisor": 3,
+    "rollout_sha256": "70b1a25b0a10a5266c09568ad1ef4266825564808a74217bb438555a5cad12dd",
+    "mass_kg": 0.75,
+    "inertia_kg_m2": [
+      0.000880012,
+      0.000880012,
+      0.000880012
+    ],
+    "first": 224,
+    "final": false,
+    "peak_z_m": 0.21380760507869423,
+    "landing": {
+      "sample": 7390,
+      "solve_end_s": 6.158333333333334,
+      "vz_before_m_s": -1.8542996401423741,
+      "center_z_m": 0.025926197563661928,
+      "last_pad_sample": 7172
+    },
+    "audit": {
+      "samples": 7500,
+      "dt_s": 0.0008333333333333334,
+      "entry_contact": {
+        "depth_mm": 0.004209041110296815,
+        "pair": [
+          "body/33/obj",
+          "body/1/tablelink"
+        ]
+      },
+      "phase_peaks": {
+        "first_substep": {
+          "point_normal_N": {
+            "value": 3.090715092646295,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "depth_mm": {
+            "value": 0.004209041110296815,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "pair_resultant_N": {
+            "value": 6.882271916696984,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          }
+        },
+        "later_substeps": {
+          "point_normal_N": {
+            "value": 364.98440897191637,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 7390
+          },
+          "depth_mm": {
+            "value": 5.556785403747706,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 7398
+          },
+          "pair_resultant_N": {
+            "value": 366.00461067790934,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 7390
+          }
+        }
+      },
+      "peaks": {
+        "point_normal_N": {
+          "value": 364.98440897191637,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 7390,
+          "step_end_s": 6.158333333333334
+        },
+        "depth_mm": {
+          "value": 5.556785403747706,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 7398,
+          "step_end_s": 6.165
+        },
+        "pair_resultant_N": {
+          "value": 366.00461067790934,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 7390,
+          "step_end_s": 6.158333333333334
+        }
+      },
+      "thresholds": {
+        "point_normal_N": 500,
+        "pair_resultant_N": 500,
+        "depth_mm": 5
+      },
+      "samples_above": {
+        "point_normal_N": 0,
+        "pair_resultant_N": 0,
+        "depth_mm": 8
+      }
+    }
+  },
+  {
+    "profile": "tabletop",
+    "divisor": 1,
+    "rollout_sha256": "70b1a25b0a10a5266c09568ad1ef4266825564808a74217bb438555a5cad12dd",
+    "mass_kg": 0.75,
+    "inertia_kg_m2": [
+      0.000880012,
+      0.000880012,
+      0.000880012
+    ],
+    "first": 224,
+    "final": false,
+    "peak_z_m": 0.21325481739426805,
+    "landing": {
+      "sample": 2412,
+      "solve_end_s": 6.03,
+      "vz_before_m_s": -1.8480152296615533,
+      "center_z_m": 0.025573602819354918,
+      "last_pad_sample": 2339
+    },
+    "audit": {
+      "samples": 2500,
+      "dt_s": 0.0025,
+      "entry_contact": {
+        "depth_mm": 0.004209041110296815,
+        "pair": [
+          "body/33/obj",
+          "body/1/tablelink"
+        ]
+      },
+      "phase_peaks": {
+        "first_substep": {
+          "point_normal_N": {
+            "value": 3.071669735328266,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "depth_mm": {
+            "value": 0.004209041110296815,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "pair_resultant_N": {
+            "value": 6.888969222795049,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          }
+        },
+        "later_substeps": {
+          "point_normal_N": {
+            "value": 461.3115795507101,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 2412
+          },
+          "depth_mm": {
+            "value": 2.7517025553578116,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 2413
+          },
+          "pair_resultant_N": {
+            "value": 462.3341030888265,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 2412
+          }
+        }
+      },
+      "peaks": {
+        "point_normal_N": {
+          "value": 461.3115795507101,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 2412,
+          "step_end_s": 6.03
+        },
+        "depth_mm": {
+          "value": 2.7517025553578116,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 2413,
+          "step_end_s": 6.0325
+        },
+        "pair_resultant_N": {
+          "value": 462.3341030888265,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 2412,
+          "step_end_s": 6.03
+        }
+      },
+      "thresholds": {
+        "point_normal_N": 500,
+        "pair_resultant_N": 500,
+        "depth_mm": 5
+      },
+      "samples_above": {
+        "point_normal_N": 0,
+        "pair_resultant_N": 0,
+        "depth_mm": 0
+      }
+    }
+  },
+  {
+    "profile": "wood",
+    "divisor": 1,
+    "rollout_sha256": "70b1a25b0a10a5266c09568ad1ef4266825564808a74217bb438555a5cad12dd",
+    "mass_kg": 0.03518583772020569,
+    "inertia_kg_m2": [
+      8.210028801381328e-06,
+      8.210028801381328e-06,
+      7.037167544041138e-06
+    ],
+    "first": 244,
+    "final": true,
+    "peak_z_m": 0.2214451649712334,
+    "landing": null,
+    "audit": {
+      "samples": 2500,
+      "dt_s": 0.0025,
+      "entry_contact": {
+        "depth_mm": 0.004209041110296815,
+        "pair": [
+          "body/33/obj",
+          "body/1/tablelink"
+        ]
+      },
+      "phase_peaks": {
+        "first_substep": {
+          "point_normal_N": {
+            "value": 0.15833583017393654,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "depth_mm": {
+            "value": 0.004209041110296815,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "pair_resultant_N": {
+            "value": 0.3183952966040884,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          }
+        },
+        "later_substeps": {
+          "point_normal_N": {
+            "value": 54.854123299865456,
+            "pair": [
+              "body/26/rightpad",
+              "body/33/obj"
+            ],
+            "roles": [
+              "hand",
+              "other"
+            ],
+            "sample": 680
+          },
+          "depth_mm": {
+            "value": 1.4696516695141637,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 678
+          },
+          "pair_resultant_N": {
+            "value": 69.45832225031246,
+            "pair": [
+              "body/26/rightpad",
+              "body/33/obj"
+            ],
+            "roles": [
+              "hand",
+              "other"
+            ],
+            "sample": 697
+          }
+        }
+      },
+      "peaks": {
+        "point_normal_N": {
+          "value": 54.854123299865456,
+          "pair": [
+            "body/26/rightpad",
+            "body/33/obj"
+          ],
+          "sample": 680,
+          "step_end_s": 1.7
+        },
+        "depth_mm": {
+          "value": 1.4696516695141637,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 678,
+          "step_end_s": 1.695
+        },
+        "pair_resultant_N": {
+          "value": 69.45832225031246,
+          "pair": [
+            "body/26/rightpad",
+            "body/33/obj"
+          ],
+          "sample": 697,
+          "step_end_s": 1.7425
+        }
+      },
+      "thresholds": {
+        "point_normal_N": 500,
+        "pair_resultant_N": 500,
+        "depth_mm": 5
+      },
+      "samples_above": {
+        "point_normal_N": 0,
+        "pair_resultant_N": 0,
+        "depth_mm": 0
+      }
+    }
+  },
+  {
+    "profile": "support",
+    "divisor": 1,
+    "rollout_sha256": "70b1a25b0a10a5266c09568ad1ef4266825564808a74217bb438555a5cad12dd",
+    "mass_kg": 0.75,
+    "inertia_kg_m2": [
+      0.000880012,
+      0.000880012,
+      0.000880012
+    ],
+    "first": 244,
+    "final": true,
+    "peak_z_m": 0.2204240119251422,
+    "landing": null,
+    "audit": {
+      "samples": 2500,
+      "dt_s": 0.0025,
+      "entry_contact": {
+        "depth_mm": 0.004209041110296815,
+        "pair": [
+          "body/33/obj",
+          "body/1/tablelink"
+        ]
+      },
+      "phase_peaks": {
+        "first_substep": {
+          "point_normal_N": {
+            "value": 3.0863291673766398,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "depth_mm": {
+            "value": 0.004209041110296815,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          },
+          "pair_resultant_N": {
+            "value": 6.884239799958955,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 1
+          }
+        },
+        "later_substeps": {
+          "point_normal_N": {
+            "value": 110.06546472784684,
+            "pair": [
+              "body/28/leftpad",
+              "body/33/obj"
+            ],
+            "roles": [
+              "hand",
+              "other"
+            ],
+            "sample": 649
+          },
+          "depth_mm": {
+            "value": 0.5685342248777023,
+            "pair": [
+              "body/1/tablelink",
+              "body/33/obj"
+            ],
+            "roles": [
+              "support",
+              "other"
+            ],
+            "sample": 684
+          },
+          "pair_resultant_N": {
+            "value": 111.00487042405331,
+            "pair": [
+              "body/28/leftpad",
+              "body/33/obj"
+            ],
+            "roles": [
+              "hand",
+              "other"
+            ],
+            "sample": 649
+          }
+        }
+      },
+      "peaks": {
+        "point_normal_N": {
+          "value": 110.06546472784684,
+          "pair": [
+            "body/28/leftpad",
+            "body/33/obj"
+          ],
+          "sample": 649,
+          "step_end_s": 1.6225
+        },
+        "depth_mm": {
+          "value": 0.5685342248777023,
+          "pair": [
+            "body/1/tablelink",
+            "body/33/obj"
+          ],
+          "sample": 684,
+          "step_end_s": 1.71
+        },
+        "pair_resultant_N": {
+          "value": 111.00487042405331,
+          "pair": [
+            "body/28/leftpad",
+            "body/33/obj"
+          ],
+          "sample": 649,
+          "step_end_s": 1.6225
+        }
+      },
+      "thresholds": {
+        "point_normal_N": 500,
+        "pair_resultant_N": 500,
+        "depth_mm": 5
+      },
+      "samples_above": {
+        "point_normal_N": 0,
+        "pair_resultant_N": 0,
+        "depth_mm": 0
+      }
+    }
+  }
+]

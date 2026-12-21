@@ -201,7 +201,53 @@ def main():
         action="store_true",
         help="Opt into LIBERO v2 support and strict startup checks",
     )
+    parser.add_argument(
+        "--reset-v3",
+        action="store_true",
+        help="Enable the experimental LIBERO and Pro reset checks",
+    )
+    parser.add_argument(
+        "--lp50-reference",
+        action="store_true",
+        help="Use the full LP50 reference profile, with reset, contact and control changes",
+    )
+    parser.add_argument(
+        "--runtime-repair",
+        choices=("lift", "rotate", "shorten"),
+        help="Unscored Pro endpoint diagnostic. Reject if no candidate is available.",
+    )
     args = parser.parse_args()
+    if args.runtime_repair:
+        if (
+            not (args.suite.startswith("pro_") and args.suite.endswith("_03"))
+            or args.contact_guard
+            or args.light_grasp
+        ):
+            parser.error(
+                "Endpoint diagnostics require a Pro runtime move without a separate contact guard"
+            )
+        args.guard_runtime_move = True
+    move_change = None
+    if args.lp50_reference:
+        if (
+            args.physics != "baseline"
+            or args.appearance not in (None, "hardware")
+            or args.compliant
+            or args.control not in (None, "hardware")
+            or args.repair_occlusion
+            or args.repair_support
+        ):
+            parser.error("LP50 requires its frozen physics, appearance and controllers")
+        if args.guard_runtime_move and not (
+            args.suite.startswith("pro_") and args.suite.endswith("_03")
+        ):
+            parser.error("Guarded LP50 replays require a Pro runtime move suite")
+        args.hardware_control = True
+        args.reset_v3 = True
+    if args.reset_v3:
+        if not args.suite.startswith(("libero_", "pro_")):
+            parser.error("--reset-v3 requires LIBERO or Pro")
+        args.support_v2 = True
     if args.support_v2:
         if args.contact_guard or args.light_grasp:
             parser.error("--support-v2 cannot stack contact controllers")
@@ -495,6 +541,7 @@ def main():
             repair_clearance=args.repair_clearance,
             strict_clearance=args.strict_clearance,
             support_v2=args.support_v2,
+            reset_v3=args.reset_v3,
             guard_runtime_move=args.guard_runtime_move,
             contact_guard=args.contact_guard,
             light_grasp=args.light_grasp,
@@ -530,6 +577,14 @@ def main():
                 }
                 print(json.dumps(rejection, indent=2))
                 raise SystemExit(3) from exc
+        if args.lp50_reference:
+            from physics.panda_retract import WristAudit
+
+            from .libero_shell import configure
+
+            e.clearance["shell"] = configure(e.model)
+            wrist_guard = WristAudit(e)
+            wrist_guard.install(e.env.robots[0].controller)
         available = (*e.cameras, *getattr(e, "views", ()))
         if args.suite == "metaworld":
             available += ("overview",)
@@ -577,31 +632,42 @@ def main():
                     try:
                         obs, reward, done, trunc, info = e.step(a)
                     except ClearanceRejected as exc:
-                        print(
-                            json.dumps(
-                                {
-                                    "suite": args.suite,
-                                    "task": args.task,
-                                    "episode": args.episode,
-                                    "steps": e.steps,
-                                    "runtime_move": e.runtime_move_check,
-                                    **(
-                                        {"integration_contacts": audit.summary()}
-                                        if audit
-                                        else {}
-                                    ),
-                                    **(
-                                        {"contact_guard": e.contact_report}
-                                        if args.contact_guard
-                                        else {}
-                                    ),
-                                    "reason": str(exc),
-                                    "rejected": True,
-                                },
-                                indent=2,
+                        if args.runtime_repair:
+                            from .pro_adjust import retry
+
+                            repaired_step = retry(e, a, args.runtime_repair)
+                        else:
+                            repaired_step = None
+                        if repaired_step:
+                            (obs, reward, done, trunc, info), move_change = (
+                                repaired_step
                             )
-                        )
-                        raise SystemExit(3) from exc
+                        else:
+                            print(
+                                json.dumps(
+                                    {
+                                        "suite": args.suite,
+                                        "task": args.task,
+                                        "episode": args.episode,
+                                        "steps": e.steps,
+                                        "runtime_move": e.runtime_move_check,
+                                        **(
+                                            {"integration_contacts": audit.summary()}
+                                            if audit
+                                            else {}
+                                        ),
+                                        **(
+                                            {"contact_guard": e.contact_report}
+                                            if args.contact_guard
+                                            else {}
+                                        ),
+                                        "reason": str(exc),
+                                        "rejected": True,
+                                    },
+                                    indent=2,
+                                )
+                            )
+                            raise SystemExit(3) from exc
                 else:
                     obs, reward, done, trunc, info = e.step(a)
                 cumulative_reward += float(reward)
@@ -664,6 +730,8 @@ def main():
             dst = dst.with_name(dst.name + "-light-grasp")
         if args.force_control:
             dst = dst.with_name(dst.name + "-force-control")
+        if args.runtime_repair:
+            dst = dst.with_name(dst.name + "-counterfactual-" + args.runtime_repair)
         if args.guard_runtime_move:
             dst = dst.with_name(dst.name + "-guard-move")
         if args.repair_metaworld:
@@ -680,7 +748,16 @@ def main():
             dst = dst.with_name(dst.name + "-blender")
         if args.benchmark:
             dst = dst.with_name(
-                dst.name + ("-support-v2" if args.support_v2 else "-protocol-v1")
+                dst.name
+                + (
+                    "-lp50-reference"
+                    if args.lp50_reference
+                    else "-reset-v3"
+                    if args.reset_v3
+                    else "-support-v2"
+                    if args.support_v2
+                    else "-protocol-v1"
+                )
             )
         if args.actions:
             dst = dst.with_name(dst.name + "-" + source_hash[:12])
@@ -695,7 +772,15 @@ def main():
         exceeded = audit.exceeds_depth(threshold, peak) if audit else False
         result = {
             "deepest_sampled_contact": peak,
-            "protocol": "libero-support-v2"
+            "protocol": "pro-counterfactual-" + args.runtime_repair
+            if args.runtime_repair
+            else "lp50-guarded-replay"
+            if args.lp50_reference and args.guard_runtime_move
+            else "lp50-v1-reference"
+            if args.lp50_reference
+            else "libero-reset-v3"
+            if args.reset_v3
+            else "libero-support-v2"
             if args.support_v2
             else "v1"
             if args.benchmark
@@ -708,10 +793,22 @@ def main():
             "max_observed_depth_mm": audit.peak_depth_mm(peak)
             if audit
             else peak.get("depth_mm", 0),
-            "primary_metric": "ever_success"
+            **(
+                {
+                    "move_change": move_change,
+                    "counterfactual_goal": first_success is not None,
+                }
+                if args.runtime_repair
+                else {}
+            ),
+            "primary_metric": None
+            if args.runtime_repair
+            else "ever_success"
             if info.get("success") is not None
             else None,
-            "primary_success": (first_success is not None)
+            "primary_success": None
+            if args.runtime_repair
+            else (first_success is not None)
             if info.get("success") is not None
             else None,
             "stop_reason": "terminated" if done else "horizon" if trunc else "budget",

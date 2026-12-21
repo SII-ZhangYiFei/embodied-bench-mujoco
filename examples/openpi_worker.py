@@ -59,17 +59,12 @@ def observation(packet, tools):
     }
 
 
-def serve(model, root, out, *, warmup=False):
-    if __package__:
-        from .smolvla_worker import request
-    else:
-        from smolvla_worker import request
+def load_policy(model, root):
     verify(model, root)
     import jax
     from openpi.policies import policy_config
     from openpi.shared import download
     from openpi.training import config
-    from openpi_client import image_tools
 
     tokenizer = download.maybe_download(
         "gs://big_vision/paligemma_tokenizer.model", gs={"token": "anon"}
@@ -83,6 +78,19 @@ def serve(model, root, out, *, warmup=False):
     policy = policy_config.create_trained_policy(
         config.get_config(model), root.resolve()
     )
+    return policy
+
+
+def serve(model, root, out, *, warmup=False):
+    import jax
+
+    if __package__:
+        from .smolvla_worker import request
+    else:
+        from smolvla_worker import request
+    from openpi_client import image_tools
+
+    policy = load_policy(model, root)
     if warmup:
         rgb = np.zeros((256, 256, 3), np.uint8)
         obs = observation(

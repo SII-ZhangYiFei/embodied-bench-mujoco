@@ -82,7 +82,10 @@ class Libero(Env):
         hardware_control=False,
         benchmark=False,
         support_v2=False,
+        reset_v3=False,
     ):
+        self.reset_v3 = reset_v3
+        support_v2 = support_v2 or reset_v3
         if support_v2 and not benchmark:
             raise ValueError("support_v2 requires benchmark=True")
         if support_v2 and (contact_guard or light_grasp):
@@ -290,7 +293,13 @@ class Libero(Env):
         if self.repair_clearance:
             from .libero_clearance import project
 
+            if self.reset_v3 and self.states is None:
+                from .libero_reset import site_frame
+
+                obs, site_changes = site_frame(self, obs)
             obs, self.clearance = project(self, obs)
+            if self.reset_v3 and self.states is None:
+                self.clearance["site_frame_mm"] = site_changes
         if self.strict_clearance:
             obs = check_clearance(self, previous_goals, previous_missing, boxes, obs)
             if self.support_v2:

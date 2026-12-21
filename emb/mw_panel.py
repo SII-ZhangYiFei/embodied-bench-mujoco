@@ -21,8 +21,11 @@ DATA = Path(__file__).resolve().parents[1] / "docs/physics/protocol"
 PROFILES = ("original", "hardware", "repaired")
 REVISION = DATA.parent / "revision"
 PANEL_PROFILES = (*PROFILES, "cushioned")
-RUN_PROFILES = (*PANEL_PROFILES, "fixture")
+SCALE = DATA.parent / "scale"
+SCALE_PROFILES = ("tabletop", "wood", "support")
+RUN_PROFILES = (*PANEL_PROFILES, "fixture", *SCALE_PROFILES)
 SEEDS = {
+    "random20": tuple(range(151001, 151021)),
     "transfer": tuple(range(340001, 340005)),
     "train": tuple(range(18)),
     "validation": tuple(range(1301, 1307)),
@@ -65,6 +68,10 @@ def run(job, worker=None, *, details=False):
             from .metaworld_cushion import configure_fixture
 
             obs = configure_fixture(e, obs)
+        elif profile in SCALE_PROFILES:
+            from .metaworld_support import configure
+
+            obs = configure(e, obs, profile)
         rollout_start = fingerprint(e, obs)
         audit = ContactAudit(e.model, e.data)
         first = None
@@ -167,7 +174,7 @@ def evaluate(rows, partition, reference=None, repaired=None):
         ):
             raise ValueError("Unpaired reset")
         if (
-            r["profile"] in ("repaired", "cushioned", "fixture")
+            r["profile"] in ("repaired", "cushioned", "fixture", *SCALE_PROFILES)
             and repaired is not None
             and r["rollout_sha256"] != repaired[r["task"], r["seed"]]
         ):
@@ -204,8 +211,16 @@ def evaluate(rows, partition, reference=None, repaired=None):
 def references(partition, profile):
     """Match the common pre-treatment reset and the profile-specific start."""
     # Fixture compliance acts only after the same cushioned reset.
-    if profile == "fixture":
+    if profile in ("fixture", *SCALE_PROFILES):
         profile = "cushioned"
+    if partition == "random20":
+        from .scorecard import read
+
+        records = read(SCALE / "mw-random20.jsonl")
+        baseline = [r for r in records if r["profile"] == "fixture"]
+        frozen = {(r["task"], r["seed"]): r["initial_sha256"] for r in baseline}
+        repaired = {(r["task"], r["seed"]): r["rollout_sha256"] for r in baseline}
+        return frozen, repaired if profile == "cushioned" else None
     if partition not in ("test", "transfer"):
         return None, None
     if partition == "transfer":

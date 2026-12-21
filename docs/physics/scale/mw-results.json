@@ -1,0 +1,252 @@
+{
+  "old": {
+    "fixture": {
+      "n": 1872,
+      "ever": 1505,
+      "final": 1353,
+      "screened_ever": 1504,
+      "over_5mm": 1,
+      "over_500N": 0,
+      "force_N": 498.5165701446095,
+      "depth_mm": 5.792389398513465
+    },
+    "tabletop": {
+      "n": 1872,
+      "ever": 1505,
+      "final": 1350,
+      "screened_ever": 1505,
+      "over_5mm": 0,
+      "over_500N": 0,
+      "force_N": 498.5165701446095,
+      "depth_mm": 4.895078644685704
+    }
+  },
+  "random20": {
+    "original": {
+      "n": 1000,
+      "ever": 996,
+      "final": 700,
+      "screened_ever": 97,
+      "over_5mm": 738,
+      "over_500N": 815,
+      "force_N": 91005.2361726313,
+      "depth_mm": 43.14662846162542
+    },
+    "fixture": {
+      "n": 1000,
+      "ever": 805,
+      "final": 718,
+      "screened_ever": 800,
+      "over_5mm": 2,
+      "over_500N": 3,
+      "force_N": 551.5668446388112,
+      "depth_mm": 6.382916365699078
+    },
+    "tabletop": {
+      "n": 1000,
+      "ever": 805,
+      "final": 717,
+      "screened_ever": 801,
+      "over_5mm": 0,
+      "over_500N": 4,
+      "force_N": 551.5668446388112,
+      "depth_mm": 3.606078824717534
+    }
+  },
+  "pick-place-v3": {
+    "old": {
+      "fixture": {
+        "n": 44,
+        "ever": 43,
+        "final": 31,
+        "screened_ever": 42,
+        "over_5mm": 1,
+        "over_500N": 0,
+        "force_N": 402.86237699590004,
+        "depth_mm": 5.792389398513465
+      },
+      "support": {
+        "n": 44,
+        "ever": 44,
+        "final": 44,
+        "screened_ever": 44,
+        "over_5mm": 0,
+        "over_500N": 0,
+        "force_N": 195.1744452628979,
+        "depth_mm": 0.7659434979637574
+      },
+      "tabletop": {
+        "n": 44,
+        "ever": 43,
+        "final": 28,
+        "screened_ever": 43,
+        "over_5mm": 0,
+        "over_500N": 0,
+        "force_N": 492.56919219536724,
+        "depth_mm": 4.82374551061856
+      },
+      "wood": {
+        "n": 44,
+        "ever": 43,
+        "final": 43,
+        "screened_ever": 43,
+        "over_5mm": 0,
+        "over_500N": 0,
+        "force_N": 144.44014912495032,
+        "depth_mm": 4.037437769836825
+      }
+    },
+    "random20": {
+      "fixture": {
+        "n": 20,
+        "ever": 20,
+        "final": 11,
+        "screened_ever": 18,
+        "over_5mm": 2,
+        "over_500N": 0,
+        "force_N": 434.20681090763526,
+        "depth_mm": 6.382916365699078
+      },
+      "support": {
+        "n": 20,
+        "ever": 20,
+        "final": 20,
+        "screened_ever": 20,
+        "over_5mm": 0,
+        "over_500N": 0,
+        "force_N": 207.66646042085898,
+        "depth_mm": 0.7163932769106494
+      },
+      "tabletop": {
+        "n": 20,
+        "ever": 20,
+        "final": 10,
+        "screened_ever": 19,
+        "over_5mm": 0,
+        "over_500N": 1,
+        "force_N": 501.8493130685057,
+        "depth_mm": 3.030099475148369
+      },
+      "wood": {
+        "n": 20,
+        "ever": 20,
+        "final": 20,
+        "screened_ever": 20,
+        "over_5mm": 0,
+        "over_500N": 0,
+        "force_N": 93.34666941361752,
+        "depth_mm": 1.1830448522371961
+      }
+    },
+    "probe": {
+      "fixture": {
+        "n": 100,
+        "ever": 95,
+        "final": 61,
+        "screened_ever": 90,
+        "over_5mm": 5,
+        "over_500N": 1,
+        "force_N": 503.92468734152277,
+        "depth_mm": 5.9697045583315935
+      },
+      "support": {
+        "n": 100,
+        "ever": 98,
+        "final": 98,
+        "screened_ever": 98,
+        "over_5mm": 1,
+        "over_500N": 0,
+        "force_N": 354.6950128678581,
+        "depth_mm": 5.069595576730951
+      },
+      "tabletop": {
+        "n": 100,
+        "ever": 94,
+        "final": 60,
+        "screened_ever": 90,
+        "over_5mm": 1,
+        "over_500N": 5,
+        "force_N": 692.9676384180492,
+        "depth_mm": 6.423365533499857
+      },
+      "wood": {
+        "n": 100,
+        "ever": 96,
+        "final": 95,
+        "screened_ever": 96,
+        "over_5mm": 0,
+        "over_500N": 0,
+        "force_N": 155.20504698022592,
+        "depth_mm": 3.7335123994326653
+      }
+    }
+  },
+  "coffee-button-v3": {
+    "old": {
+      "fixture": {
+        "n": 36,
+        "ever": 36,
+        "final": 36,
+        "screened_ever": 36,
+        "over_5mm": 0,
+        "over_500N": 0,
+        "force_N": 498.5165701446095,
+        "depth_mm": 0.5932874913108309
+      },
+      "support": {
+        "n": 36,
+        "ever": 36,
+        "final": 36,
+        "screened_ever": 36,
+        "over_5mm": 0,
+        "over_500N": 0,
+        "force_N": 361.6447601602636,
+        "depth_mm": 0.6582595016415049
+      }
+    },
+    "random20": {
+      "fixture": {
+        "n": 20,
+        "ever": 20,
+        "final": 20,
+        "screened_ever": 17,
+        "over_5mm": 0,
+        "over_500N": 3,
+        "force_N": 551.5668446388112,
+        "depth_mm": 0.5747956920197551
+      },
+      "support": {
+        "n": 20,
+        "ever": 20,
+        "final": 20,
+        "screened_ever": 20,
+        "over_5mm": 0,
+        "over_500N": 0,
+        "force_N": 373.0975751230099,
+        "depth_mm": 0.657303659642372
+      }
+    },
+    "probe": {
+      "fixture": {
+        "n": 100,
+        "ever": 100,
+        "final": 100,
+        "screened_ever": 91,
+        "over_5mm": 0,
+        "over_500N": 9,
+        "force_N": 611.5078853002457,
+        "depth_mm": 0.6098122263480265
+      },
+      "support": {
+        "n": 100,
+        "ever": 100,
+        "final": 100,
+        "screened_ever": 100,
+        "over_5mm": 0,
+        "over_500N": 0,
+        "force_N": 438.88589388435344,
+        "depth_mm": 0.660399392955559
+      }
+    }
+  }
+}
