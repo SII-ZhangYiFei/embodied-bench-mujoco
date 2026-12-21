@@ -196,7 +196,17 @@ def main():
         action="store_true",
         help="Use the upstream Meta-World policy for up to --steps actions",
     )
+    parser.add_argument(
+        "--support-v2",
+        action="store_true",
+        help="Opt into LIBERO v2 support and strict startup checks",
+    )
     args = parser.parse_args()
+    if args.support_v2:
+        if args.contact_guard or args.light_grasp:
+            parser.error("--support-v2 cannot stack contact controllers")
+        args.benchmark = True
+        args.strict_clearance = True
     native = args.suite in native_tasks.SUITES
     hw = args.hardware_control or args.control == "hardware"
     if hw:
@@ -484,6 +494,7 @@ def main():
             int(args.task),
             repair_clearance=args.repair_clearance,
             strict_clearance=args.strict_clearance,
+            support_v2=args.support_v2,
             guard_runtime_move=args.guard_runtime_move,
             contact_guard=args.contact_guard,
             light_grasp=args.light_grasp,
@@ -668,7 +679,9 @@ def main():
         if args.renderer == "blender":
             dst = dst.with_name(dst.name + "-blender")
         if args.benchmark:
-            dst = dst.with_name(dst.name + "-protocol-v1")
+            dst = dst.with_name(
+                dst.name + ("-support-v2" if args.support_v2 else "-protocol-v1")
+            )
         if args.actions:
             dst = dst.with_name(dst.name + "-" + source_hash[:12])
         try:
@@ -682,7 +695,11 @@ def main():
         exceeded = audit.exceeds_depth(threshold, peak) if audit else False
         result = {
             "deepest_sampled_contact": peak,
-            "protocol": "v1" if args.benchmark else "legacy",
+            "protocol": "libero-support-v2"
+            if args.support_v2
+            else "v1"
+            if args.benchmark
+            else "legacy",
             "source_sha256": source_hash,
             "requested_steps": args.steps,
             "supplied_steps": len(actions),

@@ -19,7 +19,11 @@ from .policy_runner import send
 
 DATA = Path(__file__).resolve().parents[1] / "docs/physics/protocol"
 PROFILES = ("original", "hardware", "repaired")
+REVISION = DATA.parent / "revision"
+PANEL_PROFILES = (*PROFILES, "cushioned")
+RUN_PROFILES = (*PANEL_PROFILES, "fixture")
 SEEDS = {
+    "transfer": tuple(range(340001, 340005)),
     "train": tuple(range(18)),
     "validation": tuple(range(1301, 1307)),
     "test": tuple(range(270001, 270005)),
@@ -53,6 +57,14 @@ def run(job, worker=None, *, details=False):
             from .metaworld_repair import hardware_repair
 
             obs = hardware_repair(e, obs)
+        elif profile == "cushioned":
+            from .metaworld_cushion import configure
+
+            obs = configure(e, obs)
+        elif profile == "fixture":
+            from .metaworld_cushion import configure_fixture
+
+            obs = configure_fixture(e, obs)
         rollout_start = fingerprint(e, obs)
         audit = ContactAudit(e.model, e.data)
         first = None
@@ -122,9 +134,9 @@ def evaluate(rows, partition, reference=None, repaired=None):
         if (
             r["protocol"] != "mw-v1"
             or r["split"] != partition
-            or r["profile"] not in PROFILES
+            or r["profile"] not in RUN_PROFILES
             or (
-                r["profile"] != "repaired"
+                r["profile"] in ("original", "hardware")
                 and r["initial_sha256"] != r["rollout_sha256"]
             )
             or r["track"] not in ("state", "rgb", "rgbd")
@@ -155,7 +167,7 @@ def evaluate(rows, partition, reference=None, repaired=None):
         ):
             raise ValueError("Unpaired reset")
         if (
-            r["profile"] == "repaired"
+            r["profile"] in ("repaired", "cushioned", "fixture")
             and repaired is not None
             and r["rollout_sha256"] != repaired[r["task"], r["seed"]]
         ):
@@ -189,12 +201,41 @@ def evaluate(rows, partition, reference=None, repaired=None):
     }
 
 
+def references(partition, profile):
+    """Match the common pre-treatment reset and the profile-specific start."""
+    # Fixture compliance acts only after the same cushioned reset.
+    if profile == "fixture":
+        profile = "cushioned"
+    if partition not in ("test", "transfer"):
+        return None, None
+    if partition == "transfer":
+        rows = list(
+            map(json.loads, (REVISION / "mw-transfer.jsonl").read_text().splitlines())
+        )
+        base = [r for r in rows if r["profile"] == "original"]
+        selected = [r for r in rows if r["profile"] == profile]
+    else:
+        base = list(map(json.loads, (DATA / "mw-test.jsonl").read_text().splitlines()))
+        selected = base
+        if profile in ("repaired", "cushioned"):
+            folder = REVISION if profile == "cushioned" else DATA
+            selected = list(
+                map(
+                    json.loads,
+                    (folder / f"mw-{profile}.jsonl").read_text().splitlines(),
+                )
+            )
+    frozen = {(r["task"], r["seed"]): r["initial_sha256"] for r in base}
+    repaired = {(r["task"], r["seed"]): r["rollout_sha256"] for r in selected}
+    return frozen, repaired
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--policy", default="upstream")
     p.add_argument("--split", choices=SEEDS, default="test")
     p.add_argument("--track", choices=["rgb", "rgbd", "state"], default="state")
-    p.add_argument("--profile", choices=PROFILES, default="original")
+    p.add_argument("--profile", choices=RUN_PROFILES, default="original")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--out", type=Path, default=Path("artifacts/mw-panel"))
     p.add_argument("worker", nargs=argparse.REMAINDER)
@@ -236,21 +277,7 @@ def main():
             finally:
                 if proc.poll() is None:
                     proc.kill()
-    ref = DATA / "mw-test.jsonl"
-    frozen = None
-    if args.split == "test":
-        frozen = {
-            (r["task"], r["seed"]): r["initial_sha256"]
-            for r in map(json.loads, ref.read_text().splitlines())
-        }
-    repaired = None
-    if args.split == "test" and args.profile == "repaired":
-        repaired = {
-            (r["task"], r["seed"]): r["rollout_sha256"]
-            for r in map(
-                json.loads, (DATA / "mw-repaired.jsonl").read_text().splitlines()
-            )
-        }
+    frozen, repaired = references(args.split, args.profile)
     summary = evaluate(rows, args.split, frozen, repaired)
     text = json.dumps(summary, indent=2, allow_nan=False)
     (dest / "summary.json").write_text(text + "\n")

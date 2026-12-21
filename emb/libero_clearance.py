@@ -320,6 +320,11 @@ def check_clearance(e, previous_goals, previous_missing, boxes, obs):
 
     prior = libero_regions.missing(e, boxes)
     obs, shifts = libero_regions.adjust(e, boxes, obs)
+    if getattr(e, "support_v2", False):
+        from .libero_seat import seat
+
+        obs, dz = seat(e, boxes, obs)
+        e.clearance["support_v2"] = {"seat_mm": dz}
     missing = libero_regions.missing(e, boxes)
     current = failed_predicates(base, "goal_state")
     depth = deepest(e).get("depth_mm", 0.0)

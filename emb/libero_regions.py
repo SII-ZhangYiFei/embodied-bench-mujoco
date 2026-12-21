@@ -93,6 +93,12 @@ def adjust(e, boxes, obs):
             if body in free:
                 i = free[body][0]
                 d.qpos[i : i + 2] += sign * shift
+    if collisions and getattr(e, "support_v2", False):
+        from .libero_seat import recover_pair
+
+        if recover_pair(e, free, start):
+            collisions = []
+            e.clearance["pair_search"] = True
     changes = {
         b: d.qpos[i : i + 2] - start[i : i + 2]
         for b, (i, _) in free.items()

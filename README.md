@@ -1,8 +1,8 @@
 # Embodied Bench MuJoCo
 
-[评测协议 v1 与复跑结果](docs/physics/protocol/README.md) · [SmolVLA 闭环与策略接口](docs/physics/protocol/policy.md)
+[双臂折衣和接触修复](docs/physics/revision/README.md) · [π₀、π₀.₅ 与 SmolVLA 闭环对比](docs/physics/revision/vision.md) · [评测协议 v1](docs/physics/protocol/README.md)
 
-Meta-World 的 200 个测试回合中，上游脚本曾达标 198 次，同时通过接触筛查 20 次。使用实机参考控制并修复场景后，两项分别为 158 和 150。默认保留原控制，报告单列任务成绩和物理异常。这些公开任务用于回归测试。
+双臂折衣沿用 220 g/m² 布料与每指 4 N 限幅。补偿跟踪滞后并抬腕后，实机参考控制从 0/6 提高到 4/6 通过映射判定和既有复核。其中 2 条还通过更严格的几何检查。Meta-World 旧测试集的 8 次接触力异常均已消除，新增布局仍有穿透反例。默认保留原版，实验参数需显式启用。
 
 **在 Linux CPU 上跑机械臂任务，回放同一组动作，检查接触和任务结果。** 使用 MuJoCo 4.2.0 和 OSMesa，可选 Blender Cycles。默认仿真与渲染不要求 NVIDIA GPU。原始引擎的运行要求仍由上游决定。
 

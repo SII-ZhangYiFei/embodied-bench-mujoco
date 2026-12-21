@@ -52,10 +52,24 @@ def _exchange(worker, inputs, dim, max_chunk):
     return a
 
 
-def trial(worker, suite, index, episode, hw, track, policy, root, budget=280):
+def trial(
+    worker,
+    suite,
+    index,
+    episode,
+    hw,
+    track,
+    policy,
+    root,
+    budget=280,
+    *,
+    support_v2=False,
+):
     from physics.libero_demo import pose_hash
 
-    with Libero(suite, index, hardware_control=hw, benchmark=True) as e:
+    with Libero(
+        suite, index, hardware_control=hw, benchmark=True, support_v2=support_v2
+    ) as e:
         obs = e.reset(episode)
         passive = bool(e.env.check_success())
         start = pose_hash(e)
@@ -98,7 +112,7 @@ def trial(worker, suite, index, episode, hw, track, policy, root, budget=280):
             "policy": policy,
             "track": track,
             "hardware": hw,
-            "protocol": "libero-v1",
+            "protocol": "libero-support-v2" if support_v2 else "libero-v1",
             "split": split(suite, index),
             "source": source_id(suite, index),
             "budget": budget,
@@ -128,6 +142,7 @@ def main():
     p.add_argument("--track", choices=TRACKS, required=True)
     p.add_argument("--partition", choices=["train", "validation", "test"])
     p.add_argument("--policy", required=True)
+    p.add_argument("--support-v2", action="store_true")
     p.add_argument("--out", type=Path, default=Path("artifacts/policies"))
     p.add_argument(
         "--control", choices=("both", "baseline", "hardware"), default="both"
@@ -157,7 +172,7 @@ def main():
     print(root, file=sys.stderr, flush=True)
     modes = [False, True] if args.control == "both" else [args.control == "hardware"]
     config = {
-        "protocol": "libero-v1",
+        "protocol": "libero-support-v2" if args.support_v2 else "libero-v1",
         "tasks": args.tasks,
         "suite": args.suite,
         "episodes": args.episodes,
@@ -186,6 +201,7 @@ def main():
                             args.track,
                             args.policy,
                             root,
+                            support_v2=args.support_v2,
                         )
                         if start is not None and start != row["initial_sha256"]:
                             raise RuntimeError("Unpaired scene")

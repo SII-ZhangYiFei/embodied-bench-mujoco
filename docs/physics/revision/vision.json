@@ -1,0 +1,524 @@
+{
+  "smolvla": {
+    "original": {
+      "protocol": "libero-v1",
+      "panel": "test",
+      "policy": "smolvla_libero-1611e7b",
+      "track": "rgb_proprio",
+      "groups": {
+        "baseline": {
+          "episodes": 18,
+          "ever": 16,
+          "screened_ever": 10,
+          "passive": 0,
+          "task_macro": 0.8888888888888888,
+          "task_bootstrap_95": [
+            0.6666666666666666,
+            1.0
+          ],
+          "by_task": {
+            "libero_goal/2": 1.0,
+            "libero_goal/9": 1.0,
+            "libero_object/6": 1.0,
+            "libero_object/9": 1.0,
+            "libero_spatial/3": 1.0,
+            "libero_spatial/4": 0.3333333333333333
+          },
+          "steps": 2739,
+          "queries": 262,
+          "clipped_steps": 1552,
+          "over_5mm": 6,
+          "over_500N": 0,
+          "peak_depth_mm": 37.72000000000001,
+          "peak_pair_N": 356.9576513264415
+        },
+        "hardware": {
+          "episodes": 18,
+          "ever": 12,
+          "screened_ever": 8,
+          "passive": 0,
+          "task_macro": 0.6666666666666666,
+          "task_bootstrap_95": [
+            0.5,
+            0.8333333333333334
+          ],
+          "by_task": {
+            "libero_goal/2": 1.0,
+            "libero_goal/9": 0.6666666666666666,
+            "libero_object/6": 0.6666666666666666,
+            "libero_object/9": 0.6666666666666666,
+            "libero_spatial/3": 0.6666666666666666,
+            "libero_spatial/4": 0.3333333333333333
+          },
+          "steps": 3390,
+          "queries": 327,
+          "clipped_steps": 2072,
+          "over_5mm": 7,
+          "over_500N": 0,
+          "peak_depth_mm": 37.72000000000001,
+          "peak_pair_N": 443.0107797331085
+        }
+      },
+      "chunk": 10
+    },
+    "support": {
+      "protocol": "libero-support-v2",
+      "panel": "test",
+      "policy": "smolvla_libero-1611e7b",
+      "track": "rgb_proprio",
+      "groups": {
+        "baseline": {
+          "episodes": 18,
+          "ever": 14,
+          "screened_ever": 14,
+          "passive": 0,
+          "task_macro": 0.7777777777777777,
+          "task_bootstrap_95": [
+            0.5555555555555555,
+            0.9444444444444445
+          ],
+          "by_task": {
+            "libero_goal/2": 0.6666666666666666,
+            "libero_goal/9": 0.6666666666666666,
+            "libero_object/6": 1.0,
+            "libero_object/9": 1.0,
+            "libero_spatial/3": 1.0,
+            "libero_spatial/4": 0.3333333333333333
+          },
+          "steps": 3026,
+          "queries": 291,
+          "clipped_steps": 1700,
+          "over_5mm": 1,
+          "over_500N": 0,
+          "peak_depth_mm": 5.476368819154958,
+          "peak_pair_N": 430.55957262466063
+        },
+        "hardware": {
+          "episodes": 18,
+          "ever": 11,
+          "screened_ever": 11,
+          "passive": 0,
+          "task_macro": 0.611111111111111,
+          "task_bootstrap_95": [
+            0.4444444444444444,
+            0.7777777777777778
+          ],
+          "by_task": {
+            "libero_goal/2": 1.0,
+            "libero_goal/9": 0.3333333333333333,
+            "libero_object/6": 0.6666666666666666,
+            "libero_object/9": 0.3333333333333333,
+            "libero_spatial/3": 0.6666666666666666,
+            "libero_spatial/4": 0.6666666666666666
+          },
+          "steps": 3394,
+          "queries": 326,
+          "clipped_steps": 2204,
+          "over_5mm": 1,
+          "over_500N": 0,
+          "peak_depth_mm": 5.500925140290762,
+          "peak_pair_N": 498.11808114543254
+        }
+      },
+      "chunk": 10
+    },
+    "by_source_and_episode": {
+      "baseline": {
+        "ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 1,
+          "lost": 3,
+          "task_macro_delta": -0.1111111111111111,
+          "paired_task_bootstrap_95": [
+            -0.2222222222222222,
+            0.0
+          ]
+        },
+        "screened_ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 7,
+          "lost": 3,
+          "task_macro_delta": 0.22222222222222224,
+          "paired_task_bootstrap_95": [
+            -0.2222222222222222,
+            0.6666666666666666
+          ]
+        }
+      },
+      "hardware": {
+        "ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 2,
+          "lost": 3,
+          "task_macro_delta": -0.05555555555555555,
+          "paired_task_bootstrap_95": [
+            -0.2222222222222222,
+            0.11111111111111112
+          ]
+        },
+        "screened_ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 4,
+          "lost": 1,
+          "task_macro_delta": 0.16666666666666666,
+          "paired_task_bootstrap_95": [
+            -0.1111111111111111,
+            0.4444444444444444
+          ]
+        }
+      }
+    }
+  },
+  "pi0": {
+    "original": {
+      "protocol": "libero-v1",
+      "panel": "test",
+      "policy": "pi0_libero-215abfb",
+      "track": "rgb_proprio",
+      "groups": {
+        "baseline": {
+          "episodes": 18,
+          "ever": 16,
+          "screened_ever": 11,
+          "passive": 0,
+          "task_macro": 0.8888888888888888,
+          "task_bootstrap_95": [
+            0.7777777777777777,
+            1.0
+          ],
+          "by_task": {
+            "libero_goal/2": 1.0,
+            "libero_goal/9": 1.0,
+            "libero_object/6": 1.0,
+            "libero_object/9": 0.6666666666666666,
+            "libero_spatial/3": 0.6666666666666666,
+            "libero_spatial/4": 1.0
+          },
+          "steps": 2779,
+          "queries": 525,
+          "clipped_steps": 1363,
+          "over_5mm": 6,
+          "over_500N": 0,
+          "peak_depth_mm": 37.72000000000001,
+          "peak_pair_N": 372.2919600731783
+        },
+        "hardware": {
+          "episodes": 18,
+          "ever": 17,
+          "screened_ever": 10,
+          "passive": 0,
+          "task_macro": 0.9444444444444443,
+          "task_bootstrap_95": [
+            0.8333333333333334,
+            1.0
+          ],
+          "by_task": {
+            "libero_goal/2": 1.0,
+            "libero_goal/9": 0.6666666666666666,
+            "libero_object/6": 1.0,
+            "libero_object/9": 1.0,
+            "libero_spatial/3": 1.0,
+            "libero_spatial/4": 1.0
+          },
+          "steps": 2697,
+          "queries": 511,
+          "clipped_steps": 1309,
+          "over_5mm": 7,
+          "over_500N": 1,
+          "peak_depth_mm": 37.72000000000001,
+          "peak_pair_N": 883.0070842976302
+        }
+      },
+      "chunk": 5
+    },
+    "support": {
+      "protocol": "libero-support-v2",
+      "panel": "test",
+      "policy": "pi0_libero-215abfb",
+      "track": "rgb_proprio",
+      "groups": {
+        "baseline": {
+          "episodes": 18,
+          "ever": 17,
+          "screened_ever": 17,
+          "passive": 0,
+          "task_macro": 0.9444444444444443,
+          "task_bootstrap_95": [
+            0.8333333333333334,
+            1.0
+          ],
+          "by_task": {
+            "libero_goal/2": 1.0,
+            "libero_goal/9": 1.0,
+            "libero_object/6": 0.6666666666666666,
+            "libero_object/9": 1.0,
+            "libero_spatial/3": 1.0,
+            "libero_spatial/4": 1.0
+          },
+          "steps": 2619,
+          "queries": 494,
+          "clipped_steps": 1302,
+          "over_5mm": 0,
+          "over_500N": 0,
+          "peak_depth_mm": 3.929993869723434,
+          "peak_pair_N": 304.3693360493603
+        },
+        "hardware": {
+          "episodes": 18,
+          "ever": 16,
+          "screened_ever": 14,
+          "passive": 0,
+          "task_macro": 0.8888888888888888,
+          "task_bootstrap_95": [
+            0.7777777777777777,
+            1.0
+          ],
+          "by_task": {
+            "libero_goal/2": 1.0,
+            "libero_goal/9": 0.6666666666666666,
+            "libero_object/6": 0.6666666666666666,
+            "libero_object/9": 1.0,
+            "libero_spatial/3": 1.0,
+            "libero_spatial/4": 1.0
+          },
+          "steps": 2860,
+          "queries": 544,
+          "clipped_steps": 1400,
+          "over_5mm": 1,
+          "over_500N": 2,
+          "peak_depth_mm": 5.040741750738952,
+          "peak_pair_N": 1025.1758628433165
+        }
+      },
+      "chunk": 5
+    },
+    "by_source_and_episode": {
+      "baseline": {
+        "ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 2,
+          "lost": 1,
+          "task_macro_delta": 0.05555555555555555,
+          "paired_task_bootstrap_95": [
+            -0.11111111111111112,
+            0.2222222222222222
+          ]
+        },
+        "screened_ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 6,
+          "lost": 0,
+          "task_macro_delta": 0.3333333333333333,
+          "paired_task_bootstrap_95": [
+            0.05555555555555555,
+            0.6666666666666666
+          ]
+        }
+      },
+      "hardware": {
+        "ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 0,
+          "lost": 1,
+          "task_macro_delta": -0.05555555555555555,
+          "paired_task_bootstrap_95": [
+            -0.16666666666666666,
+            0.0
+          ]
+        },
+        "screened_ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 6,
+          "lost": 2,
+          "task_macro_delta": 0.2222222222222222,
+          "paired_task_bootstrap_95": [
+            -0.1111111111111111,
+            0.611111111111111
+          ]
+        }
+      }
+    }
+  },
+  "pi05": {
+    "original": {
+      "protocol": "libero-v1",
+      "panel": "test",
+      "policy": "pi05_libero-215abfb",
+      "track": "rgb_proprio",
+      "groups": {
+        "baseline": {
+          "episodes": 18,
+          "ever": 17,
+          "screened_ever": 12,
+          "passive": 0,
+          "task_macro": 0.9444444444444443,
+          "task_bootstrap_95": [
+            0.8333333333333334,
+            1.0
+          ],
+          "by_task": {
+            "libero_goal/2": 1.0,
+            "libero_goal/9": 1.0,
+            "libero_object/6": 1.0,
+            "libero_object/9": 0.6666666666666666,
+            "libero_spatial/3": 1.0,
+            "libero_spatial/4": 1.0
+          },
+          "steps": 2536,
+          "queries": 478,
+          "clipped_steps": 1429,
+          "over_5mm": 6,
+          "over_500N": 0,
+          "peak_depth_mm": 37.72000000000001,
+          "peak_pair_N": 397.45681531628384
+        },
+        "hardware": {
+          "episodes": 18,
+          "ever": 18,
+          "screened_ever": 12,
+          "passive": 0,
+          "task_macro": 1.0,
+          "task_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "by_task": {
+            "libero_goal/2": 1.0,
+            "libero_goal/9": 1.0,
+            "libero_object/6": 1.0,
+            "libero_object/9": 1.0,
+            "libero_spatial/3": 1.0,
+            "libero_spatial/4": 1.0
+          },
+          "steps": 2646,
+          "queries": 499,
+          "clipped_steps": 1288,
+          "over_5mm": 6,
+          "over_500N": 0,
+          "peak_depth_mm": 37.72000000000001,
+          "peak_pair_N": 440.4514191586568
+        }
+      },
+      "chunk": 5
+    },
+    "support": {
+      "protocol": "libero-support-v2",
+      "panel": "test",
+      "policy": "pi05_libero-215abfb",
+      "track": "rgb_proprio",
+      "groups": {
+        "baseline": {
+          "episodes": 18,
+          "ever": 16,
+          "screened_ever": 16,
+          "passive": 0,
+          "task_macro": 0.8888888888888888,
+          "task_bootstrap_95": [
+            0.7777777777777777,
+            1.0
+          ],
+          "by_task": {
+            "libero_goal/2": 1.0,
+            "libero_goal/9": 1.0,
+            "libero_object/6": 0.6666666666666666,
+            "libero_object/9": 0.6666666666666666,
+            "libero_spatial/3": 1.0,
+            "libero_spatial/4": 1.0
+          },
+          "steps": 2634,
+          "queries": 498,
+          "clipped_steps": 1400,
+          "over_5mm": 0,
+          "over_500N": 0,
+          "peak_depth_mm": 4.57020211004733,
+          "peak_pair_N": 442.98657492322826
+        },
+        "hardware": {
+          "episodes": 18,
+          "ever": 16,
+          "screened_ever": 16,
+          "passive": 0,
+          "task_macro": 0.888888888888889,
+          "task_bootstrap_95": [
+            0.6666666666666666,
+            1.0
+          ],
+          "by_task": {
+            "libero_goal/2": 1.0,
+            "libero_goal/9": 1.0,
+            "libero_object/6": 0.3333333333333333,
+            "libero_object/9": 1.0,
+            "libero_spatial/3": 1.0,
+            "libero_spatial/4": 1.0
+          },
+          "steps": 2768,
+          "queries": 523,
+          "clipped_steps": 1453,
+          "over_5mm": 0,
+          "over_500N": 0,
+          "peak_depth_mm": 3.506344804090871,
+          "peak_pair_N": 332.41655551280394
+        }
+      },
+      "chunk": 5
+    },
+    "by_source_and_episode": {
+      "baseline": {
+        "ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 0,
+          "lost": 1,
+          "task_macro_delta": -0.05555555555555555,
+          "paired_task_bootstrap_95": [
+            -0.16666666666666666,
+            0.0
+          ]
+        },
+        "screened_ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 4,
+          "lost": 0,
+          "task_macro_delta": 0.2222222222222222,
+          "paired_task_bootstrap_95": [
+            0.0,
+            0.4444444444444444
+          ]
+        }
+      },
+      "hardware": {
+        "ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 0,
+          "lost": 2,
+          "task_macro_delta": -0.1111111111111111,
+          "paired_task_bootstrap_95": [
+            -0.3333333333333333,
+            0.0
+          ]
+        },
+        "screened_ever": {
+          "pairs": 18,
+          "tasks": 6,
+          "gained": 4,
+          "lost": 0,
+          "task_macro_delta": 0.2222222222222222,
+          "paired_task_bootstrap_95": [
+            0.0,
+            0.5555555555555556
+          ]
+        }
+      }
+    }
+  }
+}

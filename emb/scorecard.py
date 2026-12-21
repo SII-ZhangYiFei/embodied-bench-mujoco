@@ -28,12 +28,12 @@ def roster(panel):
     }
 
 
-def check(row):
+def check(row, protocol="libero-v1"):
     n = row["steps"]
     first = row["first_success_step"]
     success = row["ever_success"]
     if (
-        row["protocol"] != "libero-v1"
+        row["protocol"] != protocol
         or row["budget"] != 280
         or type(row["policy_seed"]) is not int
         or row["policy_seed"] != 0
@@ -78,14 +78,18 @@ def check(row):
         raise ValueError("Inconsistent policy trace")
 
 
-def summarize(rows, panel, reference):
+def summarize(rows, panel, reference, *, protocol="libero-v1"):
+    if protocol not in ("libero-v1", "libero-support-v2"):
+        raise ValueError("Unknown protocol")
+    if protocol == "libero-support-v2" and panel != "test":
+        raise ValueError("Only the test panel has frozen v2 starts")
     required = roster(panel)
     index = {}
     for r in rows:
         key = r["suite"], r["task"], r["episode"]
         if key not in required:
             raise ValueError("Unexpected episode")
-        check(r)
+        check(r, protocol)
         key = (*key, r["hardware"])
         if key in index:
             raise ValueError("Duplicate episode")
@@ -118,7 +122,7 @@ def summarize(rows, panel, reference):
             "by_task": by_task,
         }
     return {
-        "protocol": "libero-v1",
+        "protocol": protocol,
         "panel": panel,
         "policy": rows[0]["policy"],
         "track": rows[0]["track"],
@@ -135,15 +139,37 @@ def references(rows):
     return ref
 
 
+def frozen(support_v2):
+    if not support_v2:
+        return references(read(REFERENCE))
+    records = read(REFERENCE.parent.parent / "revision/support-starts.jsonl")
+    start = references(records)
+    if len(start) != len(records) or set(start) != roster("test"):
+        raise ValueError("Incomplete v2 reference")
+    original = frozen(False)
+    if any(
+        x["original_sha256"] != original[x["suite"], x["task"], x["episode"]]
+        for x in records
+    ):
+        raise ValueError("Unpaired v1 start")
+    return start
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("runs", type=Path, nargs="+")
     p.add_argument("--panel", choices=["test", "diagnostic"], default="test")
+    p.add_argument("--support-v2", action="store_true")
     args = p.parse_args()
     rows = [row for f in args.runs for row in read(f)]
     print(
         json.dumps(
-            summarize(rows, args.panel, references(read(REFERENCE))),
+            summarize(
+                rows,
+                args.panel,
+                frozen(args.support_v2),
+                protocol="libero-support-v2" if args.support_v2 else "libero-v1",
+            ),
             indent=2,
             allow_nan=False,
         )

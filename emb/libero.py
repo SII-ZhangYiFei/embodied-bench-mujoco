@@ -81,7 +81,14 @@ class Libero(Env):
         light_grasp=False,
         hardware_control=False,
         benchmark=False,
+        support_v2=False,
     ):
+        if support_v2 and not benchmark:
+            raise ValueError("support_v2 requires benchmark=True")
+        if support_v2 and (contact_guard or light_grasp):
+            raise ValueError("support_v2 cannot stack contact controllers")
+        self.support_v2 = support_v2
+        strict_clearance = strict_clearance or support_v2
         self.benchmark = benchmark
         contact_guard = contact_guard or light_grasp
         if appearance not in ("hardware", "legacy"):
@@ -184,6 +191,9 @@ class Libero(Env):
             self.compliance = compliance.configure(self.model)
         if self.control == "reference":
             configure_panda(self.model)
+        if support_v2:
+            self._base_ref = self.model.geom_solref.copy()
+            self._base_imp = self.model.geom_solimp.copy()
         self._guard = None
         self.contact_report = {}
         if contact_guard:
@@ -210,6 +220,9 @@ class Libero(Env):
             raise IndexError(episode)
         self.steps = 0
         self.episode = episode
+        if self.support_v2:
+            self.model.geom_solref[:] = self._base_ref
+            self.model.geom_solimp[:] = self._base_imp
         if self._guard is not None:
             self.contact_report = {}
             self._guard.restore(self.model)
@@ -280,6 +293,10 @@ class Libero(Env):
             obs, self.clearance = project(self, obs)
         if self.strict_clearance:
             obs = check_clearance(self, previous_goals, previous_missing, boxes, obs)
+            if self.support_v2:
+                from .libero_seat import configure_floor
+
+                configure_floor(self)
             self._clearance_ready = True
         if self._guard is not None:
             self._guard.apply(self)
