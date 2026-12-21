@@ -1,0 +1,1790 @@
+{
+  "positive": [
+    {
+      "physics": "baseline",
+      "hardware": false,
+      "task": "stack_blocks",
+      "episode": 0,
+      "steps": 466,
+      "action_sha256": "a5ebb6fd132690dee25643edf906c8345e9984ef156d3e5bf98870831d961073",
+      "command_count": 461,
+      "max_hold": 25,
+      "legacy_first": 442,
+      "success": true,
+      "support_frames": 25,
+      "integration_contacts": {
+        "samples": 18640,
+        "dt_s": 0.001,
+        "entry_contact": {
+          "depth_mm": 0.05249990917513631,
+          "pair": [
+            "body/0/world",
+            "body/19/block_0"
+          ]
+        },
+        "phase_peaks": {
+          "first_substep": {
+            "point_normal_N": {
+              "value": 0.7530559144967541,
+              "pair": [
+                "body/0/world",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            },
+            "depth_mm": {
+              "value": 0.05249990917513631,
+              "pair": [
+                "body/0/world",
+                "body/19/block_0"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            },
+            "pair_resultant_N": {
+              "value": 1.7444459392464917,
+              "pair": [
+                "body/0/world",
+                "body/21/block_2"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            }
+          },
+          "later_substeps": {
+            "point_normal_N": {
+              "value": 5.18292914623322,
+              "pair": [
+                "body/18/right_link8",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "robot",
+                "other"
+              ],
+              "sample": 5654
+            },
+            "depth_mm": {
+              "value": 1.727588120259031,
+              "pair": [
+                "body/20/block_1",
+                "body/21/block_2"
+              ],
+              "roles": [
+                "other",
+                "other"
+              ],
+              "sample": 14875
+            },
+            "pair_resultant_N": {
+              "value": 18.41229835751659,
+              "pair": [
+                "body/18/right_link8",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "robot",
+                "other"
+              ],
+              "sample": 5452
+            }
+          }
+        },
+        "peaks": {
+          "point_normal_N": {
+            "value": 5.18292914623322,
+            "pair": [
+              "body/18/right_link8",
+              "body/20/block_1"
+            ],
+            "sample": 5654,
+            "step_end_s": 5.654
+          },
+          "depth_mm": {
+            "value": 1.727588120259031,
+            "pair": [
+              "body/20/block_1",
+              "body/21/block_2"
+            ],
+            "sample": 14875,
+            "step_end_s": 14.875
+          },
+          "pair_resultant_N": {
+            "value": 18.41229835751659,
+            "pair": [
+              "body/18/right_link8",
+              "body/20/block_1"
+            ],
+            "sample": 5452,
+            "step_end_s": 5.452
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "physics": "baseline",
+      "hardware": true,
+      "task": "stack_blocks",
+      "episode": 0,
+      "steps": 466,
+      "action_sha256": "a5ebb6fd132690dee25643edf906c8345e9984ef156d3e5bf98870831d961073",
+      "command_count": 461,
+      "max_hold": 25,
+      "legacy_first": 442,
+      "success": true,
+      "support_frames": 25,
+      "integration_contacts": {
+        "samples": 18640,
+        "dt_s": 0.001,
+        "entry_contact": {
+          "depth_mm": 0.05249990917513631,
+          "pair": [
+            "body/0/world",
+            "body/19/block_0"
+          ]
+        },
+        "phase_peaks": {
+          "first_substep": {
+            "point_normal_N": {
+              "value": 0.7530559144967541,
+              "pair": [
+                "body/0/world",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            },
+            "depth_mm": {
+              "value": 0.05249990917513631,
+              "pair": [
+                "body/0/world",
+                "body/19/block_0"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            },
+            "pair_resultant_N": {
+              "value": 1.7444459392464917,
+              "pair": [
+                "body/0/world",
+                "body/21/block_2"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            }
+          },
+          "later_substeps": {
+            "point_normal_N": {
+              "value": 10.925553777060804,
+              "pair": [
+                "body/17/right_link7",
+                "body/21/block_2"
+              ],
+              "roles": [
+                "robot",
+                "other"
+              ],
+              "sample": 14758
+            },
+            "depth_mm": {
+              "value": 0.8452384236341328,
+              "pair": [
+                "body/17/right_link7",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "robot",
+                "other"
+              ],
+              "sample": 7558
+            },
+            "pair_resultant_N": {
+              "value": 43.075635219277544,
+              "pair": [
+                "body/18/right_link8",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "robot",
+                "other"
+              ],
+              "sample": 6350
+            }
+          }
+        },
+        "peaks": {
+          "point_normal_N": {
+            "value": 10.925553777060804,
+            "pair": [
+              "body/17/right_link7",
+              "body/21/block_2"
+            ],
+            "sample": 14758,
+            "step_end_s": 14.758000000000001
+          },
+          "depth_mm": {
+            "value": 0.8452384236341328,
+            "pair": [
+              "body/17/right_link7",
+              "body/20/block_1"
+            ],
+            "sample": 7558,
+            "step_end_s": 7.558
+          },
+          "pair_resultant_N": {
+            "value": 43.075635219277544,
+            "pair": [
+              "body/18/right_link8",
+              "body/20/block_1"
+            ],
+            "sample": 6350,
+            "step_end_s": 6.3500000000000005
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "physics": "reference",
+      "hardware": false,
+      "task": "stack_blocks",
+      "episode": 0,
+      "steps": 467,
+      "action_sha256": "a5ebb6fd132690dee25643edf906c8345e9984ef156d3e5bf98870831d961073",
+      "command_count": 461,
+      "max_hold": 25,
+      "legacy_first": 443,
+      "success": true,
+      "support_frames": 25,
+      "integration_contacts": {
+        "samples": 18680,
+        "dt_s": 0.001,
+        "entry_contact": {
+          "depth_mm": 0.05249990917513631,
+          "pair": [
+            "body/0/world",
+            "body/19/block_0"
+          ]
+        },
+        "phase_peaks": {
+          "first_substep": {
+            "point_normal_N": {
+              "value": 0.08196646022169371,
+              "pair": [
+                "body/0/world",
+                "body/19/block_0"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            },
+            "depth_mm": {
+              "value": 0.05249990917513631,
+              "pair": [
+                "body/0/world",
+                "body/19/block_0"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            },
+            "pair_resultant_N": {
+              "value": 0.17056070731582962,
+              "pair": [
+                "body/0/world",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            }
+          },
+          "later_substeps": {
+            "point_normal_N": {
+              "value": 4.29488199121296,
+              "pair": [
+                "body/18/right_link8",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "robot",
+                "other"
+              ],
+              "sample": 4020
+            },
+            "depth_mm": {
+              "value": 1.5858598622137898,
+              "pair": [
+                "body/19/block_0",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "other",
+                "other"
+              ],
+              "sample": 7636
+            },
+            "pair_resultant_N": {
+              "value": 17.154230110954416,
+              "pair": [
+                "body/18/right_link8",
+                "body/21/block_2"
+              ],
+              "roles": [
+                "robot",
+                "other"
+              ],
+              "sample": 11255
+            }
+          }
+        },
+        "peaks": {
+          "point_normal_N": {
+            "value": 4.29488199121296,
+            "pair": [
+              "body/18/right_link8",
+              "body/20/block_1"
+            ],
+            "sample": 4020,
+            "step_end_s": 4.0200000000000005
+          },
+          "depth_mm": {
+            "value": 1.5858598622137898,
+            "pair": [
+              "body/19/block_0",
+              "body/20/block_1"
+            ],
+            "sample": 7636,
+            "step_end_s": 7.636
+          },
+          "pair_resultant_N": {
+            "value": 17.154230110954416,
+            "pair": [
+              "body/18/right_link8",
+              "body/21/block_2"
+            ],
+            "sample": 11255,
+            "step_end_s": 11.255
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    },
+    {
+      "physics": "reference",
+      "hardware": true,
+      "task": "stack_blocks",
+      "episode": 0,
+      "steps": 466,
+      "action_sha256": "a5ebb6fd132690dee25643edf906c8345e9984ef156d3e5bf98870831d961073",
+      "command_count": 461,
+      "max_hold": 25,
+      "legacy_first": 442,
+      "success": true,
+      "support_frames": 25,
+      "integration_contacts": {
+        "samples": 18640,
+        "dt_s": 0.001,
+        "entry_contact": {
+          "depth_mm": 0.05249990917513631,
+          "pair": [
+            "body/0/world",
+            "body/19/block_0"
+          ]
+        },
+        "phase_peaks": {
+          "first_substep": {
+            "point_normal_N": {
+              "value": 0.08196646022169371,
+              "pair": [
+                "body/0/world",
+                "body/19/block_0"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            },
+            "depth_mm": {
+              "value": 0.05249990917513631,
+              "pair": [
+                "body/0/world",
+                "body/19/block_0"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            },
+            "pair_resultant_N": {
+              "value": 0.17056070731582962,
+              "pair": [
+                "body/0/world",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "support",
+                "other"
+              ],
+              "sample": 1
+            }
+          },
+          "later_substeps": {
+            "point_normal_N": {
+              "value": 10.757751443771976,
+              "pair": [
+                "body/18/right_link8",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "robot",
+                "other"
+              ],
+              "sample": 6301
+            },
+            "depth_mm": {
+              "value": 2.1853749565817733,
+              "pair": [
+                "body/18/right_link8",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "robot",
+                "other"
+              ],
+              "sample": 6304
+            },
+            "pair_resultant_N": {
+              "value": 43.000238033270705,
+              "pair": [
+                "body/18/right_link8",
+                "body/20/block_1"
+              ],
+              "roles": [
+                "robot",
+                "other"
+              ],
+              "sample": 6301
+            }
+          }
+        },
+        "peaks": {
+          "point_normal_N": {
+            "value": 10.757751443771976,
+            "pair": [
+              "body/18/right_link8",
+              "body/20/block_1"
+            ],
+            "sample": 6301,
+            "step_end_s": 6.301
+          },
+          "depth_mm": {
+            "value": 2.1853749565817733,
+            "pair": [
+              "body/18/right_link8",
+              "body/20/block_1"
+            ],
+            "sample": 6304,
+            "step_end_s": 6.304
+          },
+          "pair_resultant_N": {
+            "value": 43.000238033270705,
+            "pair": [
+              "body/18/right_link8",
+              "body/20/block_1"
+            ],
+            "sample": 6301,
+            "step_end_s": 6.301
+          }
+        },
+        "thresholds": {
+          "point_normal_N": 500,
+          "pair_resultant_N": 500,
+          "depth_mm": 5
+        },
+        "samples_above": {
+          "point_normal_N": 0,
+          "pair_resultant_N": 0,
+          "depth_mm": 0
+        }
+      }
+    }
+  ],
+  "neutral": [
+    {
+      "task": "pour_by_language",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "27da127f481cb15c9aec6ccf2817952283a87d4ec5e0b9023dae3e048672b26b"
+    },
+    {
+      "task": "pour_by_language",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d6cb9cd082a94af07ed7164f68b03fe5fce3163714752a0702d9fa12da297697"
+    },
+    {
+      "task": "pour_liquid_into_cup",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "eadbce643f4950090c9236532c83fe64897911ce8cb8af2dd1fbe4fa8972e247"
+    },
+    {
+      "task": "pour_liquid_into_cup",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a215a50f5fa1f548347c645b9bc27bd6e3735de9ff72fb60f70c09a7ce84f458"
+    },
+    {
+      "task": "pour_liquid_into_cup_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "9e6f665a8e87e16c31cb21b94727da4aabaefea07b160f65bc294642065cf0f4"
+    },
+    {
+      "task": "pour_liquid_into_cup_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "68bd67ef03c263231e5f4e36e2b13a04a6542c57c39b516303ad7efd7849051e"
+    },
+    {
+      "task": "imitate_sorting_sequence",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d014695fea481e79a8727ff2555a9749e5ba04cdfc9f9d2455390035e0340aa4"
+    },
+    {
+      "task": "imitate_sorting_sequence",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "80936b614193cdd8d7aacc746dbd426e6e5022b35fc96409a4320eeffb3ab4eb"
+    },
+    {
+      "task": "play_tic_tac_toe",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "2131ba63e1cbe7446dacb57466fde295580f3bb1a4cb6e71b992b89c262ec029"
+    },
+    {
+      "task": "play_tic_tac_toe",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "6d03070d5578b1092a9d2a6bfa827ed708bf984be5e81d264b762176fbaf4772"
+    },
+    {
+      "task": "make_kong",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d156f2d41c9631564a1a26a7dd14718db14ac4f9c08b0a270070029854c22f15"
+    },
+    {
+      "task": "make_kong",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "dff19a69f2ac6d34f96a0fe82227208e0d4c016d07c4eaf8cda28011fed452e6"
+    },
+    {
+      "task": "fold_clothes",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d722139b4fb91817f27b28137be40a2142f91e9374869b6398b0f0576b6e35a6"
+    },
+    {
+      "task": "fold_clothes",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "133cb2ad524ea0d88eb47cfd9f727c32c303cd67f6068ccc51d50f6f61a7f02b"
+    },
+    {
+      "task": "fold_clothes_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a60b140fe8e5400207752d8118c9c7b63b4888dfb5aa054bfb41266896eefbf9"
+    },
+    {
+      "task": "fold_clothes_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "c1d8643868d6e14cb1de0de90d11eefd4ff901ec6209dd81b4f648ae1e5b92ce"
+    },
+    {
+      "task": "match_and_pick_from_conveyor",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "51345d7e1ee4106cedd07dc6d1917923f193bb1fb602152ea13b562e4c841ebe"
+    },
+    {
+      "task": "match_and_pick_from_conveyor",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "ebc193929cdd71539b97e337c30a7d8c4fe083f7a49722eb89f20642668a359f"
+    },
+    {
+      "task": "pick_from_conveyor_by_image",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "989f395af97185a9b46d5fa79ced4cc69ac5250136f8036fd3b9d7dc7b520578"
+    },
+    {
+      "task": "pick_from_conveyor_by_image",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "7afa3ee24cb760b53f6a46b9ce32ff6b811c5130f84de1e409645d019deca269"
+    },
+    {
+      "task": "fasten_screws",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "99ac7c1aabd0a40792b83feb50871071158a5bf7d341a909131b7c5b0d6c9862"
+    },
+    {
+      "task": "fasten_screws",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "038477ab893abc22d8a66b89628b4abb77c121a17c59b5e80938723c28ee4dcc"
+    },
+    {
+      "task": "store_laptop_and_headphones",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "6f99edcd503ecd7c646dd02724257be382a44f3c5970d16d78635bca509ec8c8"
+    },
+    {
+      "task": "store_laptop_and_headphones",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "1a13bfc9ff75458d152d9e54ec96efda4241052eec0362e532416a80d97e3411"
+    },
+    {
+      "task": "store_laptop_and_headphones_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "7b328064768a069eb6a9051484e81efc77a36a5cb6789813ffee4dc913623c05"
+    },
+    {
+      "task": "store_laptop_and_headphones_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d7f1ce1d00db6132815e04e988f46cd135c2532037e4e5dc4fafb2f023353302"
+    },
+    {
+      "task": "make_toast",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "bd4b46044febe8326c0c1badb23321199fbbab6440a806c43c54d2f183d4f3a5"
+    },
+    {
+      "task": "make_toast",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d41c7f3a00bdc0c6e1865987677c8d70459da273e2c85007fe57afc9e36c353e"
+    },
+    {
+      "task": "make_toast_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "8ee0cd932a71b5f3ab7de6dbdaf4041277e64cf941faa73c76728943cb89642e"
+    },
+    {
+      "task": "make_toast_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "280ac86fc04751ff6b13ba1c2ab4384f8302478891a847e9db513a8b3c17892f"
+    },
+    {
+      "task": "organize_table",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "dae45d10eb9ff1c4603df1f227871e48ddd839d1648b062721737ffb18541c3c"
+    },
+    {
+      "task": "organize_table",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "db67d5b4619bd8ce98deb48831484665ba8abc4cb2e1209eebec73bc5ee5ab3f"
+    },
+    {
+      "task": "fill_egg_holder",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "af38fa70fa770d80c4a32898a164dc40eb135fff52654b2d8912215a03375ae8"
+    },
+    {
+      "task": "fill_egg_holder",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "1537e25b7b334d448cd2631ab17e321cf3c52d95e784624bddbaa439553e2a92"
+    },
+    {
+      "task": "pack_objects_into_box",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "8a1feb47ed4fa788a18c49938c57ea4dae164fad443aa2dfecd333add11a124b"
+    },
+    {
+      "task": "pack_objects_into_box",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "e359ca8df545518cbfe35ecf1180d528bdd56076bd46767b8bee91c79d04cf73"
+    },
+    {
+      "task": "pack_objects_into_box_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "74284ba314e167ce7d352bb32d1b8d60cb2fab79bc66d106534f43c60a7db558"
+    },
+    {
+      "task": "pack_objects_into_box_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a040149fa0f24e2e4f55fe24dc15fc308a8a875862e1ad25921989ce7034d558"
+    },
+    {
+      "task": "swap_blocks",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "f127535ab55dd8e7dfc888ddde9b19a167aad62d01f814cb364f3122ebc99335"
+    },
+    {
+      "task": "swap_blocks",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "2c73c716729eed3f5d7698825b00b7de420cc7c562e4846e85f4cf6e61dfad84"
+    },
+    {
+      "task": "press_by_number",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "6b2c27ca7c13e1f8794989cdab69377c6f6251f227af87abc497353d4daca349"
+    },
+    {
+      "task": "press_by_number",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "4e4fa09ae67e02a06cfdc5a19241ae7b4e4f628a166bb552590d3d5a3989cb37"
+    },
+    {
+      "task": "store_tools_in_toolbox",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "4548fca4613e1d61b65393fcf610d9ccf87bcebe6df9eb6ad0a4f46070f21398"
+    },
+    {
+      "task": "store_tools_in_toolbox",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "0ddc9b26816deb3ccb9eebf8b62c19264e6f41050b9a65d067e3a5750cd2a69a"
+    },
+    {
+      "task": "play_Xylophone",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "f350b8a06b8406eca729f8a3754b375cbe4c60097e2fd786b16f3ae7f9822bd3"
+    },
+    {
+      "task": "play_Xylophone",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "c74ebc0b23986b445df8cee83cc9bb4883840703a2fa4c8a2b1965bcf5083c34"
+    },
+    {
+      "task": "plug_in_charger",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "e07eb90a9bd50c48be204ca540876f580234332d55296e214699f81c51c37067"
+    },
+    {
+      "task": "plug_in_charger",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a26729729f37e44ae6373c77509f2d74f7a9b50e7240b6f762ccc3cf713de78f"
+    },
+    {
+      "task": "hang_mugs",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "41f8c93ceaaa029978b3c0387d80abdde053a28c2c8af07c61c93804feeccec8"
+    },
+    {
+      "task": "hang_mugs",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "7f22668ed0023c5913ad8f17ff093a03364814c4a886d10d721af86e16c53ced"
+    },
+    {
+      "task": "hang_mugs_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "75d4b38453cec96354191124d9c6276999cc36860792d87f0b4fa2dfcacdec62"
+    },
+    {
+      "task": "hang_mugs_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a20fc6bbfd145ca1c297a4efa4eb0531ed742ee37243afc7824eec71d639a500"
+    },
+    {
+      "task": "sweep_blocks",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "0f306032a89bfd34e3b90a0d4138a0c3ee5b795c93a9ce98dc630b4d9f28407e"
+    },
+    {
+      "task": "sweep_blocks",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a0ec588c8f45fb1c9c9c4b78b885ef6fe066bf18fc5a2a99c16ed17c7ec00ff4"
+    },
+    {
+      "task": "sweep_blocks_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "72a2f27d8e17e5bac2e6eed23d9cb5483967867763802c1aaf5fc1ecd0f1252d"
+    },
+    {
+      "task": "sweep_blocks_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "71b525e31a53f9706e617404137660ed9c721fb74cbf118de57cf0adc76a5763"
+    },
+    {
+      "task": "general_pickup",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "306e19f0f6eb90fb24cc5bc431661e0f988d9ef5c00acc8e6f998909f9cf41b4"
+    },
+    {
+      "task": "general_pickup",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a91e7c77049426f653bc0a98fd3efcb15668d9e57839133730a01d6011ff6cc1"
+    },
+    {
+      "task": "classify_objects",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "56dc0a2db9e694e9444cfb9d0c0b2f7420518ccf5f2e75f63c6853824f40fbd9"
+    },
+    {
+      "task": "classify_objects",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "dd5cda8ce52530f191caa509f811d50b3d0e463023beb4a204aa686a5477b204"
+    },
+    {
+      "task": "classify_objects_by_language",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a0736b8d21747d3f8d4cfe1f16938558f3209ee0001033aeabd4919344008e90"
+    },
+    {
+      "task": "classify_objects_by_language",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "06ed988fd0f2fa2c9b12c6796de57c3e2889c40e9569a854f19c17654240e7a9"
+    },
+    {
+      "task": "solve_equation",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "b5d032162119565bafedb56fdc77ac69f9d5219fc364263abca607cfc923d4f1"
+    },
+    {
+      "task": "solve_equation",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "39a38a0cc2ebe26b3ccf54001fb70fbddee064d30e5d486cbef907fdf17b5ede"
+    },
+    {
+      "task": "build_tower",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "e886e7d2aa9434812690a033c249d55ac629eac962d3be3e700cc7435e606669"
+    },
+    {
+      "task": "build_tower",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "1ac3cd42d0f7fd455d63880d2f2b835950d971815f3aa7f278e1231eafafacfb"
+    },
+    {
+      "task": "play_stacking_toy",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d86cdc25b9170f096c4dec5f8ea5a2e576a348d1f4acd9f3e71eb59c20fba439"
+    },
+    {
+      "task": "play_stacking_toy",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "8e0ab60c559379e2542908841265768835582a874c24c3626a330b1aa5c3bbce"
+    },
+    {
+      "task": "sort_nesting_dolls_by_size",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "8feacada14586a4d7b56783aca6088c300473cbc2bfd47ddf184c7c276bad0c4"
+    },
+    {
+      "task": "sort_nesting_dolls_by_size",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "e03c971400e39735983269f2026595354421d2dd8a26af772869e85f6539c5d3"
+    },
+    {
+      "task": "sort_nesting_dolls_by_size_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "4c0674757581915dcd175dafb8357f6ae477c04ae19cb5f341010210cd685491"
+    },
+    {
+      "task": "sort_nesting_dolls_by_size_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a65d691592d03f1b7defd9f8c992bc5ca3eb2c9d563f48974a465f96e2369d12"
+    },
+    {
+      "task": "pour_balls_into_vase",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "774a56f5bfa283df710602ac5de99dc5530c7240a887295c1a04805a5c33ea8f"
+    },
+    {
+      "task": "pour_balls_into_vase",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d9438f56082115b77992b3ddf6cd47db532370642a44b7704474b2784532fdea"
+    },
+    {
+      "task": "insert_key",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d98040a84db7b57df42aec78cbd8480cbda610867132eb22b2a71ad7668386ba"
+    },
+    {
+      "task": "insert_key",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "c70613a28602346079384bdc9a5bc458aae5336cb188880fcb748e0617148c3a"
+    },
+    {
+      "task": "insert_tubes",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "6d9483272dc47e92724dd885dcae5fb07f917ea99bcf36b0cdb4e286cb60292c"
+    },
+    {
+      "task": "insert_tubes",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a625ffaf9d6686cdabbdf8a6bfa97bf1948063eef8e6c668989e11ae2380e380"
+    },
+    {
+      "task": "fill_pen_holder",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "7d2e55bee808671a2be00e8f9e42c3f1a58b2cb0e0b43f3783f1f69a43202a58"
+    },
+    {
+      "task": "fill_pen_holder",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "0b106df65643c7183e69fdf255e5f81a1eb84f4d023dab83a48d3c90546531f1"
+    },
+    {
+      "task": "deposit_coin",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "86a7151712c6057a9e962d468e4866392efd6db2e4efc168e3e91ba653d51988"
+    },
+    {
+      "task": "deposit_coin",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "01fe21b5f8fae462f53c13a1d50796237e9faba6991cb08928edbcfeaf29e7df"
+    },
+    {
+      "task": "cover_blocks",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "e8d315067e6966327ed1e592ef1fd3100b4e9a5dab8bea2be7e6d5f559e39290"
+    },
+    {
+      "task": "cover_blocks",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "c3034cd1c95e837874e62ca38eb01c3437dded1298ef20faca0c8e99521945ea"
+    },
+    {
+      "task": "align_blocks",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "14f0f8b181ea3747e60ee6f88c27350b3d50780fbcf8c50b0fa7c4c6c1267a6b"
+    },
+    {
+      "task": "align_blocks",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "bdd9e77b6f4267d09871aac2b5c7381d4e7d593e88a6a7ed02121dfa59736239"
+    },
+    {
+      "task": "stack_bowls",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "2778580cfacf7bb944ab0bd89e1b878b1ca193886a7ae9d21e70cfd39bfbdbb3"
+    },
+    {
+      "task": "stack_bowls",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a76b82f3c6185c9bdc4374348826dc48e2c6e2d1a203c3454b7bc029f7d10ce3"
+    },
+    {
+      "task": "stack_bowls_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "899cc4fcf9572cce38a589b98a942aa46813327537e7ce60fa6407d5402221db"
+    },
+    {
+      "task": "stack_bowls_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "0b4d3f9e80ce475c5be5240017cbd97ed42aa45a55d669d5cd6041b3380e4616"
+    },
+    {
+      "task": "put_bottles_into_dustbin",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "7243b69aaf81c92874c1892c4bffbb04051ef9e241ccf1d2d9049d97e0fcedd7"
+    },
+    {
+      "task": "put_bottles_into_dustbin",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d42b4c1619b711a3edf6acf77f6fbf9ebeff7010cf70ace669e5b047d2a43801"
+    },
+    {
+      "task": "arrange_largest_number",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "59558498a6fecc5e4769f8c903f2469b07c44b03e95da9473d8447533c24d635"
+    },
+    {
+      "task": "arrange_largest_number",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "e0257d8776f49544e80f9729300bb0f3cb8d4d51bf85a0499a6aa623e5a16419"
+    },
+    {
+      "task": "arrange_largest_number_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "e94bc096595f23c1df59ef25c2f0175f5a74ca88a7de49bb87b05f7c216f7543"
+    },
+    {
+      "task": "arrange_largest_number_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "95bc4b8f9d822dc64898bb5269fb302db39c359045674470a5c05c94d301c57d"
+    },
+    {
+      "task": "stack_blocks",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "3e874d1584829615ef8a96341ea80d00b6dddb6985a67f45ead9bd160de5e71b"
+    },
+    {
+      "task": "stack_blocks",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d75ee053adcf718e2c966a0ab323f2382f0363af625621b3b7cf0637eeb5b3ce"
+    },
+    {
+      "task": "stack_blocks_by_language",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "b88104845e04c86ef1cc1ee452c674d866ac3a750b7ddceabb6c96959e74d8c2"
+    },
+    {
+      "task": "stack_blocks_by_language",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "e60364a8adfc50314bb59fb6ae05ff4bc2fa704a29fc0c7a0db08403f6c9b1c5"
+    },
+    {
+      "task": "push_T",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "dce50c9f9470fbcaa278e596faf2a9105e0a0a0f757c64da99f32f2cecfa9de9"
+    },
+    {
+      "task": "push_T",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "4e3ccc743425141abcb69079c9ddb058aa524812cd956f3997b0986327fa52f1"
+    },
+    {
+      "task": "swap_T",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "e9f5d2b09020102d1d51a7829bec44aaa44a1c5d9290be4062eb27f6552d1aee"
+    },
+    {
+      "task": "swap_T",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "0049ed5d1a00f4756c6fb529294607a7a0b191aa453784caf4c8af847c314245"
+    },
+    {
+      "task": "stack_blocks_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "033c641741c1da9ed218e12666a6357b6e13a808685f843738984ec828f1d84c"
+    },
+    {
+      "task": "stack_blocks_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "faa1c1360f43f3042cb2f864f7afa3e61416b15a028473660d3b5cbd429a7d61"
+    },
+    {
+      "task": "push_T_random",
+      "hardware": false,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "2dc61891360d580a8e9851ef659931ba4a640d585ac0b3262ce51d17af5fa5a4"
+    },
+    {
+      "task": "push_T_random",
+      "hardware": true,
+      "benchmark": false,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "daf2fd4a754aff46d5f776dc6bd76b6cd0c2dfb4adacff8c05e6012f7c1a5e64"
+    },
+    {
+      "task": "stack_blocks",
+      "hardware": false,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "3e874d1584829615ef8a96341ea80d00b6dddb6985a67f45ead9bd160de5e71b"
+    },
+    {
+      "task": "stack_blocks",
+      "hardware": true,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d75ee053adcf718e2c966a0ab323f2382f0363af625621b3b7cf0637eeb5b3ce"
+    },
+    {
+      "task": "stack_blocks_by_language",
+      "hardware": false,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "b88104845e04c86ef1cc1ee452c674d866ac3a750b7ddceabb6c96959e74d8c2"
+    },
+    {
+      "task": "stack_blocks_by_language",
+      "hardware": true,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "e60364a8adfc50314bb59fb6ae05ff4bc2fa704a29fc0c7a0db08403f6c9b1c5"
+    },
+    {
+      "task": "stack_blocks_random",
+      "hardware": false,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "033c641741c1da9ed218e12666a6357b6e13a808685f843738984ec828f1d84c"
+    },
+    {
+      "task": "stack_blocks_random",
+      "hardware": true,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "faa1c1360f43f3042cb2f864f7afa3e61416b15a028473660d3b5cbd429a7d61"
+    },
+    {
+      "task": "push_T",
+      "hardware": false,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "dce50c9f9470fbcaa278e596faf2a9105e0a0a0f757c64da99f32f2cecfa9de9"
+    },
+    {
+      "task": "push_T",
+      "hardware": true,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "4e3ccc743425141abcb69079c9ddb058aa524812cd956f3997b0986327fa52f1"
+    },
+    {
+      "task": "push_T_random",
+      "hardware": false,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "2dc61891360d580a8e9851ef659931ba4a640d585ac0b3262ce51d17af5fa5a4"
+    },
+    {
+      "task": "push_T_random",
+      "hardware": true,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "daf2fd4a754aff46d5f776dc6bd76b6cd0c2dfb4adacff8c05e6012f7c1a5e64"
+    },
+    {
+      "task": "fold_clothes",
+      "hardware": false,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "d722139b4fb91817f27b28137be40a2142f91e9374869b6398b0f0576b6e35a6"
+    },
+    {
+      "task": "fold_clothes",
+      "hardware": true,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "133cb2ad524ea0d88eb47cfd9f727c32c303cd67f6068ccc51d50f6f61a7f02b"
+    },
+    {
+      "task": "fold_clothes_random",
+      "hardware": false,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "a60b140fe8e5400207752d8118c9c7b63b4888dfb5aa054bfb41266896eefbf9"
+    },
+    {
+      "task": "fold_clothes_random",
+      "hardware": true,
+      "benchmark": true,
+      "repeat_equal": true,
+      "first": null,
+      "score": 0.0,
+      "warnings": 0,
+      "qpos_sha256": "c1d8643868d6e14cb1de0de90d11eefd4ff901ec6209dd81b4f648ae1e5b92ce"
+    }
+  ]
+}

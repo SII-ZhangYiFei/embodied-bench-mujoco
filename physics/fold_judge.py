@@ -274,6 +274,23 @@ class Adapter:
             }
         return cols
 
+    def advance(self, frame, *, last=False):
+        """Exactly one reward transition per control frame, for live and offline use."""
+        self.update()
+        state = self.step()
+        stop = "trace_end"
+        if state["reward"] > 1 - 1e-3:
+            stop = "success"
+        elif state["veto"]:
+            stop = "veto"
+        elif frame >= 500:
+            stop = "step_limit"
+        if stop != "trace_end" or last:
+            state = dict(state)
+            state["reward"] = self.reward_manager.get_reward(final_check=True)[0]
+            state["score"] = self.reward_manager.get_score()[0]
+        return state, stop
+
     def step(self):
         rm = self.reward_manager
         rm.step()
@@ -319,7 +336,7 @@ def trace_layout(tr):
     return task, episode
 
 
-def evaluate(trace):
+def evaluate(trace, *, on_frame=None):
     with np.load(trace, allow_pickle=False) as data:
         variant = str(data["cloth"]) if "cloth" in data else "flex"
         task, episode = trace_layout(data)
@@ -360,19 +377,14 @@ def evaluate(trace):
             d.time = float(t)
             mj.mj_kinematics(m, d)
             mj.mj_flex(m, d)
-            adapter.update()
-            state = adapter.step()
+            state, stop = adapter.advance(i + 1, last=i + 1 == len(times))
+            if on_frame is not None:
+                on_frame(i + 1, state.copy(), stop)
             rising = [
                 k
                 for k in ("open", "gate", "left_home", "right_home")
                 if state[k] and not prev.get(k)
             ]
-            if state["reward"] > 1 - 1e-3:
-                stop = "success"
-            elif state["veto"]:
-                stop = "veto"
-            elif i + 1 >= 500:
-                stop = "step_limit"
             if rising or stop != "trace_end" or i + 1 == len(times):
                 events.append(
                     dict(
@@ -386,8 +398,7 @@ def evaluate(trace):
             if stop != "trace_end":
                 break
             prev = state
-        rm = adapter.reward_manager
-        reward = rm.get_reward(final_check=True)[0]
+        reward = state["reward"]
         return {
             "task": e.task,
             "episode": episode,
@@ -404,7 +415,7 @@ def evaluate(trace):
             "stop": stop,
             "success": reward > 1 - 1e-3,
             "reward": reward,
-            "score": rm.get_score()[0],
+            "score": state["score"],
             "local_folded": bool(cloth.folded(e)),
             "events": events,
         }

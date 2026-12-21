@@ -17,6 +17,8 @@
 | Meta-World 3.1.2 | [发行包](https://pypi.org/project/metaworld/3.1.2/) 的 [MIT 声明](LICENSE-MetaWorld) | 本地隔离安装。使用上游策略、模型与奖励，分发本项目的参数修正实现 |
 | Gymnasium-Robotics 1.4.2 | [代码 MIT](LICENSE-GymnasiumRobotics)，[模型另有说明](LICENSE-GymnasiumAssets)，包含 Fetch、Shadow 和 Vikash Kumar 的来源与许可 | 上游模型与纹理在依赖中加载，不把包级 MIT 推定为全部机器人模型的许可 |
 
+[闭环评测](physics/protocol/policy.md)只分发本项目的通信与推理示例、测量结果和哈希。SmolVLA、分词器、LeRobot 运行环境、训练数据和示教动作不随包分发。模型和数据的使用分别遵循其来源条款。
+
 ## BEHAVIOR 的边界
 
 [固定版本的数据协议](https://github.com/StanfordVL/BEHAVIOR-1K/blob/26f2c7ef7b9cf96bd0414f81e1e751e493762779/OmniGibson/omnigibson/utils/asset_utils.py#L478-L489)对 BEHAVIOR Data Bundle 限定了非商业学术研究、OmniGibson 内使用及再分发。未将该授权延伸到 MuJoCo。挑战赛任务实例目录单独检查，工作站副本 README 中未找到明确的再分发授权，不能因此推定它与 Data Bundle 适用同一协议。两类数据、旧元数据实验和派生展示一并排除。

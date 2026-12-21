@@ -17,6 +17,9 @@ def names():
 
 
 class Control(Env):
+    # dm_control may call mj_step1 after solving. Only read forces at the
+    # integration boundary, while the contact indices still match the solve.
+    stale_contact_forces = True
     hide_collision = False
     control = physics = "baseline"
     cameras = ("agentview",)

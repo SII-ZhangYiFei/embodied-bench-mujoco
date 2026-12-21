@@ -13,9 +13,7 @@ def deepest(e):
         return {}
     i = int(ids[np.argmin(d.contact.dist[ids])])
     c = d.contact[i]
-    f = np.zeros(6)
-    mj.mj_contactForce(m, d, i, f)
-    return {
+    result = {
         "step": e.steps,
         "bodies": [
             m.body(m.geom_bodyid[g]).name
@@ -24,9 +22,17 @@ def deepest(e):
             for g, i in zip(c.geom, c.flex, strict=True)
         ],
         "depth_mm": float(-1000 * c.dist),
-        "normal_N": float(f[0]),
-        "sliding": float(c.friction[0]),
     }
+    repaired_reset = e.steps == 0 and getattr(e, "physics", None) in (
+        "contact_repair",
+        "force_control",
+    )
+    if not repaired_reset and not getattr(e, "stale_contact_forces", False):
+        f = np.zeros(6)
+        mj.mj_contactForce(m, d, i, f)
+        result["normal_N"] = float(f[0])
+    result["sliding"] = float(c.friction[0])
+    return result
 
 
 def resolve_support(e, tolerance=0.005):

@@ -1,0 +1,122 @@
+[
+  {
+    "suite": "libero",
+    "base": "original",
+    "changed": "hardware",
+    "metric": "ever",
+    "pairs": 18,
+    "tasks": 6,
+    "gained": 0,
+    "lost": 4,
+    "task_macro_delta": -0.2222222222222222,
+    "paired_task_bootstrap_95": [
+      -0.3333333333333333,
+      -0.1111111111111111
+    ]
+  },
+  {
+    "suite": "libero",
+    "base": "original",
+    "changed": "hardware",
+    "metric": "screened_ever",
+    "pairs": 18,
+    "tasks": 6,
+    "gained": 0,
+    "lost": 2,
+    "task_macro_delta": -0.1111111111111111,
+    "paired_task_bootstrap_95": [
+      -0.2222222222222222,
+      0.0
+    ]
+  },
+  {
+    "suite": "mw",
+    "base": "original",
+    "changed": "hardware",
+    "metric": "ever",
+    "pairs": 200,
+    "tasks": 50,
+    "gained": 0,
+    "lost": 41,
+    "task_macro_delta": -0.205,
+    "paired_task_bootstrap_95": [
+      -0.3,
+      -0.115
+    ]
+  },
+  {
+    "suite": "mw",
+    "base": "original",
+    "changed": "hardware",
+    "metric": "screened_ever",
+    "pairs": 200,
+    "tasks": 50,
+    "gained": 97,
+    "lost": 2,
+    "task_macro_delta": 0.475,
+    "paired_task_bootstrap_95": [
+      0.345,
+      0.6
+    ]
+  },
+  {
+    "suite": "mw",
+    "base": "original",
+    "changed": "repaired",
+    "metric": "ever",
+    "pairs": 200,
+    "tasks": 50,
+    "gained": 1,
+    "lost": 41,
+    "task_macro_delta": -0.2,
+    "paired_task_bootstrap_95": [
+      -0.3,
+      -0.11
+    ]
+  },
+  {
+    "suite": "mw",
+    "base": "original",
+    "changed": "repaired",
+    "metric": "screened_ever",
+    "pairs": 200,
+    "tasks": 50,
+    "gained": 133,
+    "lost": 3,
+    "task_macro_delta": 0.65,
+    "paired_task_bootstrap_95": [
+      0.53,
+      0.765
+    ]
+  },
+  {
+    "suite": "mw",
+    "base": "hardware",
+    "changed": "repaired",
+    "metric": "ever",
+    "pairs": 200,
+    "tasks": 50,
+    "gained": 11,
+    "lost": 10,
+    "task_macro_delta": 0.005,
+    "paired_task_bootstrap_95": [
+      -0.075,
+      0.085
+    ]
+  },
+  {
+    "suite": "mw",
+    "base": "hardware",
+    "changed": "repaired",
+    "metric": "screened_ever",
+    "pairs": 200,
+    "tasks": 50,
+    "gained": 42,
+    "lost": 7,
+    "task_macro_delta": 0.175,
+    "paired_task_bootstrap_95": [
+      0.08,
+      0.285
+    ]
+  }
+]

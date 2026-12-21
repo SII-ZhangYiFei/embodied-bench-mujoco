@@ -6,7 +6,7 @@ import zipfile
 
 import numpy as np
 
-from . import compliance
+from . import compliance, libero_rng
 from .base import Env
 from .control import configure_panda, limit_osc, validate
 from .materials import apply
@@ -62,6 +62,7 @@ class Libero(Env):
     neutral = np.array([0.0, 0, 0, 0, 0, 0, -1])
     horizon = 1000
 
+    @libero_rng.isolate_constructor
     def __init__(
         self,
         suite,
@@ -79,7 +80,9 @@ class Libero(Env):
         contact_guard=False,
         light_grasp=False,
         hardware_control=False,
+        benchmark=False,
     ):
+        self.benchmark = benchmark
         contact_guard = contact_guard or light_grasp
         if appearance not in ("hardware", "legacy"):
             raise ValueError("Unknown Panda appearance")
@@ -166,7 +169,7 @@ class Libero(Env):
             from . import panda_appearance
 
             panda_appearance.apply(self.model)
-        if self.states is None:
+        if self.states is None or benchmark:
             # Site samplers inspect fixture poses via mj_step1 before writing
             # this episode's placements. Preserve fresh-constructor semantics.
             self._fixture_pos = self.model.body_pos.copy()
@@ -197,6 +200,7 @@ class Libero(Env):
                 f"init shape {self.states.shape} incompatible with {self.model.nq}, {self.model.nv}"
             )
 
+    @libero_rng.isolated
     def reset(self, episode=0):
         self.runtime_move_check = None
         self._clearance_ready = False
@@ -209,6 +213,13 @@ class Libero(Env):
         if self._guard is not None:
             self.contact_report = {}
             self._guard.restore(self.model)
+        if self.benchmark:
+            # Start from the same post-constructor RNG snapshot as the first
+            # reset. Published episodes supply qpos/qvel but omit fixtures.
+            # Generated Pro layouts still use the episode-specific seed below.
+            libero_rng.restore(self._reset_rng)
+            self.model.body_pos[:] = self._fixture_pos
+            self.model.body_quat[:] = self._fixture_quat
         if self.states is None:
             random.seed(self.seed + episode)
             np.random.seed(self.seed + episode)
@@ -282,6 +293,7 @@ class Libero(Env):
             install(self.model, self.data, self.env.robots[0])
         return obs
 
+    @libero_rng.isolated
     def render(self, camera="agentview", size=256, *, renderer="mujoco", samples=16):
         image = super().render(camera, size, renderer=renderer, samples=samples)
         return self.postprocess(camera, image)
@@ -317,6 +329,7 @@ class Libero(Env):
         finally:
             np.random.set_state(rng)
 
+    @libero_rng.isolated
     def step(self, action):
         if self.strict_clearance and not self._clearance_ready:
             raise RuntimeError("Strict clearance requires a successful reset")

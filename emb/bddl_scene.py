@@ -646,11 +646,15 @@ class BDDLScene(Behavior):
         extra_tools=False,
         repair_dishwasher=False,
         hardware_control=False,
+        benchmark=False,
     ):
         if repair_dishwasher and task != "clean_a_stainless_steel_dishwasher":
             raise ValueError(
                 "Local goal repair applies only to the dishwasher cleaning task"
             )
+        self.benchmark = benchmark
+        if benchmark and task != "picking_up_trash":
+            raise ValueError("Strict scoring currently covers picking_up_trash only")
         self.repair_dishwasher = repair_dishwasher
         self.extra_tools = extra_tools
         self.fingers = r1_fingers
@@ -767,6 +771,10 @@ class BDDLScene(Behavior):
             if a[0] == "toggled_on" and a[1] in self.switches:
                 self.switches[a[1]] = True
         self.steps = 0
+        if self.benchmark:
+            from .trash_goal import TrashGoal
+
+            self.trash_goal = TrashGoal(self)
         mj.mj_forward(m, d)
         if (
             not self.unsupported
@@ -851,7 +859,16 @@ class BDDLScene(Behavior):
             self.process.update()
         scored = not self.unsupported and not self.init_gaps
         ok = evaluate(self.goal, self.scope, self.test) if scored else None
+        extra = {}
+        if self.benchmark:
+            if not scored:
+                raise ValueError("Cannot strictly score incomplete task")
+            extra = self.trash_goal.update(self)
+            extra["legacy_success"] = bool(ok)
+            extra["judge"] = "cylinder-release-v1"
+            ok = extra["released_inside"]
         info = {
+            **extra,
             "generated_scene": True,
             "goal_source": "local_dishwasher" if self.repair_dishwasher else "problem0",
             "added_tools": [n for n in self.specs if n.endswith("_extra")],

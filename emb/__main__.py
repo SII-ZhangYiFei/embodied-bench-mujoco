@@ -1,5 +1,7 @@
 import argparse
+import hashlib
 import json
+import uuid
 from contextlib import nullcontext
 from pathlib import Path
 
@@ -29,7 +31,22 @@ def main():
     )
     parser.add_argument("task", nargs="?")
     parser.add_argument("--episode", type=int, default=0)
-    parser.add_argument("--steps", type=int, default=10)
+    parser.add_argument(
+        "--steps",
+        type=int,
+        help="Total action budget including holds. Default: all file rows or 10 steps",
+    )
+    parser.add_argument(
+        "--hold-last",
+        type=int,
+        default=0,
+        help="Explicitly repeat the last replay command within the step budget",
+    )
+    parser.add_argument(
+        "--benchmark",
+        action="store_true",
+        help="Enable versioned scoring for supported tasks and audit all integration steps",
+    )
     parser.add_argument(
         "--actions", type=Path, help="NumPy .npy with one action per row"
     )
@@ -197,14 +214,25 @@ def main():
                 "Select hardware control separately from contact guards and Meta-World repairs"
             )
         args.control = None
-    if (
-        args.audit_contacts
-        and args.suite not in ("metaworld", "robodojo", "bddl")
-        and not args.suite.startswith(("libero_", "pro_", "plus_"))
+    if args.max_penetration_mm is not None and (
+        not np.isfinite(args.max_penetration_mm) or args.max_penetration_mm < 0
     ):
-        parser.error(
-            "--audit-contacts requires LIBERO, Pro, Plus, RoboDojo, BDDL or Meta-World"
+        parser.error("Depth threshold must be finite and nonnegative")
+    if args.hold_last < 0 or (args.hold_last and not args.actions):
+        parser.error("--hold-last requires a replay and a nonnegative count")
+    if args.benchmark and (
+        args.repair_dojo
+        or (
+            not native
+            and args.suite not in ("bddl", "robodojo")
+            and not args.suite.startswith(("libero_", "pro_", "plus_"))
         )
+    ):
+        parser.error("Unsupported benchmark task or repair")
+    if args.benchmark and args.suite == "bddl" and args.task != "picking_up_trash":
+        parser.error("Only picking_up_trash has strict BDDL scoring")
+    if args.benchmark and args.episode < 0:
+        parser.error("Expected nonnegative episode")
     if args.light_grasp:
         if not args.suite.startswith(("libero_", "pro_", "plus_")):
             parser.error("--light-grasp requires LIBERO, Pro or Plus")
@@ -381,12 +409,14 @@ def main():
         for t in TASKS:
             print("robodojo", t)
         return
-    if args.task is None or args.steps < 1:
+    if args.task is None or (args.steps is not None and args.steps < 1):
         parser.error("provide a task and positive steps")
     options = {"control": args.control, "physics": args.physics}
     if hw:
         options.update(control=None, hardware_control=True)
         args.control = "hardware"
+    if args.benchmark and not native:
+        options["benchmark"] = True
     if args.compliant:
         options["compliant"] = True
     if (
@@ -494,21 +524,37 @@ def main():
             available += ("overview",)
         if args.camera and not set(args.camera).issubset(available):
             parser.error(f"Available cameras: {available}")
+        source_hash = None
         if args.actions:
             actions = np.load(args.actions, allow_pickle=False)
             if (
                 actions.ndim != 2
                 or actions.shape[1:] != e.neutral.shape
                 or not len(actions)
+                or actions.dtype.kind not in "iuf"
+                or not np.isfinite(actions).all()
             ):
-                parser.error("invalid trajectory shape")
+                parser.error("invalid trajectory shape or values")
+            source_hash = hashlib.sha256(args.actions.read_bytes()).hexdigest()
+            if (
+                args.hold_last
+                and args.steps
+                and len(actions) + args.hold_last > args.steps
+            ):
+                parser.error("The trajectory and explicit hold exceed --steps")
+            if args.hold_last:
+                actions = np.concatenate(
+                    [actions, np.repeat(actions[-1:], args.hold_last, axis=0)]
+                )
+            if args.steps is not None:
+                actions = actions[: args.steps]
         else:
-            actions = [e.neutral] * args.steps
+            actions = [e.neutral] * (args.steps or 10)
         peak = deepest(e)
         first_success = None
         cumulative_reward = 0.0
         audit = None
-        if args.audit_contacts:
+        if args.audit_contacts or args.benchmark or args.max_penetration_mm is not None:
             from .contact_audit import ContactAudit
 
             audit = ContactAudit(e.model, e.data)
@@ -547,9 +593,8 @@ def main():
                         raise SystemExit(3) from exc
                 else:
                     obs, reward, done, trunc, info = e.step(a)
-                if native:
-                    cumulative_reward += float(reward)
-                if native and info.get("success") and first_success is None:
+                cumulative_reward += float(reward)
+                if info.get("success") and first_success is None:
                     first_success = e.steps
                 c = deepest(e)
                 if c.get("depth_mm", 0) > peak.get("depth_mm", 0):
@@ -622,11 +667,37 @@ def main():
             dst = dst.with_name(dst.name + "-occlusion")
         if args.renderer == "blender":
             dst = dst.with_name(dst.name + "-blender")
-        dst.mkdir(exist_ok=True, parents=True)
+        if args.benchmark:
+            dst = dst.with_name(dst.name + "-protocol-v1")
+        if args.actions:
+            dst = dst.with_name(dst.name + "-" + source_hash[:12])
+        try:
+            dst.mkdir(parents=True, exist_ok=False)
+        except FileExistsError:
+            dst = dst.with_name(dst.name + "-" + uuid.uuid4().hex[:12])
+            dst.mkdir(parents=True, exist_ok=False)
         threshold = args.max_penetration_mm
-        exceeded = threshold is not None and peak.get("depth_mm", 0) > threshold
+        if args.suite == "dmc":
+            peak.pop("normal_N", None)
+        exceeded = audit.exceeds_depth(threshold, peak) if audit else False
         result = {
             "deepest_sampled_contact": peak,
+            "protocol": "v1" if args.benchmark else "legacy",
+            "source_sha256": source_hash,
+            "requested_steps": args.steps,
+            "supplied_steps": len(actions),
+            "hold_last": args.hold_last,
+            "run_id": dst.name,
+            "max_observed_depth_mm": audit.peak_depth_mm(peak)
+            if audit
+            else peak.get("depth_mm", 0),
+            "primary_metric": "ever_success"
+            if info.get("success") is not None
+            else None,
+            "primary_success": (first_success is not None)
+            if info.get("success") is not None
+            else None,
+            "stop_reason": "terminated" if done else "horizon" if trunc else "budget",
             **({"integration_contacts": audit.summary()} if audit else {}),
             **(
                 {"contact_guard": e.contact_report, "light_grasp": args.light_grasp}
@@ -651,38 +722,32 @@ def main():
             "instruction": getattr(e, "instruction", args.task),
             **({"clearance": e.clearance} if args.repair_clearance else {}),
             **({"casa_repairs": e.repairs} if args.repair_casa else {}),
+            "task": args.task,
+            "suite": args.suite,
+            "episode": args.episode,
+            "action_dim": int(e.neutral.size),
+            "first_success_step": first_success,
+            "ever_success": (first_success is not None)
+            if info.get("success") is not None
+            else None,
+            "episode_return": cumulative_reward,
             **(
                 {
-                    "task": args.task,
-                    "suite": args.suite,
-                    "episode": args.episode,
-                    "action_dim": int(e.neutral.size),
-                    "first_success_step": first_success,
-                    "ever_success": (first_success is not None)
-                    if info.get("success") is not None
-                    else None,
-                    "episode_return": cumulative_reward,
-                    **(
-                        {
-                            "repair_metaworld": args.repair_metaworld,
-                            "force_control": args.force_control,
-                        }
-                        if args.suite == "metaworld"
-                        else {}
-                    ),
-                    "final_success": bool(info["success"])
-                    if info.get("success") is not None
-                    else None,
-                    "terminated": bool(done),
-                    "policy": "upstream"
-                    if args.scripted
-                    else "replay"
-                    if args.actions
-                    else "neutral",
+                    "repair_metaworld": args.repair_metaworld,
+                    "force_control": args.force_control,
                 }
-                if native
+                if args.suite == "metaworld"
                 else {}
             ),
+            "final_success": bool(info["success"])
+            if info.get("success") is not None
+            else None,
+            "terminated": bool(done),
+            "policy": "upstream"
+            if args.scripted
+            else "replay"
+            if args.actions
+            else "neutral",
             "support_lifts_m": getattr(e, "shifts", {}),
             "occlusion": getattr(e, "occlusion", None),
             "control": e.control if hw or args.suite == "metaworld" else args.control,
@@ -744,7 +809,7 @@ def main():
 
             result["renderer"] = GL.glGetString(GL.GL_RENDERER).decode()
         report = json.dumps(
-            native_tasks.gym_tasks._json(result) if native else result, indent=2
+            native_tasks.gym_tasks._json(result), indent=2, allow_nan=False
         )
         (dst / "result.json").write_text(report + "\n")
         print(report)

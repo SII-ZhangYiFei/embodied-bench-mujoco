@@ -201,6 +201,15 @@ def configure(task, e, obs):
     m.geom_solimp[:, :3] = [0.985, 0.985, 0.001]
     m.actuator_forcelimited[:] = True
     m.actuator_forcerange[:] = [-cap, cap]
+    # The reset contact list still references the upstream shapes after a
+    # resize. Refresh geometry without running a second acceleration solve.
+    if task in (
+        "peg-unplug-side-v3",
+        "door-open-v3",
+        "door-close-v3",
+        "button-press-v3",
+    ):
+        mj.mj_fwdPosition(m, d)
     return obs, changes
 
 
@@ -210,3 +219,18 @@ def limit_lead(e, action, limit):
     motion = np.clip(action[:3], -1, 1) * e.action_scale
     correction = np.clip(motion + delta, -limit, limit) - delta
     action[:3] = np.clip(correction / e.action_scale, -1, 1)
+
+
+def hardware_repair(e, obs):
+    # Secondary experiment only. Retain fixture, contact and object
+    # changes. Reapply the fixed profile before the first action.
+    from emb.metaworld_force import configure_force
+    from emb.metaworld_limits import workpiece_limits
+    from emb.native_control import sawyer
+
+    obs, changes = configure(e.task, e.env, obs)
+    changes.update(workpiece_limits(e.task, e.model))
+    configure_force(e.task, e.model, changes)
+    if sawyer(e.model) != e.changes[0]:
+        raise RuntimeError("Inconsistent Sawyer profile")
+    return obs

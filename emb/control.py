@@ -32,7 +32,7 @@ def configure_panda(m):
         a.ctrlrange[:] = [-tau, tau]
 
 
-def configure_x5(m):
+def configure_x5(m, *, joint_limits=True):
     for side in ("left", "right"):
         for i in range(6):
             name = f"{side}_joint{i + 1}"
@@ -40,7 +40,8 @@ def configure_x5(m):
             a.gainprm[0] = X5_P[i]
             a.biasprm[1:3] = [-X5_P[i], -X5_D[i]]
             a.ctrlrange[:] = [X5_MIN[i], X5_MAX[i]]
-            m.joint(name).range[:] = a.ctrlrange
+            if joint_limits:
+                m.joint(name).range[:] = a.ctrlrange
             a.forcerange[:] = [-X5_EFFORT[i], X5_EFFORT[i]]
 
 

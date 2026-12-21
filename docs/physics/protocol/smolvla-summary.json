@@ -1,0 +1,142 @@
+[
+  {
+    "protocol": "libero-v1",
+    "panel": "diagnostic",
+    "policy": "smolvla_libero-1611e7b",
+    "track": "rgb_proprio",
+    "groups": {
+      "baseline": {
+        "episodes": 30,
+        "ever": 27,
+        "screened_ever": 13,
+        "passive": 0,
+        "task_macro": 0.9,
+        "task_bootstrap_95": [
+          0.7666666666666667,
+          1.0
+        ],
+        "by_task": {
+          "libero_goal/0": 1.0,
+          "libero_goal/1": 1.0,
+          "libero_goal/2": 1.0,
+          "libero_goal/3": 1.0,
+          "libero_goal/4": 1.0,
+          "libero_goal/5": 1.0,
+          "libero_goal/6": 0.0,
+          "libero_goal/7": 1.0,
+          "libero_goal/8": 1.0,
+          "libero_goal/9": 1.0,
+          "libero_object/0": 0.0,
+          "libero_object/1": 1.0,
+          "libero_object/2": 1.0,
+          "libero_object/3": 1.0,
+          "libero_object/4": 1.0,
+          "libero_object/5": 1.0,
+          "libero_object/6": 1.0,
+          "libero_object/7": 1.0,
+          "libero_object/8": 1.0,
+          "libero_object/9": 1.0,
+          "libero_spatial/0": 1.0,
+          "libero_spatial/1": 1.0,
+          "libero_spatial/2": 1.0,
+          "libero_spatial/3": 1.0,
+          "libero_spatial/4": 1.0,
+          "libero_spatial/5": 0.0,
+          "libero_spatial/6": 1.0,
+          "libero_spatial/7": 1.0,
+          "libero_spatial/8": 1.0,
+          "libero_spatial/9": 1.0
+        }
+      },
+      "hardware": {
+        "episodes": 30,
+        "ever": 20,
+        "screened_ever": 10,
+        "passive": 0,
+        "task_macro": 0.6666666666666666,
+        "task_bootstrap_95": [
+          0.5,
+          0.8333333333333334
+        ],
+        "by_task": {
+          "libero_goal/0": 1.0,
+          "libero_goal/1": 1.0,
+          "libero_goal/2": 1.0,
+          "libero_goal/3": 1.0,
+          "libero_goal/4": 0.0,
+          "libero_goal/5": 0.0,
+          "libero_goal/6": 0.0,
+          "libero_goal/7": 1.0,
+          "libero_goal/8": 1.0,
+          "libero_goal/9": 1.0,
+          "libero_object/0": 1.0,
+          "libero_object/1": 1.0,
+          "libero_object/2": 0.0,
+          "libero_object/3": 1.0,
+          "libero_object/4": 1.0,
+          "libero_object/5": 1.0,
+          "libero_object/6": 0.0,
+          "libero_object/7": 0.0,
+          "libero_object/8": 1.0,
+          "libero_object/9": 1.0,
+          "libero_spatial/0": 1.0,
+          "libero_spatial/1": 0.0,
+          "libero_spatial/2": 1.0,
+          "libero_spatial/3": 1.0,
+          "libero_spatial/4": 1.0,
+          "libero_spatial/5": 0.0,
+          "libero_spatial/6": 1.0,
+          "libero_spatial/7": 0.0,
+          "libero_spatial/8": 1.0,
+          "libero_spatial/9": 0.0
+        }
+      }
+    }
+  },
+  {
+    "protocol": "libero-v1",
+    "panel": "test",
+    "policy": "smolvla_libero-1611e7b",
+    "track": "rgb_proprio",
+    "groups": {
+      "baseline": {
+        "episodes": 18,
+        "ever": 16,
+        "screened_ever": 10,
+        "passive": 0,
+        "task_macro": 0.8888888888888888,
+        "task_bootstrap_95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "by_task": {
+          "libero_goal/2": 1.0,
+          "libero_goal/9": 1.0,
+          "libero_object/6": 1.0,
+          "libero_object/9": 1.0,
+          "libero_spatial/3": 1.0,
+          "libero_spatial/4": 0.3333333333333333
+        }
+      },
+      "hardware": {
+        "episodes": 18,
+        "ever": 12,
+        "screened_ever": 8,
+        "passive": 0,
+        "task_macro": 0.6666666666666666,
+        "task_bootstrap_95": [
+          0.5,
+          0.8333333333333334
+        ],
+        "by_task": {
+          "libero_goal/2": 1.0,
+          "libero_goal/9": 0.6666666666666666,
+          "libero_object/6": 0.6666666666666666,
+          "libero_object/9": 0.6666666666666666,
+          "libero_spatial/3": 0.6666666666666666,
+          "libero_spatial/4": 0.3333333333333333
+        }
+      }
+    }
+  }
+]

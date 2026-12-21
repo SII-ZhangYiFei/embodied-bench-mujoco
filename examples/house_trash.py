@@ -27,12 +27,13 @@ ROOT = Path("artifacts/house")
 class HouseScene(BDDLScene):
     horizon = 8000
 
-    def __init__(self, profile, scene, *, hardware_control=False):
+    def __init__(self, profile, scene, *, hardware_control=False, benchmark=False):
         super().__init__(
             TASK,
             physics="reference",
             r1_fingers="split",
             hardware_control=hardware_control,
+            benchmark=benchmark,
         )
         self.profile = profile
         self.house = scene
@@ -90,9 +91,11 @@ class HouseScene(BDDLScene):
         return self.observe()
 
 
-def make_env(profile, *, hardware_control=False):
+def make_env(profile, *, hardware_control=False, benchmark=False):
 
-    return HouseScene(profile, layout(0), hardware_control=hardware_control)
+    return HouseScene(
+        profile, layout(0), hardware_control=hardware_control, benchmark=benchmark
+    )
 
 
 def rotation(yaw):

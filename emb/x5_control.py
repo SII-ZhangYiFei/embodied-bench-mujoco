@@ -19,9 +19,9 @@ PEER_K = np.array([600.0, 600.0, 600.0, 600.0, 250.0, 150.0, 50.0])
 PEER_D = np.array([50.0, 50.0, 50.0, 20.0, 20.0, 20.0, 10.0])
 
 
-def configure(model, *, peer=False):
+def configure(model, *, peer=False, joint_limits=True):
     """Map SDK gains and apply a damping floor at the fixed home pose."""
-    configure_x5(model)
+    configure_x5(model, joint_limits=joint_limits)
     for side in ("left", "right"):
         for i, kp in enumerate(X5_P):
             a = model.actuator(f"{side}_joint{i + 1}")

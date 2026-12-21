@@ -1,5 +1,9 @@
 # Embodied Bench MuJoCo
 
+[评测协议 v1 与复跑结果](docs/physics/protocol/README.md) · [SmolVLA 闭环与策略接口](docs/physics/protocol/policy.md)
+
+Meta-World 的 200 个测试回合中，上游脚本曾达标 198 次，同时通过接触筛查 20 次。使用实机参考控制并修复场景后，两项分别为 158 和 150。默认保留原控制，报告单列任务成绩和物理异常。这些公开任务用于回归测试。
+
 **在 Linux CPU 上跑机械臂任务，回放同一组动作，检查接触和任务结果。** 使用 MuJoCo 4.2.0 和 OSMesa，可选 Blender Cycles。默认仿真与渲染不要求 NVIDIA GPU。原始引擎的运行要求仍由上游决定。
 
 [接触、穿透与折衣复测](docs/validation.md) · [收边、随机布局与解套](docs/folding-replay.md) · [模型和数据许可](docs/asset-scope.md) · [MIT 自有代码](LICENSE)

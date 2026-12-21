@@ -10,35 +10,8 @@ import numpy as np
 
 from emb.bddl_scene import BDDLScene
 from emb.contact_audit import ContactAudit
+from emb.trash_goal import final_geometry
 from examples.trash import BIN, DT, TASK
-
-
-def final_geometry(e, n):
-    # The predicate uses a rotated bounding box. Inspect the true cylinder
-    # extent separately without replacing or relaxing that predicate.
-    m, d = e.model, e.data
-    bin_body = d.body(BIN)
-    can = d.body(n)
-    R = bin_body.xmat.reshape(3, 3).T
-    center = R @ (can.xpos - bin_body.xpos)
-    axis = R @ can.xmat.reshape(3, 3)[:, 2]
-    g = m.body_geomadr[can.id]
-    if m.geom_type[g] != mj.mjtGeom.mjGEOM_CYLINDER:
-        raise ValueError("Expected an upright cylindrical can model")
-    half = e.specs[BIN]["size"] / 2
-    radius, h = m.geom_size[g, :2]
-    extent = h * np.abs(axis) + radius * np.sqrt(np.maximum(0, 1 - axis**2))
-    wall = 2 * m.geom_size[m.body_geomadr[bin_body.id], 2]
-    return {
-        "center_in_bin_m": center.tolist(),
-        "cylinder_wall_margin_mm": float(
-            1000 * (half[:2] - wall - np.abs(center[:2]) - extent[:2]).min()
-        ),
-        "cylinder_bottom_margin_mm": float(
-            1000 * (center[2] + half[2] - wall - extent[2])
-        ),
-        "cylinder_top_margin_mm": float(1000 * (half[2] - center[2] - extent[2])),
-    }
 
 
 def run(actions, fingers, timestep):

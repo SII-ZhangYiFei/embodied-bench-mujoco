@@ -1,6 +1,7 @@
 """Compare frozen command envelopes with full upstream episodes."""
 
 import argparse
+import hashlib
 import json
 from multiprocessing import get_context
 from pathlib import Path
@@ -12,36 +13,67 @@ from emb.native_tasks import make, names
 
 
 def run(job):
-    suite, task, seed, hardware, repaired = job
+    suite, task, seed, hardware, repaired, *extra = job
+    policy = extra[0] if extra else "scripted"
     with make(suite, task, hardware_control=hardware) as e:
         obs = e.reset(seed)
         if repaired:
-            # Secondary experiment only. Retain fixture, contact and object
-            # changes. Reapply the fixed profile before the first action.
-            from emb.metaworld_force import configure_force
-            from emb.metaworld_limits import workpiece_limits
-            from emb.metaworld_repair import configure
-            from emb.native_control import sawyer
+            from emb.metaworld_repair import hardware_repair
 
-            obs, changes = configure(e.task, e.env, obs)
-            changes.update(workpiece_limits(e.task, e.model))
-            configure_force(e.task, e.model, changes)
-            if sawyer(e.model) != e.changes[0]:
-                raise RuntimeError("Inconsistent Sawyer profile")
+            obs = hardware_repair(e, obs)
         audit = ContactAudit(e.model, e.data)
+        if extra:
+            h = hashlib.sha256()
+            for x in (
+                obs,
+                e.data.qpos,
+                e.data.qvel,
+                e.model.body_pos,
+                e.model.body_quat,
+            ):
+                h.update(x.tobytes())
+            initial = h.hexdigest()
+            rng = np.random.default_rng(
+                seed + (names("metaworld").index(task) + 1) * 10000
+            )
+            actions = hashlib.sha256()
+            first = None
         total = 0.0
         ever = False
         with audit.observe():
             for t in range(e.horizon):
-                act = e.scripted_action(obs)
+                if policy == "scripted":
+                    act = e.scripted_action(obs)
+                elif policy == "neutral":
+                    act = e.neutral
+                elif policy == "random":
+                    act = rng.uniform(-1, 1, e.neutral.shape)
+                else:
+                    raise ValueError(policy)
+                if extra:
+                    actions.update(act.tobytes())
                 obs, r, term, trunc, info = e.step(act)
                 if e.env._did_see_sim_exception or not np.isfinite(r):
                     raise ValueError(job)
                 total += r
+                if extra and info["success"] and not ever:
+                    first = t + 1
                 ever |= info["success"]
                 if term or trunc:
                     break
         return {
+            **(
+                {
+                    "initial": initial,
+                    "action_sha256": actions.hexdigest(),
+                    "first": first,
+                    "policy": policy,
+                    "entry": audit.entry,
+                    "phase_peaks": audit.phase_peaks,
+                }
+                if extra
+                else {}
+            ),
             "repaired": repaired,
             "suite": suite,
             "task": task,

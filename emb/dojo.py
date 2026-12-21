@@ -8,7 +8,7 @@ import numpy as np
 
 from emb.adult import ADULT, RANDOMIZED, SIZED, fabric, layout_bytes, weights
 
-from . import buttons, dojo_tasks, peer
+from . import buttons, dojo_judge, dojo_tasks, peer
 from .assets import ADDED, TASKS, layout
 from .base import Env
 from .control import configure_x5, validate, x5_targets
@@ -45,6 +45,7 @@ class RoboDojo(Env):
         *,
         control=None,
         hardware_control=False,
+        benchmark=False,
         physics="baseline",
         parcel_radius=0.006,
         peer_fingers="box",
@@ -89,6 +90,9 @@ class RoboDojo(Env):
             raise ValueError(
                 f"{cloth} requires a folding task and reference physics and control"
             )
+        if benchmark and task not in dojo_judge.TASKS:
+            raise ValueError(f"No benchmark judge for {task}")
+        self.benchmark = benchmark
         self.hardware_control = hardware_control
         self.observer = None
         self.touch = None
@@ -175,8 +179,19 @@ class RoboDojo(Env):
                 )
             else:
                 model = mujoco.MjModel.from_xml_string(xml)
+            # In benchmark mode the scene physics alone selects hard stops.
+            limits = not self.benchmark or self.physics == "reference"
             if self._source_control == "reference":
-                configure_x5(model)
+                configure_x5(model, joint_limits=limits)
+            elif self.benchmark and self.physics == "reference":
+                from .control import X5_MAX, X5_MIN
+
+                for side in ("left", "right"):
+                    for i in range(6):
+                        model.joint(f"{side}_joint{i + 1}").range[:] = [
+                            X5_MIN[i],
+                            X5_MAX[i],
+                        ]
             if self.appearance == "hardware":
                 from . import x5_appearance
 
@@ -228,7 +243,9 @@ class RoboDojo(Env):
             if self.hardware_control:
                 from . import x5_control
 
-                x5_control.configure(model, peer=self.task in peer.TASKS)
+                x5_control.configure(
+                    model, peer=self.task in peer.TASKS, joint_limits=limits
+                )
             self.episode = episode
         if self.cloth in (
             "sewn_guard",
@@ -302,6 +319,14 @@ class RoboDojo(Env):
             self.instruction = "Exchange the two T blocks, matching the original orientations, then return both arms home."
         else:
             self.instruction = "Push the T onto the gray target without lifting it, then return both arms home."
+        if self.benchmark:
+            self._legacy_score = 0
+            self._decision = {"success": False}
+            self._judge = (
+                dojo_judge.FoldGoal(self)
+                if self.task in dojo_judge.FOLD
+                else dojo_judge.StableGoal()
+            )
         return self.observe()
 
     def pose(self, name):
@@ -338,6 +363,11 @@ class RoboDojo(Env):
         )
 
     def evaluate(self):
+        if self.benchmark:
+            return self._decision["success"]
+        return self._legacy_evaluate()
+
+    def _legacy_evaluate(self):
         if self.task in ADDED:
             success = dojo_tasks.terminal(self)
         elif self.task.startswith("stack"):
@@ -376,7 +406,20 @@ class RoboDojo(Env):
             self.score = 100
         return bool(success)
 
+    def _advance_goal(self):
+        if self.benchmark:
+            self.score = self._legacy_score
+            legacy = self._legacy_evaluate()
+            self._legacy_score = self.score
+            self._decision = self._judge.step(self, legacy)
+            self.score = self._decision["score"]
+        return self.evaluate()
+
     def step(self, action):
+        if self.benchmark and self.steps >= self.horizon:
+            raise RuntimeError("Reset at the benchmark horizon")
+        if self.benchmark and self.task in dojo_judge.FOLD and self._judge.finished:
+            raise RuntimeError("Reset after a terminal fold decision")
         if self.task == "organize_table":
             self.previous = {n: self.data.body(n).xpos.copy() for n in self.targets}
         command = self.action(action).reshape(2, 7)
@@ -428,15 +471,20 @@ class RoboDojo(Env):
                 self.lifted = True
         mujoco.mj_forward(self.model, self.data)
         self.steps += 1
-        success = self.evaluate()
+        success = self._advance_goal()
         return (
             self.observe(),
             float(success),
-            success,
+            success or (self.benchmark and self._decision.get("veto", False)),
             self.steps >= self.horizon,
             {
                 "success": success,
                 "score": self.score,
+                **(
+                    {**self._decision, "legacy_score": self._legacy_score}
+                    if self.benchmark
+                    else {}
+                ),
                 "lifted": self.lifted,
                 **(
                     {

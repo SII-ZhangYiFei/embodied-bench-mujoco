@@ -19,47 +19,54 @@ def run(job):
         with make(suite, task, hardware_control=hardware) as e:
             e.reset(seed)
             m, d = e.model, e.data
-            audit = ContactAudit(m, d)
+            audit = ContactAudit(m, d)  # Preserve the legacy control-frame fields.
+            integration = ContactAudit(m, d)
             rng = np.random.default_rng(seed)
             initial = hashlib.sha256(d.qpos.tobytes() + d.qvel.tobytes()).hexdigest()
             total = 0.0
             speed = 0.0
             h = hashlib.sha256()
             ever = False
-            for i in range(e.horizon):
-                # Same upstream action per seed and step. Exercise slew
-                # and velocity limits. Composer has heterogeneous units.
-                if suite == "dmc":
-                    spec = e.action_spec
-                    act = rng.uniform(spec.minimum, spec.maximum, spec.shape).astype(
-                        spec.dtype
+            with integration.observe():
+                for i in range(e.horizon):
+                    # Same upstream action per seed and step. Exercise slew
+                    # and velocity limits. Composer has heterogeneous units.
+                    if suite == "dmc":
+                        spec = e.action_spec
+                        act = rng.uniform(
+                            spec.minimum, spec.maximum, spec.shape
+                        ).astype(spec.dtype)
+                    else:
+                        act = rng.uniform(-1.0, 1.0, e.neutral.shape).astype(
+                            e.neutral.dtype
+                        )
+                    _obs, r, term, trunc, info = e.step(act)
+                    if not np.isfinite(r) or d.warning.number.any():
+                        raise ValueError(job)
+                    total += r
+                    ever |= bool(info["success"])
+                    if suite == "dmc":
+                        # dm_control can refresh geometry with mj_step1 after
+                        # solving. The current contact ids may no longer match
+                        # the previous constraint forces. Only inspect geometry.
+                        for contact in d.contact:
+                            if contact.efc_address >= 0 and contact.dist < 0:
+                                bodies = tuple(
+                                    int(m.geom_bodyid[g]) for g in contact.geom
+                                )
+                                audit.record("depth_mm", -1000 * contact.dist, bodies)
+                    else:
+                        audit.sample()
+                    speed = max(
+                        speed, float(np.abs(d.actuator_velocity).max(initial=0.0))
                     )
-                else:
-                    act = rng.uniform(-1.0, 1.0, e.neutral.shape).astype(
-                        e.neutral.dtype
-                    )
-                _obs, r, term, trunc, info = e.step(act)
-                if not np.isfinite(r) or d.warning.number.any():
-                    raise ValueError(job)
-                total += r
-                ever |= bool(info["success"])
-                if suite == "dmc":
-                    # dm_control can refresh geometry with mj_step1 after
-                    # solving. The current contact ids may no longer match
-                    # the previous constraint forces. Only inspect geometry.
-                    for contact in d.contact:
-                        if contact.efc_address >= 0 and contact.dist < 0:
-                            bodies = tuple(int(m.geom_bodyid[g]) for g in contact.geom)
-                            audit.record("depth_mm", -1000 * contact.dist, bodies)
-                else:
-                    audit.sample()
-                speed = max(speed, float(np.abs(d.actuator_velocity).max(initial=0.0)))
-                h.update(d.qpos.tobytes())
-                if term or trunc:
-                    break
+                    h.update(d.qpos.tobytes())
+                    if term or trunc:
+                        break
             pair.append(
                 {
                     "hardware": hardware,
+                    "integration_contacts": integration.summary(),
                     "steps": i + 1,
                     "return": total,
                     "ever": ever if info["success"] is not None else None,
