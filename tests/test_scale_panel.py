@@ -376,3 +376,123 @@ def test_replay_manifest():
         "steps": sum(r.get("steps", 0) for r in rows),
         "queries": sum(r.get("queries", 0) for r in rows),
     }
+
+
+def test_first_layout_across_all_tasks():
+    import json
+
+    from physics.vision_revision import DATA
+
+    root = DATA.parent / "scale"
+
+    def read(name):
+        rows = list(
+            map(json.loads, (root / (name + ".jsonl")).read_text().splitlines())
+        )
+        verified = score(rows, cohort(name))
+        assert verified == json.loads((root / (name + ".json")).read_text())
+        validate_resets(rows, root / "reset-v3.jsonl")
+        return {(r["model"], check(r)): r for r in rows}
+
+    coverage = read("coverage")
+    pilot = read("launch")
+    shared = coverage.keys() & pilot.keys()
+    assert len(coverage) == 2440 and len(shared) == 212
+    assert all(coverage[k] == pilot[k] for k in shared)
+    assert len(coverage.keys() | pilot.keys()) == 2832
+    assert Counter(r["status"] for r in coverage.values()) == {
+        "success": 1113,
+        "timeout": 1309,
+        "rejected": 18,
+    }
+    assert all(
+        r["suite"].endswith("_07")
+        for r in coverage.values()
+        if r["status"] == "rejected"
+    )
+    assert all(r["width"] == 8 for r in coverage.values())
+    for profile, expected in (
+        ("original", (565, 255, 646, 231)),
+        ("reference", (548, 498, 34, 184)),
+    ):
+        rows = [r for r in coverage.values() if r["profile"] == profile]
+        assert (
+            sum(r["status"] == "success" for r in rows),
+            sum(
+                r["status"] == "success"
+                and r["pair_N"] <= 500
+                and r["peak_depth_mm"] <= 5
+                for r in rows
+            ),
+            sum(r.get("peak_depth_mm", 0) > 5 for r in rows),
+            sum(r.get("pair_N", 0) > 500 for r in rows),
+        ) == expected
+
+
+def test_coverage_point_replays():
+    import json
+
+    from physics.vision_revision import DATA
+
+    root = DATA.parent / "scale"
+
+    def read(name, count):
+        raw = list(map(json.loads, (root / (name + ".jsonl")).read_text().splitlines()))
+        index = {
+            (r["model"], r["suite"], r["task"], r["episode"], r["profile"]): r
+            for r in raw
+        }
+        assert len(raw) == len(index) == count
+        return index
+
+    points = read("coverage-points", 2440)
+    rows = read("coverage", 2440)
+    assert rows.keys() == points.keys()
+    pilot = read("points", 604)
+    common = points.keys() & pilot.keys()
+    assert len(common) == 212
+    assert all(points[key] == pilot[key] for key in common)
+    for key, r in rows.items():
+        p = points[key]
+        assert p["initial_sha256"] == r["initial_sha256"]
+        assert p["status"] == r["status"]
+        if "steps" not in r:
+            assert p["point_N"] is None and r["status"] == "rejected"
+            continue
+        assert p["actions_sha256"] == r["actions_sha256"]
+        assert np.isfinite(p["point_N"]) and p["point_N"] >= 0
+        if p["point_N"]:
+            assert 1 <= p["sample"] <= r["samples"] and len(p["point_pair"]) == 2
+        assert 0 <= p["over_500N_samples"] <= r["samples"]
+        assert bool(p["over_500N_samples"]) == (p["point_N"] > 500)
+    for profile, expected in (
+        ("original", (181, 10, 254)),
+        ("reference", (112, 2, 497)),
+    ):
+        keys = [k for k in points if k[-1] == profile]
+        screen = {
+            k
+            for k in keys
+            if "steps" in rows[k]
+            and rows[k]["pair_N"] <= 500
+            and rows[k]["peak_depth_mm"] <= 5
+        }
+        high = {k for k in keys if (points[k]["point_N"] or 0) > 500}
+        assert (
+            len(high),
+            len(screen & high),
+            sum(rows[k]["status"] == "success" for k in screen - high),
+        ) == expected
+    cases = {
+        ("pi0", "pro_spatial_task", 5, 0, "original"): (91, 527.23),
+        ("pi05", "libero_90", 54, 0, "reference"): (6632, 651.66),
+    }
+    for key, (step, force) in cases.items():
+        assert (
+            rows[key]["status"] == "success"
+            and rows[key]["peak_depth_mm"] <= 5
+            and rows[key]["pair_N"] <= 500
+        )
+        assert (
+            points[key]["sample"] == step and round(points[key]["point_N"], 2) == force
+        )

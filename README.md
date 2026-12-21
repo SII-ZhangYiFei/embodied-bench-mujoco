@@ -1,8 +1,8 @@
 # Embodied Bench MuJoCo
 
-[扩大布局与物理复测](docs/physics/scale/README.md) · [π₀、π₀.₅ 逐回合对照](docs/physics/scale/vision.md) · [双臂折衣](docs/physics/scale/fold.md) · [前一轮结果](docs/physics/revision/README.md)
+[扩大布局与物理复测](docs/physics/scale/README.md) · [π₀、π₀.₅ 逐回合对照](docs/physics/scale/coverage.md) · [双臂折衣](docs/physics/scale/fold.md) · [前一轮结果](docs/physics/revision/README.md)
 
-本轮检查了 LIBERO 和 Pro 的 30,500 个初态，公开首批 604 条闭环记录，并扩大了双臂折衣和 Meta-World 的随机布局测试。参考设置减少了深穿透，同时出现任务达标数下降和接触力异常。原版保留，实验设置需显式启用。
+本轮检查了 LIBERO 和 Pro 的 30,500 个初态，公开全部 610 项的首态成绩及两个任务各 50 次的对照，并扩大了双臂折衣和 Meta-World 的随机布局测试。参考设置减少了深穿透，同时出现任务达标数下降和接触力异常。原版保留，实验设置需显式启用。
 
 **在 Linux CPU 上跑机械臂任务，回放同一组动作，检查接触和任务结果。** 使用 MuJoCo 4.2.0 和 OSMesa，可选 Blender Cycles。默认仿真与渲染不要求 NVIDIA GPU。原始引擎的运行要求仍由上游决定。
 
