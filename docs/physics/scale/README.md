@@ -6,6 +6,7 @@
 
 | 证据 | 范围 | 结果 |
 |---|---|---|
+| [全量闭环](all.md) | 610 项 × 50 个初态 × 两策略 × 两套设置 | 每组 61,000 次，任务成功 28,007 → 27,479，成功且通过接触筛查 13,251 → 24,981 |
 | [重置预检](reset.md) | 610 项，各 50 个初态 | v3 放行 30,011/30,500。再要求上游初始谓词全部成立，剩 21,321 |
 | [拒绝原因](recovery.md) | 489 个 Pro 初态 | 保持水平位置、姿态与原扰动，仅沿竖直方向无法恢复任何一项 |
 | [610 个任务的首态闭环](coverage.md) | 2,440 条，两策略各跑两套设置 | 两模型合计，达标从 565/1,220 降至 548/1,220，达标且通过接触筛查从 255/1,220 升至 498/1,220 |
@@ -14,9 +15,9 @@
 | [中途脚本移动](contact.md) | 2,000 个假设立即触发的落点，另做 16 条动态回放 | 637 个落点会被拦截，单独试验的三种处理合计为其中 575 个找到几何候选。移动修正不计分 |
 | [接近时的减速试验](force.md) | 两个模型的 106 条参考组动作 | 预测碰撞时才减速，刚体对合力超线从 13 次降至 8 次，仍有 43 条达标 |
 
-**全量闭环计划为 122,000 个回合，已发布每个任务的首态和预先选定的 604 条。两份报告共享 212 条。** 只含 LIBERO 和 Pro。未运行 Plus。不得把静态扫描或单个套件的结果写成全量模型成功率。
+**全量闭环已完成。** 只含 LIBERO 和 Pro，未运行 Plus。2,440 条首态报告与首批 604 条都来自[全量数据](all.md)，两份子集共享 212 条，不重复计分。
 
-参考组按支撑和区域证据接受部分原始初始谓词失败的布局。9 个 Pro 任务的 50 个初态全部被拒绝。中途脚本移动还可能产生严重穿透，汤罐案例的刚体对合力达到 87.1 kN。各分项都保留了不通过的记录、原版结果和适用限制。对照时应同时看目标是否达成、重叠、刚体对合力与单点法向力。阈值只用于仿真诊断。
+参考组按支撑和区域证据接受部分原始初始谓词失败的布局。9 个 Pro 任务的 50 个初态全部被拒绝。中途脚本移动还可能产生严重穿透，全量评测中 `pro_goal_03/0` 甚至出现 6.34 MN 的异常刚体对合力。各分项都保留了不通过的记录、原版结果和适用限制。对照时应同时看目标是否达成、重叠、刚体对合力与单点法向力。阈值只用于仿真诊断。
 
 ## 双臂折衣与 Meta-World
 
@@ -29,8 +30,9 @@
 ## 快速核对
 
 ```bash
+./run physics.scale_results docs/physics/scale/all.jsonl --by panel
 ./run physics.scale_report docs/physics/scale/launch.jsonl --cohort launch --check-resets
-./run pytest -q tests/test_scale_panel.py tests/test_scale_force.py tests/test_libero_reset_v3.py tests/test_reset_recovery.py tests/test_mw_scale.py tests/test_fold_scale.py tests/test_fold_near.py
+./run pytest -q tests/test_scale_results.py tests/test_scale_panel.py tests/test_scale_force.py tests/test_libero_reset_v3.py tests/test_reset_recovery.py tests/test_mw_scale.py tests/test_fold_scale.py tests/test_fold_near.py
 ```
 
 汇总核对不需要下载模型。运行新回合、重放动作和重新生成场景需要另行准备相应资源。自有代码采用 MIT 许可，第三方资产、模型和数据遵循[各自的许可](../../asset-scope.md)。
