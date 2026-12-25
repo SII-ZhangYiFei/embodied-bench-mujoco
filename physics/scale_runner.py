@@ -13,6 +13,7 @@ import zlib
 from multiprocessing.connection import Connection, wait
 from pathlib import Path
 
+from physics import pro_profile
 from physics.scale_panel import MODELS, VERSION, schedule, trial
 
 
@@ -34,14 +35,14 @@ def actor(pipe):
             pipe.send(("result", result))
 
 
-def open_db(path, model, width):
+def open_db(path, model, width, version=VERSION):
     db = sqlite3.connect(path)
     db.execute("PRAGMA journal_mode=WAL")
     db.execute("CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT)")
     db.execute(
         "CREATE TABLE IF NOT EXISTS results (suite TEXT, task INTEGER, episode INTEGER, profile TEXT, record TEXT NOT NULL, data BLOB NOT NULL, PRIMARY KEY(suite,task,episode,profile))"
     )
-    cfg = {"model": model, "width": str(width), "version": VERSION}
+    cfg = {"model": model, "width": str(width), "version": version}
     with db:
         db.executemany("INSERT OR IGNORE INTO config VALUES (?,?)", cfg.items())
         if dict(db.execute("SELECT k,v FROM config")) != cfg:
@@ -78,6 +79,13 @@ def remaining(db, family, stage):
             (family + "_%",),
         )
     )
+    if stage == pro_profile.VERSION:
+        if family != "pro":
+            return
+        for job in schedule("pro", profiles=(pro_profile.VERSION,)):
+            if job.key not in existing:
+                yield job
+        return
     for job in schedule(family):
         if stage == "original" and job.profile != "original":
             continue
@@ -125,7 +133,9 @@ def campaign(db, args, channel):
 
     try:
         for i in range(args.actors):
-            start("libero" if i % 4 == 0 else "pro")
+            start(
+                "libero" if i % 4 == 0 and args.stage != pro_profile.VERSION else "pro"
+            )
         while running:
             # Do not block ready actors behind long episodes or expensive resets.
             ready = wait(
@@ -205,7 +215,11 @@ def main():
     p.add_argument("--checkpoints", type=Path, required=True)
     p.add_argument("--width", type=int, default=8)
     p.add_argument("--actors", type=int, default=12)
-    p.add_argument("--stage", choices=("full", "sample", "original"), default="full")
+    p.add_argument(
+        "--stage",
+        choices=("full", "sample", "original", pro_profile.VERSION),
+        default="full",
+    )
     p.add_argument("--limit", type=int)
     args = p.parse_args()
     if (
@@ -214,13 +228,18 @@ def main():
         or (args.limit is not None and args.limit < 1)
     ):
         p.error("Invalid number of workers or limit")
+    revised = args.stage == pro_profile.VERSION
+    if revised and args.width != 8:
+        p.error("Paired Pro inference uses batch width 8")
     args.output.mkdir(parents=True, exist_ok=True)
     path = args.output / (args.model + ".sqlite")
     import fcntl
 
     with path.with_suffix(".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        db = open_db(path, args.model, args.width)
+        db = open_db(
+            path, args.model, args.width, pro_profile.VERSION if revised else VERSION
+        )
         a, b = socket.socketpair()
         fd = b.fileno()
         checkpoint = args.model + "_libero"

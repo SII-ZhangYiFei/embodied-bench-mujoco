@@ -216,7 +216,23 @@ def main():
         choices=("lift", "rotate", "shorten"),
         help="Unscored Pro endpoint diagnostic. Reject if no candidate is available.",
     )
+    parser.add_argument(
+        "--pro-v4",
+        action="store_true",
+        help="Experimental Pro reset recovery, force guard and controlled disturbance",
+    )
     args = parser.parse_args()
+    if args.pro_v4:
+        if (
+            not args.suite.startswith("pro_")
+            or args.lp50_reference
+            or args.guard_runtime_move
+            or args.runtime_repair
+        ):
+            parser.error(
+                "--pro-v4 requires a Pro suite without another runtime profile"
+            )
+        args.lp50_reference = True
     if args.runtime_repair:
         if (
             not (args.suite.startswith("pro_") and args.suite.endswith("_03"))
@@ -563,7 +579,12 @@ def main():
             from .libero_clearance import ClearanceRejected
 
             try:
-                obs = e.reset(args.episode)
+                if args.pro_v4:
+                    from physics import pro_profile
+
+                    obs = pro_profile.start(e, args.episode)
+                else:
+                    obs = e.reset(args.episode)
             except ClearanceRejected as exc:
                 rejection = {
                     "suite": args.suite,
@@ -624,7 +645,9 @@ def main():
             from .contact_audit import ContactAudit
 
             audit = ContactAudit(e.model, e.data)
-        with audit.observe() if audit else nullcontext():
+        diagnostics = {}
+        hooks = pro_profile.guards(e) if args.pro_v4 else nullcontext()
+        with hooks as report, audit.observe() if audit else nullcontext():
             for a in actions:
                 if args.scripted:
                     a = e.scripted_action(obs)
@@ -678,6 +701,9 @@ def main():
                     peak = c
                 if done or trunc:
                     break
+            if report:
+                diagnostics = report(first_success is not None)
+                diagnostics["reset_v4"] = e.clearance["reset_v4"]
         dst = args.out / f"{args.suite}-{args.task}-{args.episode}"
         if args.repair_dojo:
             dst = dst.with_name(dst.name + "-repaired")
@@ -750,7 +776,9 @@ def main():
             dst = dst.with_name(
                 dst.name
                 + (
-                    "-lp50-reference"
+                    "-pro-v4"
+                    if args.pro_v4
+                    else "-lp50-reference"
                     if args.lp50_reference
                     else "-reset-v3"
                     if args.reset_v3
@@ -772,7 +800,10 @@ def main():
         exceeded = audit.exceeds_depth(threshold, peak) if audit else False
         result = {
             "deepest_sampled_contact": peak,
-            "protocol": "pro-counterfactual-" + args.runtime_repair
+            **diagnostics,
+            "protocol": pro_profile.VERSION
+            if args.pro_v4
+            else "pro-counterfactual-" + args.runtime_repair
             if args.runtime_repair
             else "lp50-guarded-replay"
             if args.lp50_reference and args.guard_runtime_move
@@ -802,12 +833,12 @@ def main():
                 else {}
             ),
             "primary_metric": None
-            if args.runtime_repair
+            if args.runtime_repair or args.pro_v4
             else "ever_success"
             if info.get("success") is not None
             else None,
             "primary_success": None
-            if args.runtime_repair
+            if args.runtime_repair or args.pro_v4
             else (first_success is not None)
             if info.get("success") is not None
             else None,

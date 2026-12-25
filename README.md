@@ -1,8 +1,8 @@
 # Embodied Bench MuJoCo
 
-[扩大布局与物理复测](docs/physics/scale/README.md) · [π₀、π₀.₅ 逐回合对照](docs/physics/scale/all.md) · [双臂折衣](docs/physics/scale/fold.md) · [前一轮结果](docs/physics/revision/README.md)
+[Pro v4 复测](docs/physics/pro/README.md) · [使用方法](docs/physics/pro/protocol.md) · [扩大布局与物理复测](docs/physics/scale/README.md) · [π₀、π₀.₅ 逐回合对照](docs/physics/scale/all.md) · [双臂折衣](docs/physics/scale/fold.md) · [前一轮结果](docs/physics/revision/README.md)
 
-π₀ 和 π₀.₅ 在 LIBERO 与 Pro 的 610 个任务上分别测试了原版和参考设置，每项 50 个初态，共 122,000 次。任务成功率从 45.91% 变为 45.05%，同时通过穿透和刚体对合力筛查的成功率从 21.72% 升至 40.95%。Pro 仍有极端接触力异常。原版保留，实验设置需显式启用。
+**LIBERO-Pro 新增 48,000 次闭环复测。** v4 用受限外力替代脚本瞬移，给 489 个被拒绝的初态提供替代布局，并增加机械臂接触保护。相对旧参考组，重叠超过 5 mm 的回合从 1,637 降到 344，刚体对合力超过 500 N 的回合从 6,244 降到 3,013。4,000 次中途扰动只有 791 次完整执行，成绩需分组解读。原版和上轮 122,000 次结果保留，v4 需要显式启用。
 
 **在 Linux CPU 上跑机械臂任务，回放同一组动作，检查接触和任务结果。** 使用 MuJoCo 4.2.0 和 OSMesa，可选 Blender Cycles。默认仿真与渲染不要求 NVIDIA GPU。原始引擎的运行要求仍由上游决定。
 

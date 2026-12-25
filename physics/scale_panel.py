@@ -3,12 +3,14 @@
 import hashlib
 import json
 from collections import Counter
+from contextlib import nullcontext
 from dataclasses import asdict, dataclass
 from functools import cache
 
 import numpy as np
 
 from emb.libero_split import MANIFEST
+from physics import pro_profile
 
 BUDGETS = {"spatial": 220, "object": 280, "goal": 300, "10": 520, "90": 400}
 MODELS = ("pi0", "pi05")
@@ -94,17 +96,18 @@ def trial(job, predict):
     from physics.libero_demo import pose_hash
     from physics.panda_retract import WristAudit
 
+    revised = job.profile == pro_profile.VERSION and job.suite.startswith("pro_")
     if (
-        job.profile not in PROFILES
+        (job.profile not in PROFILES and not revised)
         or job.suite not in sizes()
         or not 0 <= job.task < sizes()[job.suite]
         or not 0 <= job.episode < 50
     ):
         raise ValueError("Job outside protocol")
-    hw = job.profile == "reference"
+    hw = revised or job.profile == "reference"
     row = {
         **asdict(job),
-        "protocol": VERSION,
+        "protocol": pro_profile.VERSION if revised else VERSION,
         "budget": job.budget,
         "seed": 0,
         "generated": job.suite.startswith("pro_") and job.suite.endswith("_env"),
@@ -118,7 +121,13 @@ def trial(job, predict):
         ):
             raise ValueError("Unexpected number of starts")
         try:
-            obs = env.reset(job.episode)
+            obs = (
+                pro_profile.start(env, job.episode)
+                if revised
+                else env.reset(job.episode)
+            )
+            if revised:
+                row["reset_v4"] = env.clearance["reset_v4"]
         except ClearanceRejected as err:
             if not hw:
                 raise
@@ -126,6 +135,7 @@ def trial(job, predict):
                 **row,
                 "status": "rejected",
                 "reason": str(err),
+                **({"reset_v4": env.clearance["reset_v4"]} if revised else {}),
                 "initial_sha256": pose_hash(env),
             }, b""
         row["initial_sha256"] = pose_hash(env)
@@ -144,7 +154,8 @@ def trial(job, predict):
         actions = []
         n = clipped = 0
         done = False
-        with audit.observe():
+        hooks = pro_profile.guards(env) if revised else nullcontext()
+        with hooks as report, audit.observe():
             while not done and len(actions) < job.budget:
                 if not actions:
                     chunk = [env.neutral] * 10
@@ -163,6 +174,12 @@ def trial(job, predict):
                         raise ValueError("Unexpected termination")
                     if done or env.steps >= job.budget:
                         break
+            if report:
+                row.update(report(done))
+                row["point_N"] = audit.peaks.get("point_normal_N", {}).get("value", 0.0)
+                row["point_pair"] = audit.peaks.get("point_normal_N", {}).get("pair")
+                row["peak_samples"] = {k: v["sample"] for k, v in audit.peaks.items()}
+                row["over_samples"] = audit.exceed.copy()
         raw = np.asarray(actions, dtype="<f8").tobytes()
         if (
             audit.samples != 25 * len(actions)
